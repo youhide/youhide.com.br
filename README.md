@@ -15,6 +15,9 @@ site/          everything that gets published
   blog/
     index.html            post list + tag filter
     <slug>/index.html     one folder per post
+  hordrift/
+    privacy/              privacy policy for the Hordrift mobile game
+    support/              support page for the same game
   feed.xml     RSS, maintained by hand
   404.html
   css/style.css

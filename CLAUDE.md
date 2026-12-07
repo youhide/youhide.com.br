@@ -63,11 +63,13 @@ one that git tracks and warns on one that is merely present locally.
 
 ### 5. The footer is duplicated in every page, and it has drifted before
 
-The same 24-line footer block is copied into all seven pages. `404.html` carried a
-reduced copy for months and nobody noticed. Editing the footer is a seven-file edit;
+The same 24-line footer block is copied into every page: fourteen as of December 2026,
+one more with each post (`check-site.py` prints the current count). `404.html` carried a
+reduced copy for months and nobody noticed. Editing the footer is an every-page edit;
 `check-site.py` compares the copies and fails when one diverges. The same applies to the
 nav block, which differs between pages only by path depth and by which link carries
-`aria-current="page"`.
+`aria-current="page"`. The Hordrift pages (`site/hordrift/privacy/`, `site/hordrift/support/`)
+are not in the nav, so none of their nav links carries it.
 
 ## Adding a post
 
@@ -122,7 +124,7 @@ missing:
 | `site/sitemap.xml` | a `<url>` for the post |
 
 Other coupled edits: a new tag needs a `.filters` button in `site/blog/index.html`; a
-footer or nav change is a seven-file edit; a change to how posts are added must update
+footer or nav change is an every-page edit; a change to how posts are added must update
 the skill **and** the `## Adding a post` section of [`README.md`](README.md).
 
 This file is a living document — update it in the same commit as the change it describes.
