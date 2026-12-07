@@ -11,13 +11,15 @@ on every push to `main`.
 site/          everything that gets published
   index.html
   about/
-  projects/
+  projects/             open source and tools
+  games/                the four youHide Games titles
   blog/
     index.html            post list + tag filter
     <slug>/index.html     one folder per post
   hordrift/
     privacy/              privacy policy for the Hordrift mobile game
     support/              support page for the same game
+  img/games/            the games' own app icons, copied in, never hotlinked
   feed.xml     RSS, maintained by hand
   404.html
   css/style.css

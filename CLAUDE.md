@@ -63,7 +63,7 @@ one that git tracks and warns on one that is merely present locally.
 
 ### 5. The footer is duplicated in every page, and it has drifted before
 
-The same 24-line footer block is copied into every page: fourteen as of December 2026,
+The same 24-line footer block is copied into every page: fifteen as of December 2026,
 one more with each post (`check-site.py` prints the current count). `404.html` carried a
 reduced copy for months and nobody noticed. Editing the footer is an every-page edit;
 `check-site.py` compares the copies and fails when one diverges. The same applies to the
@@ -76,6 +76,25 @@ are not in the nav, so none of their nav links carries it.
 Use the [`new-blog-post`](.claude/skills/new-blog-post/SKILL.md) skill. It exists because
 a post is a five-file edit and four of those files are easy to forget. The procedure
 lives there and nowhere else, so the two copies cannot disagree.
+
+## The games page
+
+[`site/games/index.html`](site/games/index.html) lists the four titles shipped as youHide
+Games. Three link to their own domain; Hordrift links nowhere, because it has no store
+page and its repo is private, so its card is a `div.card--static` with the hover lift
+turned off rather than an `<a>` that pretends to go somewhere.
+
+The logos in `site/img/games/` are each game's own app icon, **copied into this repo on
+purpose**. Hotlinking `grindlands.app/icon.png` would be an external subresource and a
+rule-1 violation. They came from `/icon.png` or `/icon.svg` on each game's site, and from
+`assets/branding/emblem.svg` in the Hordrift repo; re-fetch from the same places when a
+game rebrands. The PNGs were resized to 192px with `sips -Z 192`, which is the whole
+pipeline — there is no build step for them.
+
+The Weed Neighborhood card sits commented out at the bottom of the page. It is finished
+and the game is live; it is held back while the site owner is job hunting, because the
+name is the signal and reframing cannot hide it. The comment says so, so nobody
+"tidies up" the dead block.
 
 ## Content conventions
 
@@ -124,7 +143,9 @@ missing:
 | `site/sitemap.xml` | a `<url>` for the post |
 
 Other coupled edits: a new tag needs a `.filters` button in `site/blog/index.html`; a
-footer or nav change is an every-page edit; a change to how posts are added must update
+footer or nav change is an every-page edit, and the nav link's depth differs per page
+(`games/` at the root, `../games/` one level down, `../../games/` in a post, and
+root-absolute in `404.html`) while `check-site.py` only compares the footer; a change to how posts are added must update
 the skill **and** the `## Adding a post` section of [`README.md`](README.md).
 
 This file is a living document — update it in the same commit as the change it describes.

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A moongate over dark water, in the site's sea and gate colours. -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0.5" stop-color="#86dcff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#86dcff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#bff0ff"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0d2638"/>
+  <ellipse cx="32" cy="30" rx="23" ry="29" fill="url(#glow)"/>
+  <ellipse cx="32" cy="30" rx="14.5" ry="22.5" fill="#1b65a3"/>
+  <ellipse cx="32" cy="28.5" rx="11.5" ry="18.5" fill="#2f8fd0"/>
+  <ellipse cx="32" cy="27" rx="8.5" ry="14" fill="#5cc4f5"/>
+  <ellipse cx="32" cy="25.5" rx="5" ry="9" fill="url(#core)"/>
+  <ellipse cx="32" cy="54" rx="16" ry="2.6" fill="#86dcff" fill-opacity="0.4"/>
+</svg>

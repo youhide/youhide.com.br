@@ -279,7 +279,7 @@ def check_post_sync():
                       % found)
         for found in re.findall(r'href="(?:blog/)?([a-z0-9-]+)/"', body):
             if f in (index, home) and found not in slugs and found not in (
-                    'about', 'projects', 'blog'):
+                    'about', 'projects', 'games', 'blog'):
                 error(f, 'links to blog post "%s", which does not exist' % found)
 
     # The newest post should be the one the home page shows.

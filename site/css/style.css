@@ -476,6 +476,37 @@ html[data-lang="pt-BR"] .lang__opt[data-lang-opt="pt-BR"] {
   font-size: .86rem;
 }
 
+/* ---------- game cards ---------- */
+/* The four logos are the games' own app icons at different source sizes and
+   formats, two SVG and two PNG. Boxing them to one square keeps the grid even
+   without redrawing any of them. */
+.card__logo {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+/* Hordrift has no store page and its repo is private, so its card links
+   nowhere and must not pretend to: no lift, no colour change on hover. */
+.card--static { cursor: default; }
+.card--static:hover,
+.card--static:focus-visible {
+  border-color: var(--line);
+  transform: none;
+  box-shadow: none;
+}
+.card--static:hover .card__name { color: var(--purple); }
+
+.card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem;
+  font-size: .78rem;
+}
+.card__links a { color: var(--cyan); }
+
 /* ---------- tech stack chips ---------- */
 .stack + .stack { margin-top: 1.35rem; }
 
@@ -816,10 +847,14 @@ html[data-lang="pt-BR"] .lang__opt[data-lang-opt="pt-BR"] {
     padding-block: .7rem;
     min-height: 0;
   }
+  /* Five links at .88rem need 376px and a 375px phone gives the row 327px, so
+     they wrap instead of being clipped at the right edge. The row-gap is tight
+     so a second line reads as one block and not as two navs. */
   .nav__links {
     order: 3;
     width: 100%;
-    gap: 1.1rem;
+    flex-wrap: wrap;
+    gap: .35rem .95rem;
   }
 }
 
