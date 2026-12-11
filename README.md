@@ -19,6 +19,9 @@ site/          everything that gets published
   hordrift/
     privacy/              privacy policy for the Hordrift mobile game
     support/              support page for the same game
+  oddfront/
+    privacy/              privacy policy for the Oddfront mobile game
+    support/              support page for the same game
   img/games/            the games' own app icons, copied in, never hotlinked
   feed.xml     RSS, maintained by hand
   404.html

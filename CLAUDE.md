@@ -63,13 +63,14 @@ one that git tracks and warns on one that is merely present locally.
 
 ### 5. The footer is duplicated in every page, and it has drifted before
 
-The same 24-line footer block is copied into every page: fifteen as of December 2026,
+The same 24-line footer block is copied into every page: seventeen as of December 2026,
 one more with each post (`check-site.py` prints the current count). `404.html` carried a
 reduced copy for months and nobody noticed. Editing the footer is an every-page edit;
 `check-site.py` compares the copies and fails when one diverges. The same applies to the
 nav block, which differs between pages only by path depth and by which link carries
-`aria-current="page"`. The Hordrift pages (`site/hordrift/privacy/`, `site/hordrift/support/`)
-are not in the nav, so none of their nav links carries it.
+`aria-current="page"`. The game pages (`site/hordrift/privacy/`, `site/hordrift/support/`,
+`site/oddfront/privacy/`, `site/oddfront/support/`) are not in the nav, so none of their nav
+links carries it.
 
 ## Adding a post
 
