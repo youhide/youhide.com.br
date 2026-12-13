@@ -488,8 +488,10 @@ html[data-lang="pt-BR"] .lang__opt[data-lang-opt="pt-BR"] {
   background: var(--bg);
 }
 
-/* Hordrift has no store page and its repo is private, so its card links
-   nowhere and must not pretend to: no lift, no colour change on hover. */
+/* A card with no single destination: Hordrift is on two stores, Oddfront is
+   unreleased and its repo is private. Either way no one href is the right one,
+   so the card carries a row of links and must not pretend to be clickable
+   itself: no lift, no colour change on hover. */
 .card--static { cursor: default; }
 .card--static:hover,
 .card--static:focus-visible {

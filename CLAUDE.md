@@ -80,17 +80,26 @@ lives there and nowhere else, so the two copies cannot disagree.
 
 ## The games page
 
-[`site/games/index.html`](site/games/index.html) lists the four titles shipped as youHide
-Games. Three link to their own domain; Hordrift links nowhere, because it has no store
-page and its repo is private, so its card is a `div.card--static` with the hover lift
-turned off rather than an `<a>` that pretends to go somewhere.
+[`site/games/index.html`](site/games/index.html) lists the youHide Games titles, split
+into what you can play and an `~/games/unreleased` section. Grindlands, LegenD SharD and
+Oddside are `<a class="card">` straight to their own domain. Hordrift and Oddfront are
+`div.card--static` instead, with the hover lift turned off: Hordrift is on two stores and
+Oddfront is unreleased with a private repo, so in neither case is one href the right one,
+and a card that lifts under the cursor while going nowhere is a lie. Their links live in
+a `.card__links` row.
+
+Status lines are checked against the store, not recalled. Hordrift's release date, price
+and platforms come from `itunes.apple.com/lookup?id=6843836679`. Its age rating is **not**
+on the page on purpose: the App Store says 12+ and Google Play Brazil says 14 anos, so
+there is no single number to print.
 
 The logos in `site/img/games/` are each game's own app icon, **copied into this repo on
 purpose**. Hotlinking `grindlands.app/icon.png` would be an external subresource and a
 rule-1 violation. They came from `/icon.png` or `/icon.svg` on each game's site, and from
 `assets/branding/emblem.svg` in the Hordrift repo; re-fetch from the same places when a
-game rebrands. The PNGs were resized to 192px with `sips -Z 192`, which is the whole
-pipeline — there is no build step for them.
+game rebrands. Oddfront's came from `game/assets/branding/export/icon_192.png` in its own
+repo, already at the right size. The other PNGs were resized to 192px with `sips -Z 192`,
+which is the whole pipeline — there is no build step for them.
 
 The Weed Neighborhood card sits commented out at the bottom of the page. It is finished
 and the game is live; it is held back while the site owner is job hunting, because the
