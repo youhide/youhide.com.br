@@ -282,10 +282,16 @@ def check_post_sync():
                     'about', 'projects', 'games', 'blog'):
                 error(f, 'links to blog post "%s", which does not exist' % found)
 
-    # The newest post should be the one the home page shows.
-    newest_listed = re.search(r'href="blog/([a-z0-9-]+)/"', bodies[home])
-    if newest_listed and newest_listed.group(1) not in slugs:
-        error(home, 'the featured post "%s" does not exist' % newest_listed.group(1))
+    # The newest post should be the one the home page shows. Scope the search to
+    # the list itself rather than the whole page: anything else on the home page
+    # that links a post would otherwise be read as the featured one, and the real
+    # list would never be checked at all.
+    posts_block = bodies[home].split('<ul class="posts">', 1)
+    if len(posts_block) == 2:
+        newest_listed = re.search(r'href="blog/([a-z0-9-]+)/"', posts_block[1])
+        if newest_listed and newest_listed.group(1) not in slugs:
+            error(home, 'the featured post "%s" does not exist'
+                  % newest_listed.group(1))
 
     return slugs
 

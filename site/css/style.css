@@ -306,38 +306,6 @@ html[data-lang="pt-BR"] .lang__opt[data-lang-opt="pt-BR"] {
   line-height: 1.6;
 }
 
-/* ---------- what's new pill ---------- */
-/* Borrowed from the hideTerm site, where a release badge sits above the
-   headline. Here it points at the newest post and is the only thing on the
-   home page that changes between visits, so it earns the green dot. */
-.whatsnew { margin-top: 1.1rem; }
-.whatsnew a {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  padding: .3rem .85rem .3rem .7rem;
-  font-size: .8rem;
-  color: var(--muted-text);
-  text-decoration: none;
-  background: var(--bg-alt);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  transition: border-color .16s, color .16s;
-}
-.whatsnew a:hover,
-.whatsnew a:focus-visible {
-  border-color: var(--purple);
-  color: var(--fg);
-}
-.whatsnew__dot {
-  flex: none;
-  width: .5rem;
-  height: .5rem;
-  border-radius: 50%;
-  background: var(--green);
-}
-.whatsnew__arrow { color: var(--purple); }
-
 /* ---------- server rack ---------- */
 .rack {
   flex: none;
