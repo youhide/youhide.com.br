@@ -63,7 +63,7 @@ one that git tracks and warns on one that is merely present locally.
 
 ### 5. The footer is duplicated in every page, and it has drifted before
 
-The same 24-line footer block is copied into every page: seventeen as of December 2026,
+The same 24-line footer block is copied into every page: nineteen as of December 2026,
 one more with each post (`check-site.py` prints the current count). `404.html` carried a
 reduced copy for months and nobody noticed. Editing the footer is an every-page edit;
 `check-site.py` compares the copies and fails when one diverges. The same applies to the
@@ -78,6 +78,25 @@ Use the [`new-blog-post`](.claude/skills/new-blog-post/SKILL.md) skill. It exist
 a post is a five-file edit and four of those files are easy to forget. The procedure
 lives there and nowhere else, so the two copies cannot disagree.
 
+## Pictures in a post
+
+Posts carry images as of December 2026. The files live under `site/img/blog/<slug>/` and
+are committed here, never hotlinked: an `<img>` pointing at another host is a rule-1
+defect and fails the deploy. Every `<img>` carries `width`, `height`, `loading="lazy"`
+and `decoding="async"`, so the prose does not jump while they load.
+
+Two shapes, and which one you need depends on whether the picture contains words:
+
+- **Language-neutral**, like a terminal capture: one `<figure>` with no `lang`, one
+  `<img>`, and two `<figcaption>` elements, `lang="en"` and `lang="pt-BR"`.
+- **Words burnt into the image**, like a store screenshot: the whole `<figure>` is
+  duplicated, `lang="en"` and `lang="pt-BR"`, each pointing at its own file. The Hordrift
+  post does this; `combat-en.jpg` and `combat-pt.jpg` are the same capture from Google
+  Play's two locales. Parity counts `lang` attributes, so one figure of each balances.
+
+`.shots` lays three portrait captures in a row and drops to one centred column under
+768px, where three 400px images would be unreadable thumbnails.
+
 ## The games page
 
 [`site/games/index.html`](site/games/index.html) lists the youHide Games titles, split
@@ -88,8 +107,10 @@ Oddfront is unreleased with a private repo, so in neither case is one href the r
 and a card that lifts under the cursor while going nowhere is a lie. Their links live in
 a `.card__links` row.
 
-Status lines are checked against the store, not recalled. Hordrift's release date, price
-and platforms come from `itunes.apple.com/lookup?id=6843836679`. Its age rating is **not**
+Hordrift's card also links [its post](site/blog/hordrift/). Status lines are checked
+against the store, not recalled: release date, price and platforms come from
+`itunes.apple.com/lookup?id=6843836679`, and the game is past 1.5.0, well ahead of the
+version its own repo README still describes. Its age rating is **not**
 on the page on purpose: the App Store says 12+ and Google Play Brazil says 14 anos, so
 there is no single number to print.
 

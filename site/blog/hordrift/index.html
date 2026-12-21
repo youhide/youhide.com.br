@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A game that works in airplane mode — youHide</title>
+<meta name="description" content="Hordrift shipped on the App Store and Google Play with no account and no backend. Why a one-person game has no server, and what that decision bought and cost.">
+<meta name="author" content="Youri T. K. K. Mattar">
+<meta name="theme-color" content="#282a36">
+<link rel="canonical" href="https://youhide.com.br/blog/hordrift/">
+
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="og:title" content="A game that works in airplane mode — youHide">
+<meta property="og:description" content="Hordrift is out on both stores with no account and no backend. What that decision bought, and what it cost.">
+<meta property="og:url" content="https://youhide.com.br/blog/hordrift/">
+<meta property="og:image" content="https://youhide.com.br/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@_hideout">
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="youHide — blog" href="../../feed.xml">
+<link rel="stylesheet" href="../../css/style.css">
+<script src="../../js/main.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="pt-BR">Pular para o conteúdo</span></a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__brand" href="../../"><span>~</span>/youhide</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../../">./home</a>
+      <a href="../../about/">./about</a>
+      <a href="../../projects/">./projects</a>
+      <a href="../../games/">./games</a>
+      <a href="../" aria-current="page">./blog</a>
+    </nav>
+    <button class="lang" id="lang-toggle" type="button" aria-label="Mudar para português">
+      <span class="lang__opt" data-lang-opt="en">EN</span>
+      <span class="lang__sep">|</span>
+      <span class="lang__opt" data-lang-opt="pt-BR">PT</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <section class="term" aria-labelledby="page-title">
+      <div class="term__bar">
+        <span class="dot dot--red"></span>
+        <span class="dot dot--yellow"></span>
+        <span class="dot dot--green"></span>
+        <span class="term__path">youhide@homelab: ~/blog</span>
+      </div>
+      <div class="term__body">
+        <div class="term__main">
+          <p class="prompt"><span class="prompt__sign">$</span>cat hordrift.md</p>
+          <h1 class="page__title" id="page-title" lang="en">A game that works in airplane mode</h1>
+          <h1 class="page__title" lang="pt-BR">Um jogo que funciona em modo avião</h1>
+          <div class="post__meta">
+            <time class="post-date" datetime="2026-12-21">2026-12-21</time>
+            <ul class="post-tags">
+              <li>gamedev</li><li>design</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="term__accent"></div>
+    </section>
+
+    <article class="section post prose">
+
+      <p lang="en">Hordrift went up on the App Store and on Google Play on 10 December. It is a
+        monster-collection tower defense you play in portrait, with one thumb, and it works
+        with the phone in airplane mode.</p>
+      <p lang="pt-BR">O Hordrift entrou na App Store e no Google Play em 10 de dezembro. É um
+        tower defense com coleção de monstros que se joga na vertical, com um dedo só, e funciona
+        com o celular em modo avião.</p>
+
+      <p lang="en">That last part was the first decision, and everything after it had to fit.</p>
+      <p lang="pt-BR">Essa última parte foi a primeira decisão, e tudo que veio depois teve que
+        caber nela.</p>
+
+      <h2 lang="en">A game with no server</h2>
+      <h2 lang="pt-BR">Um jogo sem servidor</h2>
+
+      <p lang="en">There is no account and there is no backend. Your Kin, your run through the
+        campaign, your settings and your purchase records sit on your device and nowhere else. I
+        do not have a copy and I cannot get one.</p>
+      <p lang="pt-BR">Não tem conta e não tem backend. Seus Kin, seu progresso na campanha, suas
+        configurações e seus registros de compra ficam no seu aparelho e em lugar nenhum além
+        dele. Eu não tenho cópia e não tenho como pegar.</p>
+
+      <p lang="en">This was not a privacy stance I adopted and then congratulated myself for. It
+        was arithmetic. I am one person. A server is never a one-time cost. It has uptime, a bill
+        that arrives whether anyone played or not, migrations, an on-call rotation of exactly me,
+        and a data-protection surface that grows every time a country writes a new law. None of
+        that makes the game better at being a game.</p>
+      <p lang="pt-BR">Isso não foi postura de privacidade que eu adotei pra depois me achar o
+        máximo. Foi conta de chegada. Eu sou uma pessoa. Servidor nunca é custo de uma vez só. Tem
+        disponibilidade, tem fatura que chega mesmo que ninguém jogue, tem migração, tem plantão
+        de uma pessoa que sou eu, e tem superfície de proteção de dados que cresce toda vez que um
+        país escreve uma lei nova. Nada disso faz o jogo ser um jogo melhor.</p>
+
+      <p lang="en">What it buys is out of proportion to what it costs. The privacy policy is two
+        screens instead of twenty, and every line in it is true without my having to audit
+        anything to find out. No outage of mine can stop someone playing. There is no login
+        between a person and the first wave. When Apple and Google ask what I collect, the honest
+        answer is short, and short answers are the ones that survive review.</p>
+      <p lang="pt-BR">O que isso dá de volta é desproporcional ao que custou. A política de
+        privacidade tem duas telas em vez de vinte, e cada linha dela é verdade sem eu precisar
+        auditar nada pra descobrir. Nenhuma queda minha impede alguém de jogar. Não tem login
+        entre a pessoa e a primeira onda. Quando a Apple e o Google perguntam o que eu coleto, a
+        resposta honesta é curta, e resposta curta é a que passa na revisão.</p>
+
+      <p lang="en">The cost is real and it has a name. It is called "I reinstalled and lost
+        everything". I did not solve that with a server either. The profile, meaning the premium
+        currency, the unlocked items and the purchase records, is copied into iCloud key-value
+        storage on iOS and rides along with Android's own Auto Backup. Both platforms already run
+        a backup service. I am a guest in theirs instead of running mine, and a guest pays no
+        bill.</p>
+      <p lang="pt-BR">O custo existe e tem nome. Chama-se "reinstalei e perdi tudo". Isso eu
+        também não resolvi com servidor. O perfil, ou seja a moeda premium, os itens liberados e
+        os registros de compra, vai pra uma cópia no armazenamento chave-valor do iCloud no iOS e
+        pega carona no Auto Backup do próprio Android. As duas plataformas já rodam um serviço de
+        backup. Eu sou hóspede no delas em vez de manter o meu, e hóspede não paga conta.</p>
+
+      <h2 lang="en">The board moves, the road does not</h2>
+      <h2 lang="pt-BR">O tabuleiro move, a estrada não</h2>
+
+      <p lang="en">The mechanic the whole game hangs on is one sentence: the enemies' route never
+        changes, and the ground under it does.</p>
+      <p lang="pt-BR">A mecânica em que o jogo inteiro se apoia cabe numa frase. O caminho dos
+        inimigos nunca muda, e o chão embaixo dele muda.</p>
+
+      <p lang="en">After certain waves the rift takes a row or a column and shifts it. You are
+        told which one, you can see both directions before committing, and then you choose. Your
+        defenders move. The road stays exactly where it was.</p>
+      <p lang="pt-BR">Depois de certas ondas, a fenda pega uma linha ou uma coluna e desloca. Você
+        é avisado de qual, consegue ver as duas direções antes de confirmar, e aí escolhe. Seus
+        defensores se mexem. A estrada fica exatamente onde estava.</p>
+
+      <figure lang="en">
+        <div class="shots">
+          <img src="../../img/blog/hordrift/combat-en.jpg" alt="Hordrift combat: Kin placed on a grid beside the enemy route" width="400" height="711" loading="lazy" decoding="async">
+          <img src="../../img/blog/hordrift/drift-en.jpg" alt="The rift announces it will move row four, with a choice of direction" width="400" height="711" loading="lazy" decoding="async">
+          <img src="../../img/blog/hordrift/merge-en.jpg" alt="Two Kin of the same rank merging into a higher one" width="400" height="711" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Combat, a rift about to move row four, and a merge. These are the store
+          captures, which is why the headlines are burnt into them. Flip the page to Portuguese
+          and you get the Portuguese set.</figcaption>
+      </figure>
+      <figure lang="pt-BR">
+        <div class="shots">
+          <img src="../../img/blog/hordrift/combat-pt.jpg" alt="Combate do Hordrift, com Kin posicionados na grade ao lado do caminho dos inimigos" width="400" height="711" loading="lazy" decoding="async">
+          <img src="../../img/blog/hordrift/drift-pt.jpg" alt="A fenda avisa que vai mover a linha quatro, com escolha de direção" width="400" height="711" loading="lazy" decoding="async">
+          <img src="../../img/blog/hordrift/merge-pt.jpg" alt="Dois Kin do mesmo rank se fundindo num rank maior" width="400" height="711" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Combate, a fenda prestes a mover a linha quatro, e uma fusão. São as capturas
+          de loja, por isso as chamadas estão gravadas na imagem. Vire a página pro inglês e
+          aparece o conjunto em inglês.</figcaption>
+      </figure>
+
+      <p lang="en">Tower defense normally asks you to solve a map once. Get the shape right, and
+        the rest of the level is watching it work. I wanted the map to stay solvable and stop
+        being solved, so the thing you build is never finished, only current.</p>
+      <p lang="pt-BR">Tower defense normalmente pede que você resolva o mapa uma vez. Acertou o
+        desenho, o resto da fase é assistir aquilo funcionar. Eu queria que o mapa continuasse
+        resolvível e parasse de estar resolvido, então o que você monta nunca está pronto, só
+        está atual.</p>
+
+      <h2 lang="en">Ads you have to go and get</h2>
+      <h2 lang="pt-BR">Anúncio que você tem que ir buscar</h2>
+
+      <p lang="en">There are ads. They are rewarded, they show up on the results screen after a
+        battle, and nothing in the game is behind one. If you never tap a single ad you lose
+        nothing but the reward you did not ask for. No ad interrupts a wave, and no ad plays
+        because a timer said so.</p>
+      <p lang="pt-BR">Tem anúncio. É recompensado, aparece na tela de resultado depois da batalha,
+        e nada no jogo fica atrás de um. Se você nunca tocar em nenhum, não perde nada além da
+        recompensa que não pediu. Nenhum anúncio interrompe onda, e nenhum toca porque um
+        cronômetro mandou.</p>
+
+      <p lang="en">This is the one place where having no server actually constrains the design
+        rather than freeing it. An ad network is the only thing in the build that talks to the
+        outside, so it is also the only paragraph in the privacy policy that is about someone
+        else's data collection instead of my absence of it. Keeping it optional is what keeps
+        that paragraph short.</p>
+      <p lang="pt-BR">É o único ponto em que não ter servidor restringe o projeto em vez de
+        liberar. A rede de anúncios é a única coisa no build que fala com o mundo lá fora, então
+        também é o único parágrafo da política de privacidade que trata da coleta de outra
+        empresa em vez da minha ausência de coleta. Manter opcional é o que mantém esse parágrafo
+        curto.</p>
+
+      <h2 lang="en">Twelve, or fourteen</h2>
+      <h2 lang="pt-BR">Doze, ou quatorze</h2>
+
+      <p lang="en">Here is the small thing I did not expect, and it is the kind of thing nobody
+        tells you. The same build, with the same content and the same questionnaire answered the
+        same way, is rated 12+ by the App Store and 14 anos by Google Play in Brazil.</p>
+      <p lang="pt-BR">Tem uma coisa pequena que eu não esperava, e é o tipo de coisa que ninguém
+        avisa. O mesmo build, com o mesmo conteúdo e o mesmo questionário respondido igual,
+        recebe 12+ na App Store e 14 anos no Google Play no Brasil.</p>
+
+      <p lang="en">Neither is wrong. They are different systems answering to different bodies, and
+        Brazil's own classification sits behind the Google one. It only becomes a problem when you
+        go to write the age down somewhere outside the stores, like a page on your own site, and
+        discover there is no single number that is true. So that page does not carry one.</p>
+      <p lang="pt-BR">Nenhum dos dois está errado. São sistemas diferentes respondendo a órgãos
+        diferentes, e a classificação indicativa brasileira está por trás da do Google. Só vira
+        problema quando você vai escrever a idade em algum lugar fora das lojas, tipo uma página
+        no seu próprio site, e descobre que não existe um número só que seja verdade. Por isso
+        aquela página não traz nenhum.</p>
+
+      <h2 lang="en">Where it is now</h2>
+      <h2 lang="pt-BR">Onde está agora</h2>
+
+      <p lang="en">The build on the stores today has forty campaign stages across four regions,
+        eighteen Kin, thirteen enemies and four bosses, plus endless mode, expeditions, daily
+        challenges and recruitment with pity. It shipped on 10 December and it has not stood still
+        since, which is the part I would not have predicted: a game with no server still gets
+        updated, it just gets updated through review.</p>
+      <p lang="pt-BR">O build que está nas lojas hoje tem quarenta fases de campanha em quatro
+        regiões, dezoito Kin, treze inimigos e quatro chefes, mais modo infinito, expedições,
+        desafios diários e recrutamento com pity. Saiu em 10 de dezembro e não parou desde então,
+        que é a parte que eu não teria previsto. Jogo sem servidor continua recebendo atualização,
+        só que a atualização passa pela revisão da loja.</p>
+
+      <p lang="en">It is free on both stores. If you play it and something is wrong, the support
+        page has an address that reaches me.</p>
+      <p lang="pt-BR">É grátis nas duas lojas. Se você jogar e tiver algo errado, a página de
+        suporte tem um endereço que chega em mim.</p>
+
+      <ul lang="en">
+        <li><a href="https://apps.apple.com/br/app/hordrift-defesa-de-monstros/id6843836679">Hordrift on the App Store</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=br.com.youhide.hordrift">Hordrift on Google Play</a></li>
+        <li><a href="../../hordrift/support/">Support</a> and <a href="../../hordrift/privacy/">privacy policy</a></li>
+      </ul>
+      <ul lang="pt-BR">
+        <li><a href="https://apps.apple.com/br/app/hordrift-defesa-de-monstros/id6843836679">Hordrift na App Store</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=br.com.youhide.hordrift">Hordrift no Google Play</a></li>
+        <li><a href="../../hordrift/support/">Suporte</a> e <a href="../../hordrift/privacy/">política de privacidade</a></li>
+      </ul>
+
+    </article>
+
+    <nav class="post-nav" aria-label="Post navigation">
+      <a href="../" lang="en">← all posts</a>
+      <a href="../" lang="pt-BR">← todos os posts</a>
+      <a href="../../feed.xml" lang="en">RSS feed →</a>
+      <a href="../../feed.xml" lang="pt-BR">feed RSS →</a>
+    </nav>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__card">
+      <div class="footer__accent"></div>
+      <div class="footer__body">
+        <ul class="social">
+          <li><a href="https://github.com/youhide" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+          <li><a href="https://gitlab.com/youri" aria-label="GitLab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m23.6 9.6-.03-.086L20.3.9a.851.851 0 0 0-.336-.405.876.876 0 0 0-1 .054.876.876 0 0 0-.29.44l-2.207 6.752H7.535L5.327.99a.858.858 0 0 0-.29-.441.876.876 0 0 0-1-.054.859.859 0 0 0-.336.405L.427 9.51l-.031.085a6.055 6.055 0 0 0 2.008 6.997l.01.009.03.022 4.964 3.72 2.456 1.86 1.496 1.13a1.01 1.01 0 0 0 1.22 0l1.496-1.13 2.456-1.86 4.994-3.742.013-.01a6.057 6.057 0 0 0 2.06-6.99Z"/></svg></a></li>
+          <li><a href="https://linkedin.com/in/yourimattar" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+          <li><a href="https://x.com/_hideout" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+          <li><a href="https://twitch.tv/youhide" aria-label="Twitch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg></a></li>
+          <li><a href="https://postrite.app" aria-label="PostRite"><svg class="icon--stroke" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg></a></li>
+        </ul>
+
+        <p class="footer__exit"><span class="prompt__sign">$</span>exit<span class="cursor" aria-hidden="true">█</span></p>
+        <p class="footer__note">
+          <span lang="en">Connection to youhide closed. Always learning, always shipping.</span>
+          <span lang="pt-BR">Conexão com youhide encerrada. Sempre aprendendo, sempre entregando.</span>
+        </p>
+        <p class="footer__meta">Youri T. K. K. Mattar · Londrina, Brasil</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

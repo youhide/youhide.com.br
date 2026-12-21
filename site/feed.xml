@@ -10,6 +10,24 @@
     <webMaster>youri@youhide.com.br (Youri T. K. K. Mattar)</webMaster>
 
     <item>
+      <title>A game that works in airplane mode</title>
+      <link>https://youhide.com.br/blog/hordrift/</link>
+      <guid isPermaLink="true">https://youhide.com.br/blog/hordrift/</guid>
+      <pubDate>Mon, 21 Dec 2026 10:00:00 -0300</pubDate>
+      <category>gamedev</category>
+      <category>design</category>
+      <description>Hordrift shipped on the App Store and Google Play with no account and no backend. Why a one-person game has no server, what it bought and what it cost.</description>
+    </item>
+    <item>
+      <title>A terminal that knows nothing about windows</title>
+      <link>https://youhide.com.br/blog/hideterm/</link>
+      <guid isPermaLink="true">https://youhide.com.br/blog/hideterm/</guid>
+      <pubDate>Mon, 21 Dec 2026 10:00:00 -0300</pubDate>
+      <category>rust</category>
+      <category>design</category>
+      <description>iTerm2 is wonderful and only exists on macOS. Why I started hideTerm, the boundary the whole design rests on, and what is not done yet.</description>
+    </item>
+    <item>
       <title>I never really left Britannia: building Oddside</title>
       <link>https://youhide.com.br/blog/oddside/</link>
       <guid isPermaLink="true">https://youhide.com.br/blog/oddside/</guid>

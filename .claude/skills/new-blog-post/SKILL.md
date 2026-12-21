@@ -56,6 +56,34 @@ blockquotes. `<pre>` code blocks are language-neutral and are written once. Avai
 prose elements are styled already: `h2` (renders with a `##` prefix), `p`, `ul`/`ol`,
 `pre`, `code`, `blockquote`, `hr`, `strong`, `em`.
 
+## 1b. Pictures, if the post has any
+
+Files go in `site/img/blog/<slug>/`, committed here. Never an `<img src>` on another
+host: that is a rule-1 defect and `check-site.py` fails the deploy on it. Every `<img>`
+needs `width`, `height`, `loading="lazy"` and `decoding="async"`.
+
+A picture with no words in it takes one `<figure>` and two captions:
+
+```html
+      <figure>
+        <img src="../../img/blog/<slug>/thing.png" alt="…" width="1134" height="668" loading="lazy" decoding="async">
+        <figcaption lang="en">…</figcaption>
+        <figcaption lang="pt-BR">…</figcaption>
+      </figure>
+```
+
+A picture with words burnt into it needs one per language, and the whole `<figure>`
+is duplicated so the `lang` rules swap the file too:
+
+```html
+      <figure lang="en"><div class="shots"><img src="…/shot-en.jpg" …></div><figcaption>…</figcaption></figure>
+      <figure lang="pt-BR"><div class="shots"><img src="…/shot-pt.jpg" …></div><figcaption>…</figcaption></figure>
+```
+
+`.shots` puts three portrait captures in a row, one column under 768px. Resize with
+`sips -Z <longest side> -s format jpeg -s formatOptions 72 <file>`; there is no build
+step, so what you commit is what is served.
+
 ## 2. Add it to `site/blog/index.html`
 
 At the **top** of `.posts`, so the list stays newest-first:

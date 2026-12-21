@@ -251,12 +251,27 @@ html[data-lang="pt-BR"] .lang__opt[data-lang-opt="pt-BR"] {
 
 .hero__name {
   margin: .55rem 0 .7rem;
-  font-size: clamp(2.6rem, 9vw, 4.2rem);
+  font-size: clamp(2.8rem, 9.5vw, 4.6rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -.025em;
   color: var(--purple);
 }
+
+/* The headline carries the same purple-pink-cyan run as the accent bar under
+   the terminal chrome, so the two read as one object. --purple above stays the
+   declared value and shows through wherever background-clip: text is not
+   honoured; nothing here is load-bearing if it is ignored. */
+.hero__name,
+.page__title {
+  background: var(--accent);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* The caret is a sibling inside the headline and would inherit the clip, which
+   turns it invisible. It opts back out. */
+.hero__name .cursor { -webkit-text-fill-color: var(--pink); }
 
 .cursor {
   color: var(--pink);
@@ -290,6 +305,38 @@ html[data-lang="pt-BR"] .lang__opt[data-lang-opt="pt-BR"] {
   font-size: .8rem;
   line-height: 1.6;
 }
+
+/* ---------- what's new pill ---------- */
+/* Borrowed from the hideTerm site, where a release badge sits above the
+   headline. Here it points at the newest post and is the only thing on the
+   home page that changes between visits, so it earns the green dot. */
+.whatsnew { margin-top: 1.1rem; }
+.whatsnew a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .3rem .85rem .3rem .7rem;
+  font-size: .8rem;
+  color: var(--muted-text);
+  text-decoration: none;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: border-color .16s, color .16s;
+}
+.whatsnew a:hover,
+.whatsnew a:focus-visible {
+  border-color: var(--purple);
+  color: var(--fg);
+}
+.whatsnew__dot {
+  flex: none;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--green);
+}
+.whatsnew__arrow { color: var(--purple); }
 
 /* ---------- server rack ---------- */
 .rack {
@@ -822,6 +869,39 @@ html[data-lang="pt-BR"] .lang__opt[data-lang-opt="pt-BR"] {
   background: var(--line);
 }
 
+/* The first pictures on this site. Every file lives under site/img/blog/ and is
+   never a remote URL, because rule 1 makes a hotlinked image a failed deploy.
+   width and height are on every <img> so the prose does not jump as they load. */
+.post figure {
+  margin-top: 2rem;
+  /* Pictures break out of the 68ch prose column; the page width still holds. */
+  width: 100%;
+}
+.post figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.post figcaption {
+  margin-top: .6rem;
+  font-size: .78rem;
+  line-height: 1.6;
+  color: var(--muted-text);
+}
+
+/* Three phone captures in a row. The Hordrift ones carry their headline burnt
+   into the image, so each exists twice and the lang rules pick one; the grid
+   only ever has one language's worth of children to lay out. */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .7rem;
+}
+.shots img { border-radius: 8px; }
+
 .post-nav {
   display: flex;
   flex-wrap: wrap;
@@ -835,6 +915,14 @@ html[data-lang="pt-BR"] .lang__opt[data-lang-opt="pt-BR"] {
 /* ---------- responsive ---------- */
 @media (max-width: 768px) {
   .rack { display: none; }
+  /* Three 400px captures side by side become unreadable thumbnails on a phone.
+     One column, capped so a portrait shot does not fill the whole screen. */
+  .shots {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1rem;
+  }
+  .shots img { max-width: 16rem; }
   .term__body { padding: 1.9rem 1.4rem 2.2rem; }
   .section { padding-top: 2.75rem; }
   .rule { margin-top: 2.75rem; }

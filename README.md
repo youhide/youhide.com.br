@@ -23,6 +23,7 @@ site/          everything that gets published
     privacy/              privacy policy for the Oddfront mobile game
     support/              support page for the same game
   img/games/            the games' own app icons, copied in, never hotlinked
+  img/blog/<slug>/      pictures used by that post, copied in, never hotlinked
   feed.xml     RSS, maintained by hand
   404.html
   css/style.css
