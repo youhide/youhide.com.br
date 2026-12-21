@@ -114,6 +114,18 @@ version its own repo README still describes. Its age rating is **not**
 on the page on purpose: the App Store says 12+ and Google Play Brazil says 14 anos, so
 there is no single number to print.
 
+A game gets one card, and it lives here, not on
+[`site/projects/index.html`](site/projects/index.html). Oddside had a card on both for a
+few days and they had already drifted: `/games/` read "pré-alpha · teste aberto" while
+`/projects/` still said "em desenvolvimento", and the two descriptions had been written
+separately. Nothing compared them, because `check-site.py` only compares the footer.
+Greenvale is the exception and sits on `/projects/` alone — it is a game, but it appears
+once, so it cannot disagree with itself.
+
+Oddside's status comes from `playoddside.com`, which calls the build "Pré-alpha · teste
+aberto e gratuito" and offers Mac, Windows and Linux downloads. Read it there rather than
+recalling it; "in development" understated a game you can already download and play.
+
 The logos in `site/img/games/` are each game's own app icon, **copied into this repo on
 purpose**. Hotlinking `grindlands.app/icon.png` would be an external subresource and a
 rule-1 violation. They came from `/icon.png` or `/icon.svg` on each game's site, and from
