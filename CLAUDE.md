@@ -63,7 +63,7 @@ one that git tracks and warns on one that is merely present locally.
 
 ### 5. The footer is duplicated in every page, and it has drifted before
 
-The same 24-line footer block is copied into every page: twenty-one as of December 2026,
+The same 24-line footer block is copied into every page: twenty-two as of December 2026,
 one more with each post (`check-site.py` prints the current count). `404.html` carried a
 reduced copy for months and nobody noticed. Editing the footer is an every-page edit;
 `check-site.py` compares the copies and fails when one diverges. The same applies to the

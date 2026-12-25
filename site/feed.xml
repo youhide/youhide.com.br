@@ -10,6 +10,15 @@
     <webMaster>youri@youhide.com.br (Youri T. K. K. Mattar)</webMaster>
 
     <item>
+      <title>The memory that never came back</title>
+      <link>https://youhide.com.br/blog/hidecore/</link>
+      <guid isPermaLink="true">https://youhide.com.br/blog/hidecore/</guid>
+      <pubDate>Fri, 25 Dec 2026 13:30:00 -0300</pubDate>
+      <category>rust</category>
+      <category>linux</category>
+      <description>hideCore runs Docker containers and Linux machines in a native app. The memory balloon that reported success and returned nothing, a chmod that makes hot reload work, the feature that took the whole Mac down, and what is not done yet.</description>
+    </item>
+    <item>
       <title>A game that works in airplane mode</title>
       <link>https://youhide.com.br/blog/hordrift/</link>
       <guid isPermaLink="true">https://youhide.com.br/blog/hordrift/</guid>
