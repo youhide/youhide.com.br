@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A game that works in airplane mode — youHide</title>
-<meta name="description" content="Hordrift shipped on the App Store and Google Play with no account and no backend. Why a one-person game has no server, and what that decision bought and cost.">
+<meta name="description" content="How I built Hordrift without a gameplay backend: offline play, platform backups, shifting boards, optional ads and the different store age ratings.">
 <meta name="author" content="Youri T. K. K. Mattar">
 <meta name="theme-color" content="#282a36">
 <link rel="canonical" href="https://youhide.com.br/blog/hordrift/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-21">
 <meta property="og:title" content="A game that works in airplane mode — youHide">
-<meta property="og:description" content="Hordrift is out on both stores with no account and no backend. What that decision bought, and what it cost.">
+<meta property="og:description" content="How I built Hordrift without a gameplay backend: offline play, platform backups, shifting boards, optional ads and the different store age ratings.">
 <meta property="og:url" content="https://youhide.com.br/blog/hordrift/">
 <meta property="og:image" content="https://youhide.com.br/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -83,61 +83,29 @@
         tower defense com coleção de monstros que se joga na vertical, com um dedo só, e funciona
         com o celular em modo avião.</p>
 
-      <p lang="en">That last part was the first decision, and everything after it had to fit.</p>
-      <p lang="pt-BR">Essa última parte foi a primeira decisão, e tudo que veio depois teve que
-        caber nela.</p>
+      <p lang="en">From the start, I wanted a game people could play offline without depending on my backend.</p>
+      <p lang="pt-BR">Desde o começo, a ideia era ter um jogo que funcionasse offline, sem depender de backend.</p>
 
       <h2 lang="en">A game with no server</h2>
       <h2 lang="pt-BR">Um jogo sem servidor</h2>
 
-      <p lang="en">There is no account and there is no backend. Your Kin, your run through the
-        campaign, your settings and your purchase records sit on your device and nowhere else. I
-        do not have a copy and I cannot get one.</p>
-      <p lang="pt-BR">Não tem conta e não tem backend. Seus Kin, seu progresso na campanha, suas
-        configurações e seus registros de compra ficam no seu aparelho e em lugar nenhum além
-        dele. Eu não tenho cópia e não tenho como pegar.</p>
+      <p lang="en">There is no game account or gameplay backend. Progress, settings and purchase records are stored locally, with platform backups as an exception described below. I don't operate a save server.</p>
+      <p lang="pt-BR">Não tem conta do jogo nem backend de gameplay. O progresso, as configurações e os registros de compra ficam salvos localmente; as cópias de segurança das plataformas são uma exceção, que explico abaixo. Eu não opero um servidor de saves.</p>
 
-      <p lang="en">This was not a privacy stance I adopted and then congratulated myself for. It
-        was arithmetic. I am one person. A server is never a one-time cost. It has uptime, a bill
-        that arrives whether anyone played or not, migrations, an on-call rotation of exactly me,
-        and a data-protection surface that grows every time a country writes a new law. None of
-        that makes the game better at being a game.</p>
-      <p lang="pt-BR">Isso não foi postura de privacidade que eu adotei pra depois me achar o
-        máximo. Foi conta de chegada. Eu sou uma pessoa. Servidor nunca é custo de uma vez só. Tem
-        disponibilidade, tem fatura que chega mesmo que ninguém jogue, tem migração, tem plantão
-        de uma pessoa que sou eu, e tem superfície de proteção de dados que cresce toda vez que um
-        país escreve uma lei nova. Nada disso faz o jogo ser um jogo melhor.</p>
+      <p lang="en">It was a practical decision. I'm developing this game on my own. Running a backend means recurring infrastructure bills even when nobody plays, availability, migrations and being on call. For this game I didn't see enough benefit to justify that cost.</p>
+      <p lang="pt-BR">A decisão foi prática. Desenvolvo o jogo sozinho. Manter um backend significa pagar infraestrutura mesmo quando ninguém joga, garantir disponibilidade, fazer migrações e ficar de plantão. Para esse tipo de jogo, eu não via vantagem suficiente pra assumir esse custo.</p>
 
-      <p lang="en">What it buys is out of proportion to what it costs. The privacy policy is two
-        screens instead of twenty, and every line in it is true without my having to audit
-        anything to find out. No outage of mine can stop someone playing. There is no login
-        between a person and the first wave. When Apple and Google ask what I collect, the honest
-        answer is short, and short answers are the ones that survive review.</p>
-      <p lang="pt-BR">O que isso dá de volta é desproporcional ao que custou. A política de
-        privacidade tem duas telas em vez de vinte, e cada linha dela é verdade sem eu precisar
-        auditar nada pra descobrir. Nenhuma queda minha impede alguém de jogar. Não tem login
-        entre a pessoa e a primeira onda. Quando a Apple e o Google perguntam o que eu coleto, a
-        resposta honesta é curta, e resposta curta é a que passa na revisão.</p>
+      <p lang="en">Without a gameplay server, an infrastructure outage on my side can't stop people from playing. There's no login before the first match, and less data for me to manage. Store services and the ad network still need to be considered.</p>
+      <p lang="pt-BR">Sem servidor de gameplay, uma indisponibilidade da minha infraestrutura não impede ninguém de jogar. Também eliminei o login antes da primeira partida e reduzi a quantidade de dados que preciso administrar. Ainda tenho que considerar os serviços das lojas e a rede de anúncios.</p>
 
-      <p lang="en">The cost is real and it has a name. It is called "I reinstalled and lost
-        everything". I did not solve that with a server either. The profile, meaning the premium
-        currency, the unlocked items and the purchase records, is copied into iCloud key-value
-        storage on iOS and rides along with Android's own Auto Backup. Both platforms already run
-        a backup service. I am a guest in theirs instead of running mine, and a guest pays no
-        bill.</p>
-      <p lang="pt-BR">O custo existe e tem nome. Chama-se "reinstalei e perdi tudo". Isso eu
-        também não resolvi com servidor. O perfil, ou seja a moeda premium, os itens liberados e
-        os registros de compra, vai pra uma cópia no armazenamento chave-valor do iCloud no iOS e
-        pega carona no Auto Backup do próprio Android. As duas plataformas já rodam um serviço de
-        backup. Eu sou hóspede no delas em vez de manter o meu, e hóspede não paga conta.</p>
+      <p lang="en">Save recovery is the trade-off. Reinstalling can lose local data. On iOS, the profile (premium currency, unlocks and purchase records) can be backed up through iCloud key-value storage. On Android I use the system's Auto Backup. Recovery depends on those services and device settings; I don't run my own backend for it.</p>
+      <p lang="pt-BR">O ponto que exige cuidado é o backup. Se alguém reinstalar, pode perder dados locais. No iOS, o perfil (moeda premium, desbloqueios e registros de compra) pode ser copiado pelo armazenamento chave-valor do iCloud. No Android uso o Auto Backup do sistema. A recuperação depende da disponibilidade e das configurações desses serviços; não mantive um backend próprio pra isso.</p>
 
       <h2 lang="en">The board moves, the road does not</h2>
-      <h2 lang="pt-BR">O tabuleiro move, a estrada não</h2>
+      <h2 lang="pt-BR">O tabuleiro se move, a estrada não</h2>
 
-      <p lang="en">The mechanic the whole game hangs on is one sentence: the enemies' route never
-        changes, and the ground under it does.</p>
-      <p lang="pt-BR">A mecânica em que o jogo inteiro se apoia cabe numa frase. O caminho dos
-        inimigos nunca muda, e o chão embaixo dele muda.</p>
+      <p lang="en">The main mechanic is simple: the enemy route stays in place, while the ground beneath it can move.</p>
+      <p lang="pt-BR">A mecânica principal é simples: o caminho dos inimigos nunca muda, mas o chão embaixo dele pode se deslocar.</p>
 
       <p lang="en">After certain waves the rift takes a row or a column and shifts it. You are
         told which one, you can see both directions before committing, and then you choose. Your
@@ -167,16 +135,11 @@
           aparece o conjunto em inglês.</figcaption>
       </figure>
 
-      <p lang="en">Tower defense normally asks you to solve a map once. Get the shape right, and
-        the rest of the level is watching it work. I wanted the map to stay solvable and stop
-        being solved, so the thing you build is never finished, only current.</p>
-      <p lang="pt-BR">Tower defense normalmente pede que você resolva o mapa uma vez. Acertou o
-        desenho, o resto da fase é assistir aquilo funcionar. Eu queria que o mapa continuasse
-        resolvível e parasse de estar resolvido, então o que você monta nunca está pronto, só
-        está atual.</p>
+      <p lang="en">In many tower defense games you find a good formation and then spend much of the level watching it work. In Hordrift I wanted players to rethink that formation during a match without changing the enemy route.</p>
+      <p lang="pt-BR">Em muito tower defense, você encontra uma formação boa e passa boa parte da fase observando. No Hordrift quis obrigar o jogador a repensar essa formação durante a partida, sem mudar a rota dos inimigos.</p>
 
-      <h2 lang="en">Ads you have to go and get</h2>
-      <h2 lang="pt-BR">Anúncio que você tem que ir buscar</h2>
+      <h2 lang="en">Optional ads</h2>
+      <h2 lang="pt-BR">Anúncios opcionais</h2>
 
       <p lang="en">There are ads. They are rewarded, they show up on the results screen after a
         battle, and nothing in the game is behind one. If you never tap a single ad you lose
@@ -187,50 +150,23 @@
         recompensa que não pediu. Nenhum anúncio interrompe onda, e nenhum toca porque um
         cronômetro mandou.</p>
 
-      <p lang="en">This is the one place where having no server actually constrains the design
-        rather than freeing it. An ad network is the only thing in the build that talks to the
-        outside, so it is also the only paragraph in the privacy policy that is about someone
-        else's data collection instead of my absence of it. Keeping it optional is what keeps
-        that paragraph short.</p>
-      <p lang="pt-BR">É o único ponto em que não ter servidor restringe o projeto em vez de
-        liberar. A rede de anúncios é a única coisa no build que fala com o mundo lá fora, então
-        também é o único parágrafo da política de privacidade que trata da coleta de outra
-        empresa em vez da minha ausência de coleta. Manter opcional é o que mantém esse parágrafo
-        curto.</p>
+      <p lang="en">Ads require a connection and use an external service. The privacy policy therefore describes the ad network's data collection as well as platform services. Ads are not required for offline gameplay.</p>
+      <p lang="pt-BR">Os anúncios precisam de conexão e usam um serviço externo. Por isso a política de privacidade explica a coleta da rede de anúncios, além dos serviços de plataforma. Nenhum anúncio é necessário pra jogar offline.</p>
 
-      <h2 lang="en">Twelve, or fourteen</h2>
-      <h2 lang="pt-BR">Doze, ou quatorze</h2>
+      <h2 lang="en">Different store age ratings</h2>
+      <h2 lang="pt-BR">Classificação indicativa nas duas lojas</h2>
 
-      <p lang="en">Here is the small thing I did not expect, and it is the kind of thing nobody
-        tells you. The same build, with the same content and the same questionnaire answered the
-        same way, is rated 12+ by the App Store and 14 anos by Google Play in Brazil.</p>
-      <p lang="pt-BR">Tem uma coisa pequena que eu não esperava, e é o tipo de coisa que ninguém
-        avisa. O mesmo build, com o mesmo conteúdo e o mesmo questionário respondido igual,
-        recebe 12+ na App Store e 14 anos no Google Play no Brasil.</p>
+      <p lang="en">One thing I noticed during release: the same content received a 12+ App Store rating and a 14-year rating on Google Play in Brazil, even though the questionnaires were answered the same way.</p>
+      <p lang="pt-BR">Uma coisa que me chamou atenção na publicação: o mesmo conteúdo recebeu 12+ na App Store e 14 anos no Google Play no Brasil, mesmo com os questionários respondidos da mesma forma.</p>
 
-      <p lang="en">Neither is wrong. They are different systems answering to different bodies, and
-        Brazil's own classification sits behind the Google one. It only becomes a problem when you
-        go to write the age down somewhere outside the stores, like a page on your own site, and
-        discover there is no single number that is true. So that page does not carry one.</p>
-      <p lang="pt-BR">Nenhum dos dois está errado. São sistemas diferentes respondendo a órgãos
-        diferentes, e a classificação indicativa brasileira está por trás da do Google. Só vira
-        problema quando você vai escrever a idade em algum lugar fora das lojas, tipo uma página
-        no seu próprio site, e descobre que não existe um número só que seja verdade. Por isso
-        aquela página não traz nenhum.</p>
+      <p lang="en">The stores use different rating systems. That's why I didn't put a single age rating on the game page; check the store you're installing from.</p>
+      <p lang="pt-BR">As lojas trabalham com sistemas de classificação diferentes. Por isso não coloquei uma idade única na página do jogo; vale consultar a classificação da loja em que você vai instalar.</p>
 
       <h2 lang="en">Where it is now</h2>
       <h2 lang="pt-BR">Onde está agora</h2>
 
-      <p lang="en">The build on the stores today has forty campaign stages across four regions,
-        eighteen Kin, thirteen enemies and four bosses, plus endless mode, expeditions, daily
-        challenges and recruitment with pity. It shipped on 10 December and it has not stood still
-        since, which is the part I would not have predicted: a game with no server still gets
-        updated, it just gets updated through review.</p>
-      <p lang="pt-BR">O build que está nas lojas hoje tem quarenta fases de campanha em quatro
-        regiões, dezoito Kin, treze inimigos e quatro chefes, mais modo infinito, expedições,
-        desafios diários e recrutamento com pity. Saiu em 10 de dezembro e não parou desde então,
-        que é a parte que eu não teria previsto. Jogo sem servidor continua recebendo atualização,
-        só que a atualização passa pela revisão da loja.</p>
+      <p lang="en">At the time of this post, the build had forty campaign stages across four regions, eighteen Kin, thirteen enemies and four bosses, plus endless mode, expeditions, daily challenges and recruitment with pity. I've kept updating it since launch, through the stores' review process.</p>
+      <p lang="pt-BR">Na data deste post, o build tinha quarenta fases de campanha em quatro regiões, dezoito Kin, treze inimigos e quatro chefes, além de modo infinito, expedições, desafios diários e recrutamento com pity. Desde o lançamento continuo fazendo atualizações, que passam pela revisão das lojas.</p>
 
       <p lang="en">It is free on both stores. If you play it and something is wrong, the support
         page has an address that reaches me.</p>
@@ -276,8 +212,8 @@
 
         <p class="footer__exit"><span class="prompt__sign">$</span>exit<span class="cursor" aria-hidden="true">█</span></p>
         <p class="footer__note">
-          <span lang="en">Connection to youhide closed. Always learning, always shipping.</span>
-          <span lang="pt-BR">Conexão com youhide encerrada. Sempre aprendendo, sempre entregando.</span>
+          <span lang="en">Connection to youhide closed.</span>
+          <span lang="pt-BR">Conexão com youhide encerrada.</span>
         </p>
         <p class="footer__meta">Youri T. K. K. Mattar · Londrina, Brasil</p>
       </div>

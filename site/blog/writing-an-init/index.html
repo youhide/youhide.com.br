@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nothing above it to restart it: writing an init for Linux in Rust — youHide</title>
-<meta name="description" content="oxinit is a service manager and PID 1 for Linux written in Rust: no panic, unsafe quarantined in one file, one epoll loop on one thread, and TOML units that say what they mean.">
+<title>Writing oxinit: a Linux init and service manager in Rust — youHide</title>
+<meta name="description" content="How I designed PID 1: panic containment, isolated unsafe code, one epoll loop and TOML units, with tests on x86_64 and aarch64.">
 <meta name="author" content="Youri T. K. K. Mattar">
 <meta name="theme-color" content="#282a36">
 <link rel="canonical" href="https://youhide.com.br/blog/writing-an-init/">
 
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-09-04">
-<meta property="og:title" content="Nothing above it to restart it: writing an init for Linux in Rust">
-<meta property="og:description" content="PID 1 is the one process with no supervisor above it. oxinit is a service manager and PID 1 for Linux in Rust: what it refuses to do, and why the compiler is the one enforcing it.">
+<meta property="og:title" content="Writing oxinit: a Linux init and service manager in Rust — youHide">
+<meta property="og:description" content="How I designed PID 1: panic containment, isolated unsafe code, one epoll loop and TOML units, with tests on x86_64 and aarch64.">
 <meta property="og:url" content="https://youhide.com.br/blog/writing-an-init/">
 <meta property="og:image" content="https://youhide.com.br/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,8 +61,8 @@
       <div class="term__body">
         <div class="term__main">
           <p class="prompt"><span class="prompt__sign">$</span>cat writing-an-init.md</p>
-          <h1 class="page__title" id="page-title" lang="en">Nothing above it to restart it</h1>
-          <h1 class="page__title" lang="pt-BR">Não existe nada acima dele pra reiniciar</h1>
+          <h1 class="page__title" id="page-title" lang="en">Writing oxinit: a Linux init and service manager in Rust</h1>
+          <h1 class="page__title" lang="pt-BR">Criando o oxinit: um init e gerenciador de serviços Linux em Rust</h1>
           <div class="post__meta">
             <time class="post-date" datetime="2026-09-04">2026-09-04</time>
             <ul class="post-tags">
@@ -76,23 +76,11 @@
 
     <article class="section post prose">
 
-      <p lang="en">This one started as an itch. I wanted to build something for Linux. Not for a cluster,
-        not for work, just for Linux. So I went looking for the smallest piece of the system
-        I did not understand all the way down. I ended up writing an init.</p>
-      <p lang="pt-BR">Este aqui começou de uma cisma. Eu queria construir alguma coisa pro Linux. Não
-        pra um cluster, não pro trabalho, só pro Linux. Então fui procurar a menor peça do sistema
-        que eu não entendia até o fundo. Acabei escrevendo um init.</p>
+      <p lang="en">I wanted to build something for Linux, outside the context of work or clusters. I started looking into a part of the system I didn't understand in depth and ended up implementing an init in Rust.</p>
+      <p lang="pt-BR">Queria construir alguma coisa pro Linux, fora do contexto de trabalho ou de clusters. Fui estudar uma parte do sistema que ainda não conhecia a fundo e acabei implementando um init em Rust.</p>
 
-      <p lang="en">It is called <strong>oxinit</strong>: a service manager and PID 1, written in Rust,
-        dual-licensed MIT or Apache-2.0, and honestly labelled pre-alpha. First commit on 8 August
-        2026, <code>v0.1.0</code> tagged on the 11th. Four days, which is not a boast about speed. An
-        init is a small program with an enormous blast radius, and most of those four days went into
-        deciding what it would refuse to do.</p>
-      <p lang="pt-BR">Ele se chama <strong>oxinit</strong>: um gerenciador de serviços e PID 1, escrito
-        em Rust, com licença dupla MIT ou Apache-2.0, e marcado como pre-alpha, que é o que ele é. Primeiro
-        commit em 8 de agosto de 2026, <code>v0.1.0</code> marcado no dia 11. Quatro dias, o que não é
-        vaidade de velocidade. Um init é um programa pequeno com um raio de dano enorme, e a maior
-        parte desses quatro dias foi decidir o que ele ia se recusar a fazer.</p>
+      <p lang="en"><strong>oxinit</strong> is a service manager and PID 1, licensed MIT or Apache-2.0 and still pre-alpha. The first commit was on 8 August 2026, and <code>v0.1.0</code> was tagged on the 11th. Four days of work, much of it spent defining what the init should and shouldn't do.</p>
+      <p lang="pt-BR">O <strong>oxinit</strong> é um gerenciador de serviços e PID 1, com licença MIT ou Apache-2.0, ainda em pre-alpha. Fiz o primeiro commit em 8 de agosto de 2026 e marquei a <code>v0.1.0</code> no dia 11. Quatro dias de trabalho, boa parte deles definindo o que o init deveria e não deveria fazer.</p>
 
       <h2 lang="en">The process that cannot fail</h2>
       <h2 lang="pt-BR">O processo que não pode falhar</h2>
@@ -105,65 +93,33 @@
         de todos os outros processos da máquina, e tem uma propriedade que nada mais no sistema tem: se
         ele sai, o kernel entra em panic. Não existe supervisor acima dele. Nada o reinicia.</p>
 
-      <p lang="en">I spend my working hours on infrastructure, so that shape is familiar in an
-        uncomfortable way. Every runbook I have ever written assumes something above the failing thing
-        is still alive to notice it failed. Here, nothing is. That single fact is the entire design
-        brief.</p>
-      <p lang="pt-BR">Eu passo minhas horas de trabalho em infraestrutura, então esse formato é
-        familiar de um jeito desconfortável. Todo runbook que eu já escrevi assume que alguma coisa
-        acima do que falhou continua viva pra perceber que falhou. Aqui, não tem nada. Esse fato
-        sozinho é o briefing inteiro do projeto.</p>
+      <p lang="en">In infrastructure, most runbooks assume something else is still running to detect and recover a failure. PID 1 doesn't have that layer above it. That was my main concern when designing the architecture.</p>
+      <p lang="pt-BR">Em infraestrutura, quase todo runbook pressupõe que alguma coisa continua rodando pra detectar e recuperar uma falha. No PID 1 não há essa camada acima dele. Foi a minha principal preocupação ao definir a arquitetura.</p>
 
       <blockquote lang="en">Every other process on a Linux box has a parent that outlives its
         mistakes. PID 1 does not.</blockquote>
       <blockquote lang="pt-BR">Todo outro processo numa máquina Linux tem um pai que sobrevive aos
         erros dele. O PID 1 não tem.</blockquote>
 
-      <h2 lang="en">No panic, and the compiler enforces it</h2>
-      <h2 lang="pt-BR">Sem panic, e quem garante é o compilador</h2>
+      <h2 lang="en">Avoiding panics in PID 1</h2>
+      <h2 lang="pt-BR">Evitar panics no PID 1</h2>
 
-      <p lang="en">The first rule is that PID 1 does not panic. Saying it is easy; it needed actual
-        machinery. The binary is built with <code>panic = "unwind"</code> and never <code>abort</code>,
-        because an abort in PID 1 <em>is</em> a kernel panic. Every handler in the event loop runs
-        inside <code>catch_unwind</code>. The <code>oxinit</code> crate denies <code>unwrap</code>,
-        <code>expect</code>, <code>panic</code> and slice indexing outright: the compiler refuses the
-        shortcut rather than trusting me not to take it at 2am.</p>
-      <p lang="pt-BR">A primeira regra é que o PID 1 não dá panic. Dizer é fácil; garantir deu
-        trabalho. O binário é compilado com <code>panic = "unwind"</code> e nunca
-        <code>abort</code>, porque um abort no PID 1 <em>é</em> um kernel panic. Todo handler do event
-        loop roda dentro de <code>catch_unwind</code>. O crate <code>oxinit</code> proíbe
-        <code>unwrap</code>, <code>expect</code>, <code>panic</code> e indexação de slice: o
-        compilador recusa o atalho em vez de confiar que eu não vou tomá-lo às 2 da manhã.</p>
+      <p lang="en">The binary uses <code>panic = "unwind"</code> rather than <code>abort</code>, because aborting PID 1 causes a kernel panic. Every event-loop handler runs inside <code>catch_unwind</code>. The <code>oxinit</code> crate also forbids <code>unwrap</code>, <code>expect</code>, <code>panic</code> and slice indexing. It's another guard against programming errors.</p>
+      <p lang="pt-BR">O binário usa <code>panic = "unwind"</code>, não <code>abort</code>, porque abortar o PID 1 causa kernel panic. Cada handler do event loop roda dentro de <code>catch_unwind</code>. O crate <code>oxinit</code> também proíbe <code>unwrap</code>, <code>expect</code>, <code>panic</code> e indexação de slice. É mais uma proteção contra erros de programação.</p>
 
-      <p lang="en">And when the loop genuinely cannot continue, it still does not exit. It spawns
-        <code>/bin/sh</code> on the console, because a machine with a shell on it is recoverable and a
-        machine whose PID 1 is gone is not.</p>
-      <p lang="pt-BR">E quando o loop realmente não consegue continuar, ele ainda assim não sai. Ele
-        lança <code>/bin/sh</code> no console, porque uma máquina com um shell nela é recuperável e uma
-        máquina cujo PID 1 sumiu não é.</p>
+      <p lang="en">If the loop can't continue, the fallback keeps the process alive and starts <code>/bin/sh</code> on the console, giving the operator a chance to recover the machine instead of losing PID 1.</p>
+      <p lang="pt-BR">Se o loop não consegue continuar, a ideia é manter o processo vivo e abrir <code>/bin/sh</code> no console, dando uma chance de recuperar a máquina em vez de perder o PID 1.</p>
 
       <h2 lang="en">The unsafe lives in one file</h2>
       <h2 lang="pt-BR">O unsafe mora em um arquivo só</h2>
 
-      <p lang="en">Syscalls go through <code>rustix</code>, and whatever <code>unsafe</code> remains is
-        quarantined in a single module with a <code>// SAFETY:</code> comment per block stating the
-        invariant. That is not a convention I promised in a document and then policed by hand: the
-        crate denies <code>unsafe_code</code>, exactly one module relaxes it, and every crate that
-        should contain none carries <code>forbid</code>. It is a property of the build, so it cannot
-        quietly stop being true.</p>
-      <p lang="pt-BR">As syscalls passam por <code>rustix</code>, e o <code>unsafe</code> que sobra
-        está isolado num único módulo, com um comentário <code>// SAFETY:</code> por bloco declarando a
-        invariante. Isso não é uma convenção que eu prometi num documento e depois fiscalizei na mão: o
-        crate proíbe <code>unsafe_code</code>, exatamente um módulo relaxa isso, e todo crate que não
-        deveria ter nenhum carrega <code>forbid</code>. É uma propriedade do build, então não tem como
-        deixar de ser verdade em silêncio.</p>
+      <p lang="en">Syscalls go through <code>rustix</code>. The remaining <code>unsafe</code> is isolated in one module, with <code>// SAFETY:</code> comments documenting the invariants. The build disallows <code>unsafe_code</code> outside that module; crates that don't need it use <code>forbid</code>.</p>
+      <p lang="pt-BR">As syscalls passam por <code>rustix</code>. O <code>unsafe</code> restante fica num módulo isolado, com comentários <code>// SAFETY:</code> documentando as invariantes. A política do build proíbe <code>unsafe_code</code> fora desse módulo, e os crates que não precisam disso usam <code>forbid</code>.</p>
 
       <p lang="en">It paid off somewhere I could measure. oxinit compiled and ran on aarch64 unchanged,
         and <code>cargo xtask test-boot --arch all</code> boots both architectures and runs the same
         twenty-six checks on each.</p>
-      <p lang="pt-BR">Isso rendeu num lugar onde deu pra medir. O oxinit compilou e rodou em aarch64
-        sem alterar nada, e <code>cargo xtask test-boot --arch all</code> boota as duas arquiteturas e
-        roda as mesmas vinte e seis verificações em cada uma.</p>
+      <p lang="pt-BR">O oxinit também compilou e rodou em aarch64 sem alterações. O comando <code>cargo xtask test-boot --arch all</code> inicia as duas arquiteturas e roda as mesmas 26 verificações em cada uma.</p>
 
       <h2 lang="en">One loop, one thread, no async runtime</h2>
       <h2 lang="pt-BR">Um loop, uma thread, sem runtime async</h2>
@@ -182,11 +138,7 @@
         PID 1 kills the machine. PID 1 never reads a byte of service output: it creates the pipe,
         hands the write end to the child and the read end to <code>oxlogd</code>, so a service writing
         a megabyte a second cannot make PID 1 do any work at all.</p>
-      <p lang="pt-BR">O CLI e o escritor de log são programas separados que falam com ele por um socket
-        unix, pelo motivo que você imagina: um bug no escritor de log mata o escritor de log, e um bug
-        no PID 1 mata a máquina. O PID 1 nunca lê um byte da saída de um serviço: ele cria o pipe,
-        entrega a ponta de escrita pro filho e a ponta de leitura pro <code>oxlogd</code>, então um
-        serviço escrevendo um megabyte por segundo não consegue fazer o PID 1 trabalhar.</p>
+      <p lang="pt-BR">O CLI e o escritor de log são processos separados e falam com o init por socket Unix. Um bug no logger não deve derrubar o PID 1. O init cria o pipe e entrega a escrita pro serviço e a leitura pro <code>oxlogd</code>; assim ele não precisa processar diretamente todo o volume de logs dos serviços.</p>
 
       <h2 lang="en">"Needs it running" and "starts after it" are different sentences</h2>
       <h2 lang="pt-BR">"Precisa dele rodando" e "inicia depois dele" são frases diferentes</h2>
@@ -224,17 +176,11 @@ user        = "sshd"</pre>
         processo existir. O boot é uma fila drenada pelo event loop, não um laço disparando starts em
         ordem.</p>
 
-      <h2 lang="en">The non-goals are load-bearing</h2>
-      <h2 lang="pt-BR">Os não-objetivos sustentam o projeto</h2>
+      <h2 lang="en">What's outside the scope</h2>
+      <h2 lang="pt-BR">O que ficou fora do escopo</h2>
 
-      <p lang="en">oxinit does not resolve DNS, does not implement NTP, does not manage network
-        configuration or logins, does not run containers (it runs <em>inside</em> one, as PID 1) and
-        does not boot the machine. It is what a distribution's initramfs hands over to, not a
-        bootloader.</p>
-      <p lang="pt-BR">O oxinit não resolve DNS, não implementa NTP, não gerencia configuração de rede
-        nem logins, não roda containers (ele roda <em>dentro</em> de um, como PID 1) e não boota a
-        máquina. Ele é pra quem o initramfs de uma distribuição entrega o controle, não um
-        bootloader.</p>
+      <p lang="en">oxinit doesn't implement DNS or NTP, manage networking, logins or containers. It can run <em>inside</em> a container as PID 1. On a Linux system, it receives control from the initramfs; it's not a bootloader.</p>
+      <p lang="pt-BR">O oxinit não implementa DNS ou NTP, nem gerencia rede, logins ou containers. Ele pode rodar <em>dentro</em> de um container, como PID 1. Num sistema Linux, recebe o controle do initramfs; não é um bootloader.</p>
 
       <p lang="en">It also will not read systemd unit files. Supporting a subset of
         <code>.service</code> means adopting a specification defined by another project's
@@ -243,16 +189,10 @@ user        = "sshd"</pre>
         activation, which is a different thing entirely: those are small, stable, documented wire
         protocols that unmodified daemons already speak. A runtime protocol is not a configuration
         language.</p>
-      <p lang="pt-BR">Ele também não vai ler arquivos de unit do systemd. Suportar um subconjunto de
-        <code>.service</code> significa adotar uma especificação definida pela implementação de outro
-        projeto em vez de por um documento, e o subconjunto que você implementa nunca é o subconjunto
-        que a sua distribuição realmente usa. Ele <em>implementa</em> <code>sd_notify</code> e ativação
-        por socket, o que é outra coisa completamente: são protocolos de comunicação pequenos, estáveis
-        e documentados que daemons sem modificação já falam. Um protocolo de runtime não é uma linguagem
-        de configuração.</p>
+      <p lang="pt-BR">Também não pretendo aceitar units do systemd. Implementar um subconjunto de <code>.service</code> geraria compatibilidade parcial com a especificação e com os comportamentos específicos de cada distro. O oxinit <em>implementa</em> <code>sd_notify</code> e ativação por socket porque são protocolos documentados que daemons existentes já usam. Isso é diferente de interpretar o formato de configuração completo.</p>
 
-      <h2 lang="en">Why Rust, in this specific place</h2>
-      <h2 lang="pt-BR">Por que Rust, neste lugar específico</h2>
+      <h2 lang="en">Why I chose Rust for PID 1</h2>
+      <h2 lang="pt-BR">Por que escolhi Rust para o PID 1</h2>
 
       <p lang="en">The inits most distributions ship are written in C: systemd, OpenRC, runit, s6. The
         Rust attempts either stalled (rustysd is unmaintained) or explicitly declined to be PID 1, as
@@ -261,19 +201,11 @@ user        = "sshd"</pre>
         As tentativas em Rust ou pararam (o rustysd está sem manutenção) ou recusaram explicitamente
         ser PID 1, como o initd fez.</p>
 
-      <p lang="en">PID 1 owns the cgroup hierarchy, holds the file descriptors for socket activation,
-        and decides the order in which the machine shuts down. That is a very large blast radius for a
-        language in which a bounds error is a memory error. The properties Rust enforces at compile
-        time are worth more in PID 1 than anywhere else on the system, which is exactly the place
-        nobody had put them.</p>
-      <p lang="pt-BR">O PID 1 é dono da hierarquia de cgroups, guarda os descritores de arquivo da
-        ativação por socket, e decide a ordem em que a máquina desliga. Isso é um raio de dano muito
-        grande pra uma linguagem em que um acesso fora dos limites é um erro de memória. As propriedades que o
-        Rust garante em tempo de compilação valem mais no PID 1 do que em qualquer outro lugar do
-        sistema, que é exatamente o lugar onde ninguém as tinha colocado.</p>
+      <p lang="en">PID 1 manages cgroups, file descriptors and service shutdown order. It's a critical process, so Rust's compile-time protections against several classes of memory errors make sense here.</p>
+      <p lang="pt-BR">O PID 1 gerencia cgroups, descritores de arquivo e a ordem de desligamento dos serviços. É um processo crítico, e ter as garantias do Rust contra várias classes de erros de memória em tempo de compilação faz bastante sentido aqui.</p>
 
-      <h2 lang="en">Where it is now</h2>
-      <h2 lang="pt-BR">Onde está agora</h2>
+      <h2 lang="en">Project status at v0.1.0</h2>
+      <h2 lang="pt-BR">Estado do projeto na v0.1.0</h2>
 
       <p lang="en">Milestones M0 through M16 are done and the roadmap is closed. It boots under QEMU on
         x86_64 and aarch64, runs a real Alpine userspace, and works as a container's PID 1: fourteen
@@ -281,21 +213,12 @@ user        = "sshd"</pre>
         unit parser, the dependency graph and the restart policy) have no OS dependency at all and
         test on any host, with no VM and no kernel. That is deliberate, because that is where the logic
         errors actually live.</p>
-      <p lang="pt-BR">Os milestones M0 até M16 estão fechados e o roadmap está encerrado. Ele boota sob
-        QEMU em x86_64 e aarch64, roda um userspace Alpine de verdade, e funciona como PID 1 de
-        container: catorze crates, cerca de 12.500 linhas de Rust, 148 funções
-        <code>#[test]</code>. Três desses crates (o parser de unit, o grafo de dependências e a política
-        de restart) não têm dependência de sistema operacional nenhuma e testam em qualquer
-        host, sem VM e sem kernel. Isso é de propósito, porque é ali que os erros de lógica realmente
-        moram.</p>
+      <p lang="pt-BR">Na data deste post, os milestones M0 a M16 estavam concluídos. O oxinit iniciava sob QEMU em x86_64 e aarch64 com um userspace Alpine real e também rodava como PID 1 de containers. Eram catorze crates, cerca de 12.500 linhas de Rust e 148 funções <code>#[test]</code>. O parser de units, o grafo de dependências e a política de restart não dependem do sistema operacional; consigo testá-los sem VM e sem kernel Linux.</p>
 
       <p lang="en">It is pre-alpha and I mean it literally: nothing is stable, and the unit format may
         change between any two releases. If you would rather see it than take my word for it, the demo
         is a 4.6 MB <code>FROM scratch</code> image and needs nothing but Docker:</p>
-      <p lang="pt-BR">É pre-alpha e eu digo isso literalmente: nada é estável, e o formato das units
-        pode mudar entre dois releases quaisquer. Se você prefere ver a coisa em vez de acreditar em
-        mim, a demo é uma imagem <code>FROM scratch</code> de 4,6 MB e não precisa de nada além de
-        Docker:</p>
+      <p lang="pt-BR">Ainda é pre-alpha, nada estável e o formato de units pode mudar entre releases. Dá pra testar uma demo numa imagem <code>FROM scratch</code> de 4,6 MB, usando apenas Docker:</p>
 
 <pre>docker run --rm --name oxinit-demo -p 8080:8080 ghcr.io/youhide/oxinit:demo</pre>
 
@@ -311,14 +234,8 @@ user        = "sshd"</pre>
         outro desfecho. O código está em
         <a href="https://github.com/youhide/oxinit">github.com/youhide/oxinit</a>.</p>
 
-      <p lang="en">I set out to build something for Linux and ended up in the one process on the
-        machine that has nothing above it. I would not put it under anything I cared about yet. But it
-        boots, it supervises, it shuts down in the right order, and every line of the reason it can be
-        trusted to do that is in the repository rather than in this post.</p>
-      <p lang="pt-BR">Eu queria fazer alguma coisa pro Linux e acabei no único processo da máquina que
-        não tem nada acima dele. Eu ainda não colocaria ele embaixo de nada que me importasse.
-        Mas ele boota, supervisiona, desliga na ordem certa, e cada linha do motivo pelo qual dá pra
-        confiar nisso está no repositório, não neste post.</p>
+      <p lang="en">I wouldn't use oxinit in production yet. But it boots, supervises services and shuts down in the correct order in the tested scenarios. The source and tests are in the repository for anyone who wants to follow along.</p>
+      <p lang="pt-BR">Eu ainda não usaria o oxinit em produção. Mas ele já inicializa, supervisiona os serviços e desliga na ordem correta nos cenários testados. O código e os testes estão no repositório pra quem quiser acompanhar.</p>
 
     </article>
 
@@ -348,8 +265,8 @@ user        = "sshd"</pre>
 
         <p class="footer__exit"><span class="prompt__sign">$</span>exit<span class="cursor" aria-hidden="true">█</span></p>
         <p class="footer__note">
-          <span lang="en">Connection to youhide closed. Always learning, always shipping.</span>
-          <span lang="pt-BR">Conexão com youhide encerrada. Sempre aprendendo, sempre entregando.</span>
+          <span lang="en">Connection to youhide closed.</span>
+          <span lang="pt-BR">Conexão com youhide encerrada.</span>
         </p>
         <p class="footer__meta">Youri T. K. K. Mattar · Londrina, Brasil</p>
       </div>

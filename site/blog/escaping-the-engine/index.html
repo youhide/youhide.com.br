@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The engine was not a choice: eight years in the games industry — youHide</title>
-<meta name="description" content="Eight years in the games industry, 2017 to 2025, on the infrastructure side of studios locked into Unity, and why every tool I pick now is picked against that.">
+<title>Eight years of game infrastructure: what I learned working with Unity — youHide</title>
+<meta name="description" content="Engine version upgrades, isolated tests, CI iteration time and licensing. How eight years in game infrastructure shaped the tools I choose now.">
 <meta name="author" content="Youri T. K. K. Mattar">
 <meta name="theme-color" content="#282a36">
 <link rel="canonical" href="https://youhide.com.br/blog/escaping-the-engine/">
 
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-09-01">
-<meta property="og:title" content="The engine was not a choice: eight years in the games industry">
-<meta property="og:description" content="Not a review of Unity. The four ways an engine reaches the infrastructure side of a studio: the version pin, logic that cannot leave the editor, the iteration loop, and a licence you do not control.">
+<meta property="og:title" content="Eight years of game infrastructure: what I learned working with Unity — youHide">
+<meta property="og:description" content="Engine version upgrades, isolated tests, CI iteration time and licensing. How eight years in game infrastructure shaped the tools I choose now.">
 <meta property="og:url" content="https://youhide.com.br/blog/escaping-the-engine/">
 <meta property="og:image" content="https://youhide.com.br/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,8 +61,8 @@
       <div class="term__body">
         <div class="term__main">
           <p class="prompt"><span class="prompt__sign">$</span>cat escaping-the-engine.md</p>
-          <h1 class="page__title" id="page-title" lang="en">The engine was not a choice</h1>
-          <h1 class="page__title" lang="pt-BR">A engine não era uma escolha</h1>
+          <h1 class="page__title" id="page-title" lang="en">Eight years of game infrastructure: what I learned working with Unity</h1>
+          <h1 class="page__title" lang="pt-BR">Oito anos de infraestrutura de games: o que aprendi trabalhando com Unity</h1>
           <div class="post__meta">
             <time class="post-date" datetime="2026-09-01">2026-09-01</time>
             <ul class="post-tags">
@@ -76,29 +76,14 @@
 
     <article class="section post prose">
 
-      <p lang="en">I spent eight years in the games industry, from 2017 to 2025. Not writing gameplay.
-        I was on the other side of the wall: infrastructure, build pipelines, CI, and the technical
-        decisions a team then lives with for years. In every studio I worked at, the engine was Unity.
-        In none of them was that a decision anyone in the room had made.</p>
-      <p lang="pt-BR">Passei oito anos na indústria de games, de 2017 a 2025. Não escrevendo gameplay.
-        Eu estava do outro lado do muro: infraestrutura, pipeline de build, CI, e as decisões
-        técnicas com as quais um time depois convive por anos. Em todos os estúdios onde trabalhei, a
-        engine era Unity. Em nenhum deles isso tinha sido uma decisão tomada por alguém na sala.</p>
+      <p lang="en">I spent eight years in games, from 2017 to 2025, working mainly on infrastructure, build pipelines and CI rather than gameplay. Every studio I joined already used Unity.</p>
+      <p lang="pt-BR">Trabalhei oito anos na indústria de games, de 2017 a 2025, principalmente com infraestrutura, pipelines de build e CI, não com gameplay. Em todos os estúdios onde trabalhei, a Unity já era usada quando cheguei.</p>
 
-      <p lang="en">That distinction matters more than it sounds. A choice can be revisited. An
-        inherited condition just gets paid for, month after month, by whoever sits closest to the
-        machine. That was usually me.</p>
-      <p lang="pt-BR">Essa distinção importa mais do que parece. Uma escolha pode ser revista. Uma
-        condição herdada só é paga, mês após mês, por quem está sentado mais perto da máquina.
-        Normalmente eu.</p>
+      <p lang="en">When you join a project with an established engine and version, many technical decisions were made years ago. Infrastructure teams have to deal with their consequences.</p>
+      <p lang="pt-BR">Quando você entra num projeto com uma engine e uma versão estabelecidas, muitas decisões técnicas já foram tomadas anos antes. Quem cuida da infraestrutura precisa lidar com essas consequências.</p>
 
-      <p lang="en">So this is not a review of Unity. I am the wrong person to ask about its editor or
-        its asset workflow. I barely touched them. It is a list of the four ways an engine arrived on
-        my side of the wall, and why every tool I have picked since is picked against them.</p>
-      <p lang="pt-BR">Então isto não é uma review do Unity. Sou a pessoa errada pra perguntar sobre o
-        editor dele ou o fluxo de assets. Eu mal encostava neles. É uma lista das quatro maneiras
-        pelas quais uma engine chegava do meu lado do muro, e por que toda ferramenta que escolhi
-        desde então é escolhida contra elas.</p>
+      <p lang="en">This isn't a review of Unity's editor or asset workflow, which I barely worked with. I want to cover four problems I encountered on the infrastructure side and how they shape my choice of tools today.</p>
+      <p lang="pt-BR">Não é uma review do editor da Unity ou do fluxo de assets, áreas em que eu mal trabalhava. Quero falar de quatro problemas que encontrei na infraestrutura dos projetos e como eles influenciam as ferramentas que escolho hoje.</p>
 
       <h2 lang="en">The version nobody upgrades</h2>
       <h2 lang="pt-BR">A versão que ninguém atualiza</h2>
@@ -115,99 +100,55 @@
         plataforma precisava de um plugin mais novo. Aí um prazo de loja precisava do SDK de
         plataforma.</p>
 
-      <p lang="en">It is the oldest shape in operations: deferring maintenance saves money until
-        the day it doesn't. The version pin is the cleanest example of it I know. The debt is
-        invisible for three years, and then it is the only thing on the board.</p>
-      <p lang="pt-BR">É a história mais velha de operação: adiar manutenção economiza dinheiro até o
-        dia em que não economiza. A trava de versão é o exemplo mais limpo disso que eu conheço. A
-        dívida fica invisível por três anos, e aí ela é a única coisa no quadro.</p>
+      <p lang="en">That's accumulated technical debt. Postponing an engine upgrade feels like saving time until a dependency or a store deadline makes the update mandatory.</p>
+      <p lang="pt-BR">É dívida técnica acumulada. Adiar o upgrade parece economizar tempo até o dia em que uma dependência ou um prazo de loja torna a atualização obrigatória.</p>
 
       <h2 lang="en">If it doesn't run without the editor, it doesn't run in CI</h2>
       <h2 lang="pt-BR">Se não roda sem o editor, não roda em CI</h2>
 
-      <p lang="en">This is the one that cost me the most hours. When the rules of the game live in
-        scenes, prefabs and components, there is no seam to test against. You cannot load the logic,
-        run it, and assert on the result. You can only start the whole engine and look.</p>
-      <p lang="pt-BR">Essa é a que mais me custou horas. Quando as regras do jogo moram em cenas,
-        prefabs e componentes, não tem por onde encaixar um teste. Você não consegue carregar a lógica,
-        rodar e verificar o resultado. Você só consegue subir a engine inteira e olhar.</p>
+      <p lang="en">This one cost me a lot of hours. When logic is spread across scenes, prefabs and components, testing it in isolation is harder. I have to start the engine to check the result.</p>
+      <p lang="pt-BR">Esse problema me consumiu muitas horas. Quando a lógica está espalhada por cenas, prefabs e componentes, é muito mais difícil testá-la isoladamente. Preciso iniciar a engine pra verificar o resultado.</p>
 
-      <p lang="en">A pipeline built on top of that is not a pipeline, it is a ritual: a machine that
-        needs a licence and a GPU, an editor process that takes minutes to reach the point where it
-        could tell you anything, and a failure mode where the build is red because a runner filled its
-        disk, not because the code is wrong. Feedback that slow stops changing behaviour. People
-        stop reading it.</p>
-      <p lang="pt-BR">Um pipeline construído em cima disso não é um pipeline, é um ritual: uma máquina
-        que precisa de licença e de GPU, um processo de editor que leva minutos pra chegar no ponto em
-        que poderia te dizer alguma coisa, e um modo de falha em que o build fica vermelho porque um
-        runner encheu o disco, não porque o código está errado. Feedback tão lento deixa de mudar
-        comportamento. As pessoas param de ler.</p>
+      <p lang="en">The pipeline ends up depending on a licensed machine with a GPU, editor startup and enough disk space on the runners. Sometimes the failure is in the environment rather than the code. The slower the feedback, the harder it is to keep tests in the development workflow.</p>
+      <p lang="pt-BR">O pipeline acaba dependendo de uma máquina com licença e GPU, da inicialização do editor e de runners com bastante espaço em disco. Às vezes nem é o código que falhou: foi o ambiente. Quanto mais demora o feedback, mais difícil manter os testes no fluxo de desenvolvimento.</p>
 
       <blockquote lang="en">A test that needs a GPU is not a test. It is a rehearsal.</blockquote>
       <blockquote lang="pt-BR">Um teste que precisa de GPU não é um teste. É um ensaio.</blockquote>
 
-      <p lang="en">That contrast is why everything I write now starts at the same boundary: the
-        rules go in a plain Rust library that depends on no renderer and runs headless, so a batch of
-        runs can go straight into a CSV with no GPU and no window anywhere in the process. I did not
-        reach that boundary from theory. I reached it from eight years of wanting it and not having
-        it.</p>
-      <p lang="pt-BR">Esse contraste é a razão de tudo que eu escrevo hoje começar na mesma fronteira:
-        as regras vão numa biblioteca Rust comum, que não depende de renderizador nenhum e roda
-        headless, então uma leva de execuções vai direto pra um CSV, sem GPU e sem janela em lugar
-        nenhum do processo. Eu não cheguei nessa fronteira pela teoria. Cheguei nela por oito anos de
-        querer e não ter.</p>
+      <p lang="en">Today I prefer keeping simulation rules in a shared Rust library independent of the renderer. I can run headless batches and export CSVs without opening a window or using a GPU. That decision came from problems I've encountered in CI.</p>
+      <p lang="pt-BR">Hoje prefiro separar a lógica das minhas simulações numa biblioteca Rust comum sem dependência do renderizador. Posso rodar headless, em lote, gerar CSV, sem GPU nem janela. Essa decisão veio de problemas que já enfrentei em CI.</p>
 
-      <h2 lang="en">The iteration loop belongs to the tool, not to you</h2>
-      <h2 lang="pt-BR">O loop de iteração é da ferramenta, não seu</h2>
+      <h2 lang="en">How long does it take to test a change?</h2>
+      <h2 lang="pt-BR">Quanto tempo custa testar uma mudança?</h2>
 
       <p lang="en">Compile, wait, enter play mode, wait, navigate back to the state you were testing,
         look, change one number, repeat. Each wait is small enough to defend in a meeting and large
         enough to decide how people work. Teams adapt to it: bigger changes, batched less often,
         checked later, because when the cost of checking is high, checking becomes something you
         schedule instead of something you do.</p>
-      <p lang="pt-BR">Compilar, esperar, entrar em play mode, esperar, navegar de volta até o estado
-        que você estava testando, olhar, mudar um número, repetir. Cada espera é pequena o suficiente
-        pra ser defendida numa reunião e grande o suficiente pra decidir como as pessoas trabalham. Os
-        times se adaptam: mudanças maiores, agrupadas com menos frequência, conferidas mais tarde,
-        porque quando o custo de conferir é alto, conferir vira algo que você agenda em vez de algo
-        que você faz.</p>
+      <p lang="pt-BR">Compilar, esperar o play mode, voltar ao cenário que estava testando, alterar um número e repetir. Cada etapa adiciona um pouco de espera. Com o tempo, os times acabam agrupando mudanças e validando com menos frequência, porque rodar a verificação ficou caro.</p>
 
-      <p lang="en">That is a design decision about your team, and the tool made it. Across eight years
-        I watched it grow the same habits in studios that had nothing else in common.</p>
-      <p lang="pt-BR">Isso é uma decisão de design sobre o seu time, e quem tomou foi a ferramenta. Ao
-        longo de oito anos eu vi isso criar os mesmos hábitos em estúdios que não tinham mais nada em
-        comum.</p>
+      <p lang="en">I've seen the same behavior across several studios. A tool's iteration time directly affects how a team works.</p>
+      <p lang="pt-BR">Vi esse comportamento em vários estúdios. O tempo de iteração da ferramenta afeta diretamente a forma como o time desenvolve.</p>
 
-      <h2 lang="en">The variable that isn't yours</h2>
-      <h2 lang="pt-BR">A variável que não é sua</h2>
+      <h2 lang="en">Licensing and vendor dependency</h2>
+      <h2 lang="pt-BR">Licenciamento e dependência de fornecedor</h2>
 
       <p lang="en">The last one is not technical, and it is the one that changed how I choose tools.
         The terms under which the engine could be used were always somebody else's to change:
         licensing, price, what counts as a seat, what the runtime is allowed to do. When those terms
         moved, the studio held a meeting that was not about the game, and the outcome of that meeting
         was not ours to write.</p>
-      <p lang="pt-BR">A última não é técnica, e é a que mudou o jeito como eu escolho ferramentas. Os
-        termos sob os quais a engine podia ser usada sempre estiveram na mão de outra pessoa:
-        licenciamento, preço, o que conta como um assento, o que o runtime pode fazer. Quando esses
-        termos se mexiam, o estúdio fazia uma reunião que não era sobre o jogo, e o resultado dessa
-        reunião não era a gente que decidia.</p>
+      <p lang="pt-BR">Além de tudo isso, os termos de uso da engine dependem de uma empresa externa: preço, licenciamento, número de assentos e condições do runtime. Quando eles mudam, o estúdio precisa avaliar o impacto antes de continuar o desenvolvimento.</p>
 
-      <p lang="en">I run infrastructure for a living, so I have a name for that: a single point of
-        failure with a sales department. You can engineer around a service that goes down. You cannot
-        engineer around a licence.</p>
-      <p lang="pt-BR">Eu vivo de operar infraestrutura, então eu tenho um nome pra isso: um ponto
-        único de falha com departamento comercial. Dá pra contornar um serviço que cai. Não dá pra
-        contornar uma licença.</p>
+      <p lang="en">I treat that as an infrastructure risk too. You can make a contingency plan for a service outage; changing the license or engine of an established project is a different matter.</p>
+      <p lang="pt-BR">Pra mim, isso também é um risco de infraestrutura. Dá pra criar um plano de contingência pra um serviço indisponível; trocar a licença ou a engine de um projeto estabelecido é outra história.</p>
 
       <h2 lang="en">What I ask of a tool now</h2>
       <h2 lang="pt-BR">O que eu exijo de uma ferramenta hoje</h2>
 
-      <p lang="en">I did not leave looking for a better engine. I left looking for tools that fail in
-        ways I can do something about. There are three I actually use, and the reason is the same in
-        all three:</p>
-      <p lang="pt-BR">Eu não saí procurando uma engine melhor. Saí procurando ferramentas que falham
-        de um jeito sobre o qual eu consigo fazer alguma coisa. São três que eu realmente uso, e o
-        motivo é o mesmo nas três:</p>
+      <p lang="en">I started choosing tools based on how I can test, operate and recover their components. Here are three I use:</p>
+      <p lang="pt-BR">Passei a escolher ferramentas pensando em como testar, operar e recuperar seus componentes. Estas são três que uso: </p>
 
       <ul lang="en">
         <li><strong>Rust, from scratch.</strong> No engine underneath at all. The simulation is a
@@ -230,21 +171,11 @@
           pertence a uma empresa que precisa que eu continue pagando.</li>
       </ul>
 
-      <p lang="en">The list is short and the criteria are shorter: it runs headless, it tests in CI,
-        the source is auditable, and nobody can change the terms underneath me. None of that is about
-        graphics, and none of it is taste. It is the difference between a tool I operate and a tool
-        that operates me.</p>
-      <p lang="pt-BR">A lista é curta e os critérios são mais curtos ainda: roda headless, testa em
-        CI, o código é auditável, e ninguém muda os termos por cima de mim. Nada disso é sobre
-        gráficos, e nada disso é gosto. É a diferença entre uma ferramenta que eu opero e uma
-        ferramenta que me opera.</p>
+      <p lang="en">What I look for today is simple: headless execution, CI-friendly tests, access to source code and less exposure to unilateral licensing changes. Graphics quality is a separate discussion.</p>
+      <p lang="pt-BR">O que procuro hoje é bem simples: rodar headless, testar em CI, ter acesso ao código e reduzir a dependência de mudanças unilaterais de licença. A qualidade dos gráficos é outra discussão.</p>
 
-      <p lang="en">Eight years is long enough to learn the shape of a constraint. It is also long
-        enough to notice that most of the constraint was never technical. It was about who got to
-        decide, and how far away they were sitting.</p>
-      <p lang="pt-BR">Oito anos é tempo suficiente pra conhecer bem uma restrição. Também é
-        tempo suficiente pra perceber que a maior parte da restrição nunca foi técnica. Era sobre quem
-        podia decidir, e a que distância essa pessoa estava sentada.</p>
+      <p lang="en">After eight years working within those constraints, I'd rather choose technologies that give me more control of operations and the development cycle.</p>
+      <p lang="pt-BR">Depois de oito anos lidando com essas restrições, prefiro tecnologias que me dão mais controle sobre a operação e o ciclo de desenvolvimento.</p>
 
     </article>
 
@@ -274,8 +205,8 @@
 
         <p class="footer__exit"><span class="prompt__sign">$</span>exit<span class="cursor" aria-hidden="true">█</span></p>
         <p class="footer__note">
-          <span lang="en">Connection to youhide closed. Always learning, always shipping.</span>
-          <span lang="pt-BR">Conexão com youhide encerrada. Sempre aprendendo, sempre entregando.</span>
+          <span lang="en">Connection to youhide closed.</span>
+          <span lang="pt-BR">Conexão com youhide encerrada.</span>
         </p>
         <p class="footer__meta">Youri T. K. K. Mattar · Londrina, Brasil</p>
       </div>

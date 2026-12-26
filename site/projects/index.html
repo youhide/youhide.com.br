@@ -78,14 +78,8 @@
             <span class="card__name">hideCore</span>
             <span class="card__lang card__lang--rust">Rust</span>
           </div>
-          <p class="card__desc" lang="en">Docker containers and Linux machines on macOS, Windows and
-            Linux, in a native app. It runs the real Docker Engine, so <code>docker</code>, Compose and
-            <code>buildx</code> work unchanged. On a Mac its VM shuts down when nobody uses it and gives
-            the memory back; on Linux there is no VM.</p>
-          <p class="card__desc" lang="pt-BR">Containers Docker e máquinas Linux no macOS, no Windows e no
-            Linux, num app nativo. Roda o Docker Engine de verdade, então <code>docker</code>, Compose e
-            <code>buildx</code> funcionam sem mudar nada. No Mac, a VM desliga quando ninguém usa e devolve
-            a memória; no Linux não tem VM.</p>
+          <p class="card__desc" lang="en">Docker containers and Linux VMs on macOS, Windows and Linux in a native app. Uses Docker Engine, so <code>docker</code>, Compose and <code>buildx</code> work unchanged. On macOS the VM shuts down when idle and releases memory. Linux doesn't need a VM.</p>
+          <p class="card__desc" lang="pt-BR">Containers Docker e VMs Linux no macOS, Windows e Linux, num app nativo. Usa o Docker Engine, então <code>docker</code>, Compose e <code>buildx</code> continuam funcionando sem alterações. No Mac, a VM é desligada quando fica ociosa e libera memória. No Linux, não precisa de VM.</p>
           <span class="tag" lang="en">early development · free · MIT or Apache-2.0</span>
           <span class="tag" lang="pt-BR">desenvolvimento inicial · grátis · MIT ou Apache-2.0</span>
         </a>
@@ -95,14 +89,8 @@
             <span class="card__name">hideTerm</span>
             <span class="card__lang card__lang--rust">Rust</span>
           </div>
-          <p class="card__desc" lang="en">A terminal with iTerm2's features on macOS, Windows and
-            Linux, drawn on the GPU with GPUI. Tabs, splits, command blocks, search,
-            <code>tmux -CC</code>, themes, and shells that survive quitting the app. Keystroke
-            latency is measured in CI on every push.</p>
-          <p class="card__desc" lang="pt-BR">Terminal com as funcionalidades do iTerm2 no macOS, no
-            Windows e no Linux, desenhado na GPU com GPUI. Abas, splits, blocos de comando, busca,
-            <code>tmux -CC</code>, temas, e shells que sobrevivem a fechar o aplicativo. A latência
-            de tecla é medida na CI a cada push.</p>
+          <p class="card__desc" lang="en">Rust terminal inspired by iTerm2 for macOS, Windows and Linux, rendered on the GPU through GPUI. Tabs, splits, command blocks, search, <code>tmux -CC</code>, themes and shell sessions that survive closing the app. Latency is measured in CI on every push.</p>
+          <p class="card__desc" lang="pt-BR">Terminal em Rust, inspirado no iTerm2, para macOS, Windows e Linux, com renderização por GPU via GPUI. Abas, splits, blocos de comando, busca, <code>tmux -CC</code>, temas e sessões de shell que continuam depois de fechar o app. Latência medida na CI a cada push.</p>
           <span class="tag" lang="en">early development · free · MIT or Apache-2.0</span>
           <span class="tag" lang="pt-BR">desenvolvimento inicial · grátis · MIT ou Apache-2.0</span>
         </a>
@@ -112,15 +100,10 @@
             <span class="card__name">Greenvale</span>
             <span class="card__lang card__lang--rust">Rust</span>
           </div>
-          <p class="quote" lang="en">“A farm is a system that wants to return to chaos. Your job is to delay that.”</p>
-          <p class="quote" lang="pt-BR">“Uma fazenda é um sistema que quer voltar ao caos. Seu trabalho é adiar isso.”</p>
-          <p class="card__desc" lang="en">Real-time farming simulation, a reinterpretation of <em>SimFarm</em>
-            with the systemic depth of RimWorld. Soil depletes, metal rusts, pests evolve, and every loss is
-            traceable to a cause. Deterministic given seed and command log, so a bug report is a test case.</p>
-          <p class="card__desc" lang="pt-BR">Simulador de fazenda em tempo real, uma releitura de
-            <em>SimFarm</em> com a profundidade sistêmica de RimWorld. O solo se esgota, o metal enferruja, as
-            pragas evoluem, e toda perda tem causa rastreável. Determinístico para a mesma seed e o mesmo
-            log de comandos, então um relato de bug vira caso de teste.</p>
+          <p class="quote" lang="en">Long-term farming simulation, inspired by the games I played growing up.</p>
+          <p class="quote" lang="pt-BR">Simulação de longo prazo, inspirada nos jogos de fazenda que jogava quando criança.</p>
+          <p class="card__desc" lang="en">Real-time farming simulation inspired by <em>SimFarm</em> and RimWorld. Soil nutrients, equipment wear and pests affect production. The simulation is deterministic with the same seed and command log, making bugs reproducible and balance tests easier.</p>
+          <p class="card__desc" lang="pt-BR">Simulador de fazenda em tempo real inspirado em <em>SimFarm</em> e RimWorld. Os nutrientes do solo, o desgaste de equipamentos e as pragas influenciam a produção. A simulação é determinística com a mesma seed e log de comandos, o que facilita reproduzir bugs e testar balanceamento.</p>
           <span class="tag" lang="en">in development · private repo</span>
           <span class="tag" lang="pt-BR">em desenvolvimento · repo privado</span>
         </a>
@@ -130,14 +113,12 @@
             <span class="card__name">PostRite</span>
             <span class="card__lang card__lang--ts">Product</span>
           </div>
-          <p class="quote" lang="en">“Engineering order inside the chaos of time-based publishing.”</p>
-          <p class="quote" lang="pt-BR">“Ordem de engenharia dentro do caos da publicação agendada.”</p>
+          <p class="quote" lang="en">Social media scheduling, approval and analytics.</p>
+          <p class="quote" lang="pt-BR">Agendamento, aprovação e análise de conteúdo de redes sociais.</p>
           <p class="card__desc" lang="en">Social publishing in one workspace: 12+ networks, campaign
             calendar, approval workflows with audit trail, per-platform variants, and an MCP server
             so AI assistants can schedule posts by conversation.</p>
-          <p class="card__desc" lang="pt-BR">Publicação social em um só lugar: 12+ redes, calendário
-            de campanhas, fluxos de aprovação com trilha de auditoria, variantes por plataforma e um
-            servidor MCP para assistentes de IA agendarem posts por conversa.</p>
+          <p class="card__desc" lang="pt-BR">Plataforma de publicação social para mais de 12 redes: calendário, fluxo de aprovação com auditoria, versões do conteúdo por plataforma e integração MCP para agendar posts com assistentes de IA.</p>
         </a>
 
         <a class="card" href="https://github.com/youhide/OpenShard">
@@ -154,15 +135,10 @@
             <span class="card__name">hideOS</span>
             <span class="card__lang card__lang--rust">Rust</span>
           </div>
-          <p class="quote" lang="en">“Like macOS, on Linux: a system nothing can change, root included, and updates that go back by themselves.”</p>
-          <p class="quote" lang="pt-BR">“Como o macOS, no Linux: um sistema que nada pode alterar, nem o root, e updates que voltam sozinhos.”</p>
-          <p class="card__desc" lang="en">A sealed, image-based Linux workstation OS built from source, with
-            a read-only root checked by fs-verity, whole-image updates that roll themselves back, and
-            the COSMIC desktop. hideBoot boots it; oxinit is PID 1.</p>
-          <p class="card__desc" lang="pt-BR">SO de workstation Linux selado e baseado em imagem,
-            construído a partir do código-fonte, com root read-only verificado por fs-verity, updates da imagem
-            inteira que fazem rollback sozinhos e o desktop COSMIC. O hideBoot dá boot nele; o oxinit
-            é o PID 1.</p>
+          <p class="quote" lang="en">Desktop Linux with image-based updates and automatic recovery.</p>
+          <p class="quote" lang="pt-BR">Linux para desktop com atualizações por imagem e recuperação automática.</p>
+          <p class="card__desc" lang="en">A Linux desktop OS built from source, with a read-only root verified by fs-verity, whole-image updates, automatic rollback and COSMIC. Uses hideBoot and oxinit as PID 1.</p>
+          <p class="card__desc" lang="pt-BR">Sistema Linux para desktops, construído a partir do código-fonte, com root read-only verificado por fs-verity, atualização por imagem inteira, rollback automático e desktop COSMIC. Usa hideBoot para boot e oxinit como PID 1.</p>
           <span class="tag">pre-alpha</span>
         </a>
 
@@ -175,10 +151,7 @@
             An update that fails three times falls back to the previous system. Recovery entries,
             Windows beside it, and <code>systemd-boot</code>'s on-disk convention, so either boots the
             same ESP.</p>
-          <p class="card__desc" lang="pt-BR">Boot manager UEFI com contagem de boots e fallback
-            automático. Um update que falha três vezes volta para o sistema anterior. Entradas de
-            recuperação, o Windows ao lado, e a convenção de disco do <code>systemd-boot</code>, então
-            os dois dão boot no mesmo ESP.</p>
+          <p class="card__desc" lang="pt-BR">Boot manager UEFI que conta tentativas de boot e volta ao sistema anterior após três falhas. Suporta entradas de recuperação, Windows em paralelo e a convenção de arquivos do <code>systemd-boot</code> no mesmo ESP.</p>
           <span class="tag" lang="en">works in QEMU</span>
           <span class="tag" lang="pt-BR">funciona em QEMU</span>
         </a>
@@ -188,8 +161,8 @@
             <span class="card__name">oxinit</span>
             <span class="card__lang card__lang--rust">Rust</span>
           </div>
-          <p class="card__desc" lang="en">A service manager and PID 1 for Linux. TOML units, no panic, no async runtime.</p>
-          <p class="card__desc" lang="pt-BR">Gerenciador de serviços e PID 1 para Linux. Units em TOML, sem panic, sem runtime async.</p>
+          <p class="card__desc" lang="en">A Linux service manager and PID 1 written in Rust. TOML units, panic handling and no async runtime.</p>
+          <p class="card__desc" lang="pt-BR">Gerenciador de serviços e PID 1 para Linux, em Rust. Units TOML, tratamento de panics e sem runtime async.</p>
           <span class="tag">pre-alpha</span>
         </a>
 
@@ -198,13 +171,8 @@
             <span class="card__name">hidePass</span>
             <span class="card__lang card__lang--rust">Rust</span>
           </div>
-          <p class="card__desc" lang="en">A pass-compatible password manager that keeps the
-            same <code>~/.password-store</code> and the same gpg keys, and adds one-time codes, diceware
-            passphrases and copied secrets that clipboard managers refuse to record.</p>
-          <p class="card__desc" lang="pt-BR">Gerenciador de senhas compatível com o pass, que mantém a
-            mesma <code>~/.password-store</code> e as mesmas chaves gpg e acrescenta códigos de uso único,
-            passphrases diceware e segredos copiados que os gerenciadores de clipboard se recusam a
-            registrar.</p>
+          <p class="card__desc" lang="en">A pass-compatible password manager with the same <code>~/.password-store</code> and GPG keys. Includes OTP, Diceware passphrases and protection against logging secrets in compatible clipboard managers.</p>
+          <p class="card__desc" lang="pt-BR">Gerenciador de senhas compatível com pass, com a mesma <code>~/.password-store</code> e as mesmas chaves GPG. Inclui OTP, passphrases Diceware e proteção de segredos no histórico de gerenciadores de clipboard compatíveis.</p>
         </a>
 
         <a class="card" href="https://github.com/youhide/ChainChaos">
@@ -215,9 +183,7 @@
           <p class="card__desc" lang="en">Blockchain-aware JSON-RPC chaos proxy for EVM applications.
             Injects stale heads, null receipts, missing logs and chain reorgs deterministically, from a
             seeded scenario file.</p>
-          <p class="card__desc" lang="pt-BR">Proxy de chaos testing JSON-RPC que entende blockchain,
-            para aplicações EVM. Injeta heads defasados, receipts nulos, logs faltando e reorgs de
-            cadeia de forma determinística, a partir de um arquivo de cenário com seed.</p>
+          <p class="card__desc" lang="pt-BR">Proxy JSON-RPC para chaos testing de aplicações EVM. A partir de um cenário com seed, simula heads desatualizados, receipts nulos, logs ausentes e reorgs de blockchain.</p>
         </a>
 
         <a class="card" href="https://github.com/youhide/hideDot">
@@ -234,7 +200,7 @@
             <span class="card__name">homebrew-tap</span>
             <span class="card__lang">Ruby</span>
           </div>
-          <p class="card__desc" lang="en">🍺 Homebrew tap for my dark tools: <code>brew tap youhide/tap</code></p>
+          <p class="card__desc" lang="en">🍺 Homebrew tap for my tools: <code>brew tap youhide/tap</code></p>
           <p class="card__desc" lang="pt-BR">🍺 Tap do Homebrew para as minhas ferramentas: <code>brew tap youhide/tap</code></p>
         </a>
 
@@ -336,8 +302,8 @@
 
         <p class="footer__exit"><span class="prompt__sign">$</span>exit<span class="cursor" aria-hidden="true">█</span></p>
         <p class="footer__note">
-          <span lang="en">Connection to youhide closed. Always learning, always shipping.</span>
-          <span lang="pt-BR">Conexão com youhide encerrada. Sempre aprendendo, sempre entregando.</span>
+          <span lang="en">Connection to youhide closed.</span>
+          <span lang="pt-BR">Conexão com youhide encerrada.</span>
         </p>
         <p class="footer__meta">Youri T. K. K. Mattar · Londrina, Brasil</p>
       </div>

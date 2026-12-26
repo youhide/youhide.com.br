@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The memory that never came back — youHide</title>
-<meta name="description" content="hideCore runs Docker containers and Linux machines on macOS, Windows and Linux. Why its VM shuts itself down, what broke on the way, and what is not done yet.">
+<meta name="description" content="Why hideCore shuts down its idle Linux VM, how I got hot reload working and what I learned from a kernel panic on my Intel Mac.">
 <meta name="author" content="Youri T. K. K. Mattar">
 <meta name="theme-color" content="#282a36">
 <link rel="canonical" href="https://youhide.com.br/blog/hidecore/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-25">
 <meta property="og:title" content="The memory that never came back — youHide">
-<meta property="og:description" content="hideCore is out: Docker and Linux machines in a native app, and why its VM turns itself off.">
+<meta property="og:description" content="Why hideCore shuts down its idle Linux VM, how I got hot reload working and what I learned from a kernel panic on my Intel Mac.">
 <meta property="og:url" content="https://youhide.com.br/blog/hidecore/">
 <meta property="og:image" content="https://youhide.com.br/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -85,10 +85,8 @@
         repassa a API do Docker sem reimplementar nada, então <code>docker</code>, Compose e
         <code>buildx</code> funcionam do jeito que já funcionavam.</p>
 
-      <p lang="en">With the engine settled, what was left to get right was everything around it: the virtual
-        machine, its memory, the files and the window. Memory is where the first plan broke.</p>
-      <p lang="pt-BR">Com o motor resolvido, sobrou acertar tudo em volta: a máquina virtual, a memória
-        dela, os arquivos e a janela. Foi na memória que o primeiro plano quebrou.</p>
+      <p lang="en">With Docker Engine working, I moved on to the VM, memory, file sharing and the UI. Memory was the first problem.</p>
+      <p lang="pt-BR">Com o Docker Engine funcionando, fui resolver a VM, a memória, os arquivos e a integração com a interface. O primeiro problema apareceu na memória.</p>
 
       <figure>
         <img src="../../img/blog/hidecore/projects.png" alt="The hideCore window: two Compose projects in a list, and the services of one of them open beside it" width="1200" height="779" loading="lazy" decoding="async">
@@ -101,14 +99,8 @@
       <h2 lang="en">The balloon that gave nothing back</h2>
       <h2 lang="pt-BR">O balão que não devolvia nada</h2>
 
-      <p lang="en">On a Mac, containers need a Linux VM, and a VM is greedy: memory the guest has touched
-        once stays with it. The textbook answer is a memory balloon. It inflates inside the guest, takes
-        pages away from Linux, and the host gets them back. Apple's Virtualization.framework has one, so
-        that was the design.</p>
-      <p lang="pt-BR">No Mac, container precisa de uma VM Linux, e VM é gulosa: memória que o guest tocou uma
-        vez fica com ele. A resposta de livro é o balão de memória. Ele infla dentro do guest, tira
-        páginas do Linux, e o host recebe de volta. O Virtualization.framework da Apple tem um, então o
-        projeto era esse.</p>
+      <p lang="en">On macOS, containers need a Linux VM. Memory allocated by the guest does not always return to the host. I initially planned to use memory ballooning: the balloon reserves guest pages so the host can reclaim them. Apple's Virtualization.framework supports this, so I expected it to solve the problem.</p>
+      <p lang="pt-BR">Para rodar containers no Mac, preciso de uma VM Linux. A memória que o guest aloca nem sempre volta pro host. A ideia inicial foi usar memory ballooning: o balloon reserva páginas dentro da VM para que o host possa recuperá-las. O Virtualization.framework da Apple oferece esse recurso, então achei que resolveria.</p>
 
       <p lang="en">Then I measured it, on a 2018 Intel MacBook Pro with macOS 15:</p>
       <p lang="pt-BR">Aí eu medi, num MacBook Pro Intel de 2018 com macOS 15:</p>
@@ -119,40 +111,26 @@ balloon 1024         907  1559
 balloon 512          387  1559
 20 s later           387  1559</code></pre>
 
-      <p lang="en">On the left, the memory Linux had free inside the VM. On the right, what the VM was taking from
-        the Mac. The left column says it works: Linux lost a gigabyte and a half, exactly as asked. The right
-        one is the one that matters, and it did not move by a single megabyte. macOS still counted
-        those pages as in use, even when I put the Mac under memory pressure.</p>
-      <p lang="pt-BR">Na esquerda, a memória que o Linux tinha livre dentro da VM. Na direita, quanto a VM ocupava no
-        Mac. A coluna da esquerda diz que funciona: o Linux perdeu um giga e meio, exatamente como pedido. A
-        da direita é a que importa, e não mexeu um megabyte. O macOS continuava contando
-        aquelas páginas como em uso, mesmo quando eu botei o Mac sob pressão de memória.</p>
+      <p lang="en">The left column shows free memory inside Linux; the right shows the VM's memory usage on macOS. Linux lost about 1.5 GB of free memory as requested. The Mac's usage did not drop by a single megabyte, even under memory pressure.</p>
+      <p lang="pt-BR">Na esquerda está a memória livre no Linux; na direita, o consumo da VM no macOS. O Linux reduziu a memória livre em cerca de 1,5 GB, como esperado. Já no Mac, o consumo não caiu nem 1 MB, inclusive sob pressão de memória.</p>
 
       <p lang="en">If I had only looked from inside the VM, I would have shipped a feature that did nothing and
         reported success.</p>
       <p lang="pt-BR">Se eu tivesse olhado só de dentro da VM, teria lançado uma funcionalidade que não faz nada
         e avisa que deu certo.</p>
 
-      <h2 lang="en">So turn it off</h2>
-      <h2 lang="pt-BR">Então desliga</h2>
+      <h2 lang="en">Shutting down an idle VM</h2>
+      <h2 lang="pt-BR">Desligar a VM quando está ociosa</h2>
 
-      <p lang="en">What does return the memory is stopping the VM. All of it, at once. So that became the design:
-        after five minutes with no container running and nobody using it, the VM shuts down cleanly. The
-        next <code>docker</code> command boots it again and waits for the answer.</p>
-      <p lang="pt-BR">O que devolve a memória é parar a VM. Toda ela, de uma vez. Então o projeto virou esse:
-        depois de cinco minutos sem container rodando e sem ninguém usar, a VM desliga direito. O próximo
-        comando <code>docker</code> liga ela de novo e espera a resposta.</p>
+      <p lang="en">Stopping the VM returns all of that memory at once. After five minutes without running containers or activity, hideCore shuts the VM down cleanly. The next <code>docker</code> command starts it again and waits for a response.</p>
+      <p lang="pt-BR">Desligar a VM devolve toda essa memória de uma vez. Ficou assim: depois de cinco minutos sem containers rodando nem atividade, o hideCore encerra a VM de forma limpa. O próximo comando <code>docker</code> sobe a VM de novo e aguarda a resposta.</p>
 
       <p lang="en">That only works if booting is quick, so the kernel was rebuilt from an empty configuration with
         just what the guest needs. It went from 15 MB to 6.9 MB, and the VM is up in under a second when
         the Mac is not busy. With Docker's own start on top, <code>docker version</code> from a powered-off
         VM takes 2.1 to 2.5 seconds on that same Intel Mac. The goal was one second. On that machine it
         is not met.</p>
-      <p lang="pt-BR">Isso só presta se o boot for rápido, então o kernel foi refeito a partir de uma configuração
-        vazia, só com o que o guest precisa. Caiu de 15 MB pra 6,9 MB, e a VM sobe em menos de um segundo
-        com o Mac tranquilo. Somando a partida do próprio Docker, um <code>docker version</code> com a VM
-        desligada leva de 2,1 a 2,5 segundos nesse mesmo Mac Intel. A meta era um segundo. Nessa máquina,
-        não bateu.</p>
+      <p lang="pt-BR">Pra isso funcionar bem, o boot precisa ser rápido. Recompilei o kernel a partir de uma configuração vazia, só com o que a VM precisa. Caiu de 15 MB pra 6,9 MB e sobe em menos de um segundo quando o Mac está ocioso. Incluindo a inicialização do Docker, <code>docker version</code> com a VM desligada leva de 2,1 a 2,5 segundos no meu Mac Intel. Minha meta era um segundo e ainda não cheguei lá nessa máquina.</p>
 
       <p lang="en">There is a cost I could not design away. While a container runs, an Intel Mac keeps lending the
         VM the most memory it has ever used. The app shows that instead of hiding it.</p>
@@ -161,12 +139,8 @@ balloon 512          387  1559
 
       <figure>
         <img src="../../img/blog/hidecore/activity.png" alt="The Activity page: containers hold 242 MB, while the Linux VM takes 3.8 GB" width="1200" height="779" loading="lazy" decoding="async">
-        <figcaption lang="en">242 MB held by containers, 3.8 GB taken by the VM. The gap is the engine, Linux
-          itself, cached files, and memory that was freed and never went back. "Where the memory goes" splits
-          it up.</figcaption>
-        <figcaption lang="pt-BR">242 MB com os containers, 3,8 GB com a VM. A diferença é o motor, o próprio
-          Linux, arquivos em cache e memória que foi liberada e nunca voltou. O "Where the memory goes"
-          abre essa conta.</figcaption>
+        <figcaption lang="en">The containers use 242 MB while the VM occupies 3.8 GB. The difference includes Docker Engine, Linux, file cache and guest memory the host hasn't reclaimed. The "Where the memory goes" panel breaks down the usage.</figcaption>
+        <figcaption lang="pt-BR">Os containers estão usando 242 MB, enquanto a VM ocupa 3,8 GB. A diferença inclui o Docker Engine, o kernel Linux, cache de arquivos e memória que o guest liberou, mas o host não recuperou. A tela "Where the memory goes" detalha esse consumo.</figcaption>
       </figure>
 
       <h2 lang="en">A chmod that changes nothing</h2>
@@ -176,19 +150,10 @@ balloon 512          387  1559
         content, and Vite sits there doing nothing. File watchers on Linux listen to the kernel, and an edit
         made on the other side of the shared folder never goes through that kernel. Linux has no call to
         raise the event by hand, either.</p>
-      <p lang="pt-BR">Hot reload tem uma armadilha parecida. Você salva um arquivo no Mac, o container consegue ler
-        o conteúdo novo, e o Vite fica lá parado. Quem observa arquivo no Linux escuta o kernel, e uma edição
-        feita do outro lado da pasta compartilhada não passa por aquele kernel. E o Linux não tem chamada pra
-        disparar o evento na mão.</p>
+      <p lang="pt-BR">Outro problema foi o hot reload. Você salva um arquivo no Mac, o container já enxerga a alteração, mas o Vite não faz nada. Os file watchers no Linux dependem de eventos do kernel. Como a edição acontece no host, esse evento não chega automaticamente ao guest. Não existe uma chamada no Linux pra dispará-lo manualmente.</p>
 
-      <p lang="en">What works is asking for a <code>chmod</code> to the mode the file already has. The contents stay
-        untouched, it cannot undo an edit you are making at that moment, and the kernel announces it to
-        everyone who is watching. The edit reaches the container about 40 milliseconds after you save, with no
-        polling to turn on.</p>
-      <p lang="pt-BR">O que funciona é pedir um <code>chmod</code> pro modo que o arquivo já tem. O conteúdo fica
-        intacto, não há risco de desfazer uma edição que você esteja fazendo naquele instante, e o kernel
-        avisa todo mundo que está observando. A edição chega no container uns 40 milissegundos depois de
-        salvar, sem ligar polling nenhum.</p>
+      <p lang="en">The workaround is to run <code>chmod</code> with the file's existing permissions. That generates a kernel event without changing its contents or overwriting an ongoing edit. The change reaches the container about 40 ms after you save, without polling.</p>
+      <p lang="pt-BR">A solução foi executar <code>chmod</code> com as permissões que o arquivo já tem. Isso gera o evento do kernel sem alterar o conteúdo, nem sobrescrever a edição do usuário. A alteração chega ao container em cerca de 40 ms, sem polling.</p>
 
       <h2 lang="en">The feature that took the Mac down</h2>
       <h2 lang="pt-BR">A funcionalidade que derrubou o Mac</h2>
@@ -206,30 +171,19 @@ balloon 512          387  1559
         <code>inetdCompatibility</code>, whose manual page says new projects should avoid it. I had missed
         that line. Proving it would take crashing a Mac again, so it stays as "likely", the helper is
         gone, and no release ever carried it. Those tools need <code>DOCKER_HOST</code> for now.</p>
-      <p lang="pt-BR">O log diz que o <code>launchd</code> se encerrou, e o macOS entra em pânico quando o processo 1
-        morre. Meu programa nem chegou a rodar. A causa provável é uma chave da configuração dele, a
-        <code>inetdCompatibility</code>, que o próprio manual manda evitar em projeto novo. Essa linha eu
-        tinha deixado passar. Provar exigiria derrubar um Mac de novo, então fica como "provável", o
-        auxiliar saiu, e nenhuma versão lançada teve ele. Por enquanto essas ferramentas precisam de
-        <code>DOCKER_HOST</code>.</p>
+      <p lang="pt-BR">Pelo log, o <code>launchd</code> encerrou o próprio processo. Quando o PID 1 morre, o macOS entra em kernel panic. O helper nem chegou a executar. A suspeita é uma configuração, <code>inetdCompatibility</code>, que o manual recomenda evitar em projetos novos. Não fiz outro teste que pudesse derrubar a máquina só pra confirmar a hipótese. Removi o helper antes do release; ferramentas que dependem do socket precisam de <code>DOCKER_HOST</code> por enquanto.</p>
 
       <h2 lang="en">No speed chart yet</h2>
       <h2 lang="pt-BR">Ainda sem gráfico de velocidade</h2>
 
-      <p lang="en">You will not find a chart of hideCore beating anyone, because that comparison has not been run.
-        The method is written down first: same machine, at least ten runs, median and 95th percentile, and
-        the scenarios hideCore loses get published too. The numbers in this post come from the project's own
-        notes on one old Intel Mac, and they say nothing about other engines.</p>
-      <p lang="pt-BR">Você não vai achar um gráfico do hideCore ganhando de ninguém, porque essa comparação ainda não
-        foi feita. O método foi escrito antes: mesma máquina, no mínimo dez rodadas, mediana e percentil 95, e
-        os cenários em que o hideCore perde também são publicados. Os números deste post vêm das anotações do
-        próprio projeto, num Mac Intel antigo, e não dizem nada sobre outros motores.</p>
+      <p lang="en">I haven't run comparative benchmarks against other engines yet. The method is already defined: same machine, at least ten runs, median and p95, including any scenarios where hideCore loses. The numbers here are from project tests on my Intel Mac, not a comparison against competitors.</p>
+      <p lang="pt-BR">Ainda não rodei benchmarks comparativos contra outros engines. Já defini o método: mesma máquina, pelo menos dez rodadas, mediana e p95, incluindo os cenários em que o hideCore perder. Os números deste post são testes do próprio projeto no meu Mac Intel, não uma comparação com concorrentes.</p>
 
       <h2 lang="en">What is not done</h2>
       <h2 lang="pt-BR">O que não está pronto</h2>
 
-      <p lang="en">The first release went out on 22 December, so treat it as young. Where it stands:</p>
-      <p lang="pt-BR">A primeira versão saiu em 22 de dezembro, então trate como coisa nova. Em que pé está:</p>
+      <p lang="en">The first version came out on 22 December. There's still work to do:</p>
+      <p lang="pt-BR">A primeira versão saiu em 22 de dezembro. Ainda tem bastante coisa pra fazer:</p>
 
       <ul lang="en">
         <li>It is used every day on an Intel Mac. It runs on Apple silicon, where nothing has been measured
@@ -299,8 +253,8 @@ balloon 512          387  1559
 
         <p class="footer__exit"><span class="prompt__sign">$</span>exit<span class="cursor" aria-hidden="true">█</span></p>
         <p class="footer__note">
-          <span lang="en">Connection to youhide closed. Always learning, always shipping.</span>
-          <span lang="pt-BR">Conexão com youhide encerrada. Sempre aprendendo, sempre entregando.</span>
+          <span lang="en">Connection to youhide closed.</span>
+          <span lang="pt-BR">Conexão com youhide encerrada.</span>
         </p>
         <p class="footer__meta">Youri T. K. K. Mattar · Londrina, Brasil</p>
       </div>

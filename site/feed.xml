@@ -16,7 +16,7 @@
       <pubDate>Fri, 25 Dec 2026 13:30:00 -0300</pubDate>
       <category>rust</category>
       <category>linux</category>
-      <description>hideCore runs Docker containers and Linux machines in a native app. The memory balloon that reported success and returned nothing, a chmod that makes hot reload work, the feature that took the whole Mac down, and what is not done yet.</description>
+      <description>Why hideCore shuts down its idle Linux VM, how I got hot reload working and what I learned from a kernel panic on my Intel Mac.</description>
     </item>
     <item>
       <title>A game that works in airplane mode</title>
@@ -25,40 +25,40 @@
       <pubDate>Mon, 21 Dec 2026 10:00:00 -0300</pubDate>
       <category>gamedev</category>
       <category>design</category>
-      <description>Hordrift shipped on the App Store and Google Play with no account and no backend. Why a one-person game has no server, what it bought and what it cost.</description>
+      <description>How I built Hordrift without a gameplay backend: offline play, platform backups, shifting boards, optional ads and the different store age ratings.</description>
     </item>
     <item>
-      <title>A terminal that knows nothing about windows</title>
+      <title>Building hideTerm: separating the terminal core from the UI</title>
       <link>https://youhide.com.br/blog/hideterm/</link>
       <guid isPermaLink="true">https://youhide.com.br/blog/hideterm/</guid>
       <pubDate>Mon, 21 Dec 2026 10:00:00 -0300</pubDate>
       <category>rust</category>
       <category>design</category>
-      <description>iTerm2 is wonderful and only exists on macOS. Why I started hideTerm, the boundary the whole design rests on, and what is not done yet.</description>
+      <description>I wanted a terminal like iTerm2 on all three desktop systems. How I separated the Rust core, rendering and platform code, and how I test latency in CI.</description>
     </item>
     <item>
-      <title>I never really left Britannia: building Oddside</title>
+      <title>Building Oddside: a sandbox inspired by Ultima Online</title>
       <link>https://youhide.com.br/blog/oddside/</link>
       <guid isPermaLink="true">https://youhide.com.br/blog/oddside/</guid>
       <pubDate>Wed, 21 Oct 2026 09:30:00 -0300</pubDate>
       <category>rust</category>
       <category>gamedev</category>
       <category>design</category>
-      <description>Oddside is a persistent online sandbox inspired by Ultima Online: a medieval world with skills you get by practising them rather than levels and classes, crafting, trade, housing and consequential PvP, built so that a peaceful producer can prosper without ever fighting another player. A Rust server, a Godot client that loads the shared rules as a Rust extension, movement and equipment the server decides, and a design pack in which every image is labelled either a concept or a capture of the running client.</description>
+      <description>A medieval sandbox with skills learned through practice. Rust server, Godot client, shared rules and a server-authoritative design.</description>
     </item>
 
     <item>
-      <title>A tap that pulls: a Homebrew tap nothing pushes to</title>
+      <title>Automating my Homebrew tap without shared write tokens</title>
       <link>https://youhide.com.br/blog/homebrew-tap/</link>
       <guid isPermaLink="true">https://youhide.com.br/blog/homebrew-tap/</guid>
       <pubDate>Fri, 02 Oct 2026 09:30:00 -0300</pubDate>
       <category>design</category>
       <category>meta</category>
-      <description>The usual way to maintain a Homebrew tap is for each project to commit its own formula into it, which means storing a token with write access to the tap in every project that ships through it. My tap now pulls instead: an hourly workflow reads each project's latest GitHub release and regenerates the formulas and the README from one TOML table per tool. No project knows the tap exists, no project needs a write token, and the platform a formula offers is decided by which asset keys the table has.</description>
+      <description>Instead of pushing formulas from every project, my tap checks GitHub releases every hour and generates its formulas from TOML. No shared write token needed.</description>
     </item>
 
     <item>
-      <title>The same store, the same keys: a pass-compatible password manager in Rust</title>
+      <title>Building hidePass: a pass-compatible password manager in Rust</title>
       <link>https://youhide.com.br/blog/same-store-same-keys/</link>
       <guid isPermaLink="true">https://youhide.com.br/blog/same-store-same-keys/</guid>
       <pubDate>Thu, 01 Oct 2026 09:30:00 -0300</pubDate>
@@ -66,22 +66,22 @@
       <category>security</category>
       <category>cli</category>
       <category>design</category>
-      <description>hidePass is a password manager in Rust that does not own its format: it reads and writes the pass store you already have, with the same gpg keys and the same git commits, and CI cross-checks it against the real pass on every push. One-time codes, EFF diceware passphrases, named fields and a store audit are built in rather than installed, and copied secrets are marked concealed and transient, so clipboard managers decline to record them.</description>
+      <description>Same password store, GPG keys and Git history, plus built-in OTP and passphrases. How I test compatibility and handle clipboard history.</description>
     </item>
 
     <item>
-      <title>Nothing above it to restart it: writing an init for Linux in Rust</title>
+      <title>Writing oxinit: a Linux init and service manager in Rust</title>
       <link>https://youhide.com.br/blog/writing-an-init/</link>
       <guid isPermaLink="true">https://youhide.com.br/blog/writing-an-init/</guid>
       <pubDate>Fri, 04 Sep 2026 09:30:00 -0300</pubDate>
       <category>rust</category>
       <category>linux</category>
       <category>design</category>
-      <description>PID 1 is the first program the kernel starts and the only process with no supervisor above it: if it exits, the kernel panics. oxinit is a service manager and PID 1 for Linux written in Rust: no panic, unsafe quarantined in one file and enforced by the build, one epoll loop on one thread with no async runtime, TOML units where requires and after are separate statements, and a non-goals list that does most of the design work.</description>
+      <description>How I designed PID 1: panic containment, isolated unsafe code, one epoll loop and TOML units, with tests on x86_64 and aarch64.</description>
     </item>
 
     <item>
-      <title>The engine was not a choice: eight years in the games industry</title>
+      <title>Eight years of game infrastructure: what I learned working with Unity</title>
       <link>https://youhide.com.br/blog/escaping-the-engine/</link>
       <guid isPermaLink="true">https://youhide.com.br/blog/escaping-the-engine/</guid>
       <pubDate>Tue, 01 Sep 2026 09:30:00 -0300</pubDate>
@@ -89,29 +89,29 @@
       <category>design</category>
       <category>meta</category>
       <category>rust</category>
-      <description>Eight years in the games industry, 2017 to 2025, spent on the infrastructure side of studios where the engine was Unity and nobody in the room had chosen it. The version nobody upgrades, logic that cannot be tested outside the editor, an iteration loop set by the tool, and a licence that was never mine to control, and what I ask of a tool now.</description>
+      <description>Engine version upgrades, isolated tests, CI iteration time and licensing. How eight years in game infrastructure shaped the tools I choose now.</description>
     </item>
 
     <item>
-      <title>Nothing decays in secret: building Greenvale</title>
+      <title>Building Greenvale: farming simulation and observability</title>
       <link>https://youhide.com.br/blog/greenvale/</link>
       <guid isPermaLink="true">https://youhide.com.br/blog/greenvale/</guid>
       <pubDate>Tue, 18 Aug 2026 09:30:00 -0300</pubDate>
       <category>rust</category>
       <category>gamedev</category>
       <category>design</category>
-      <description>Greenvale is a real-time farming simulation in Rust where soil depletes, metal rusts and pests evolve, and every loss is traceable to a cause. What happens when a platform engineer designs a game: map overlays as dashboards, the post-harvest report as a postmortem, and determinism as test infrastructure.</description>
+      <description>A Rust farming simulation with traceable crop failures, delayed consequences and deterministic replays. How infrastructure experience influenced the design.</description>
     </item>
 
     <item>
-      <title>Deleting the build step: this site is hand-written HTML again</title>
+      <title>Why I rebuilt my website in plain HTML</title>
       <link>https://youhide.com.br/blog/rebuilding-this-site/</link>
       <guid isPermaLink="true">https://youhide.com.br/blog/rebuilding-this-site/</guid>
       <pubDate>Mon, 17 Aug 2026 19:50:51 -0300</pubDate>
       <category>meta</category>
       <category>html</category>
       <category>github-actions</category>
-      <description>Two pages of content were being served by a static site generator, a vendored theme pinned to a 2019 commit and an FTP deploy action pinned to @master. What came out, what went in, and why zero external requests is worth keeping.</description>
+      <description>I replaced Hugo, an old theme and an FTP deploy with HTML, one stylesheet, a small script and GitHub Pages. What I simplified and what I still update by hand.</description>
     </item>
 
   </channel>

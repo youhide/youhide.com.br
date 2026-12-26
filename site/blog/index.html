@@ -62,8 +62,8 @@
           <p class="prompt"><span class="prompt__sign">$</span>ls -lt ~/blog</p>
           <h1 class="page__title" id="page-title">blog</h1>
           <p class="hero__note">
-            <span lang="en"># notes from the homelab and from production, mostly what broke first</span>
-            <span lang="pt-BR"># anotações do homelab e da produção, quase sempre o que quebrou primeiro</span>
+            <span lang="en"># notes on infrastructure, programming and game development</span>
+            <span lang="pt-BR"># anotações sobre infraestrutura, programação e desenvolvimento de jogos</span>
           </p>
         </div>
       </div>
@@ -102,8 +102,8 @@
             </div>
             <h3 class="post-item__title" lang="en">The memory that never came back</h3>
             <h3 class="post-item__title" lang="pt-BR">A memória que nunca voltava</h3>
-            <p class="post-item__excerpt" lang="en">hideCore runs Docker containers and Linux machines in a native app. The memory balloon that reported success and returned nothing, a chmod that makes hot reload work, the feature that took the whole Mac down, and what is not done yet.</p>
-            <p class="post-item__excerpt" lang="pt-BR">O hideCore roda containers Docker e máquinas Linux num app nativo. O balão de memória que dizia ter funcionado e não devolvia nada, um chmod que faz o hot reload funcionar, a funcionalidade que derrubou o Mac inteiro, e o que ainda não está pronto.</p>
+            <p class="post-item__excerpt" lang="en">Why hideCore shuts down its idle Linux VM, how I got hot reload working and what I learned from a kernel panic on my Intel Mac.</p>
+            <p class="post-item__excerpt" lang="pt-BR">Por que o hideCore desliga a VM ociosa, como resolvi o hot reload e o que aprendi com um kernel panic no meu Mac Intel.</p>
           </a>
         </li>
 
@@ -117,8 +117,8 @@
             </div>
             <h3 class="post-item__title" lang="en">A game that works in airplane mode</h3>
             <h3 class="post-item__title" lang="pt-BR">Um jogo que funciona em modo avião</h3>
-            <p class="post-item__excerpt" lang="en">Hordrift shipped on the App Store and Google Play with no account and no backend. Why a one-person game has no server, what that bought and what it cost, the rift that moves the board without moving the road, and the day I learned the same build is 12+ on one store and 14 anos on the other.</p>
-            <p class="post-item__excerpt" lang="pt-BR">O Hordrift entrou na App Store e no Google Play sem conta e sem backend. Por que um jogo de uma pessoa só não tem servidor, o que isso comprou e o que custou, a fenda que move o tabuleiro sem mover a estrada, e o dia em que eu descobri que o mesmo build é 12+ numa loja e 14 anos na outra.</p>
+            <p class="post-item__excerpt" lang="en">How I built Hordrift without a gameplay backend: offline play, platform backups, shifting boards, optional ads and the different store age ratings.</p>
+            <p class="post-item__excerpt" lang="pt-BR">Como fiz o Hordrift sem backend de gameplay: jogo offline, backups das plataformas, tabuleiro que muda, anúncios opcionais e classificação nas lojas.</p>
           </a>
         </li>
 
@@ -130,10 +130,10 @@
                 <li>rust</li><li>design</li>
               </ul>
             </div>
-            <h3 class="post-item__title" lang="en">A terminal that knows nothing about windows</h3>
-            <h3 class="post-item__title" lang="pt-BR">Um terminal que não sabe o que é janela</h3>
-            <p class="post-item__excerpt" lang="en">iTerm2 is wonderful and only exists on macOS, so I started writing a terminal in Rust that runs on all three systems. The boundary the whole design rests on, why latency is measured on every push, and an honest list of what is not done yet.</p>
-            <p class="post-item__excerpt" lang="pt-BR">O iTerm2 é ótimo e só existe no macOS, então comecei a escrever um terminal em Rust que roda nos três sistemas. A fronteira em que o projeto inteiro se apoia, por que a latência é medida a cada push, e uma lista honesta do que ainda não está pronto.</p>
+            <h3 class="post-item__title" lang="en">Building hideTerm: separating the terminal core from the UI</h3>
+            <h3 class="post-item__title" lang="pt-BR">Criando o hideTerm: core separado da interface</h3>
+            <p class="post-item__excerpt" lang="en">I wanted a terminal like iTerm2 on all three desktop systems. How I separated the Rust core, rendering and platform code, and how I test latency in CI.</p>
+            <p class="post-item__excerpt" lang="pt-BR">Queria um terminal como o iTerm2 nos três sistemas. Como separei o core em Rust da interface, o código de plataforma e a medição de latência na CI.</p>
           </a>
         </li>
 
@@ -145,16 +145,10 @@
                 <li>rust</li><li>gamedev</li><li>design</li>
               </ul>
             </div>
-            <h3 class="post-item__title" lang="en">I never really left Britannia: building Oddside</h3>
-            <h3 class="post-item__title" lang="pt-BR">Eu nunca saí de Britannia de verdade: construindo o Oddside</h3>
-            <p class="post-item__excerpt" lang="en">A persistent medieval sandbox where skills come from
-              practice instead of levels, and a peaceful producer should prosper without ever fighting
-              a player. A Rust server, a Godot client running the same shared rules, and a design pack
-              where every picture says whether it is a concept or the running game.</p>
-            <p class="post-item__excerpt" lang="pt-BR">Um sandbox medieval persistente onde as
-              habilidades vêm da prática em vez de níveis, e um produtor pacífico deve prosperar sem
-              nunca brigar com outro jogador. Servidor em Rust, cliente Godot rodando as mesmas regras
-              compartilhadas, e um design pack onde toda imagem diz se é conceito ou o jogo rodando.</p>
+            <h3 class="post-item__title" lang="en">Building Oddside: a sandbox inspired by Ultima Online</h3>
+            <h3 class="post-item__title" lang="pt-BR">Construindo o Oddside: um sandbox inspirado em Ultima Online</h3>
+            <p class="post-item__excerpt" lang="en">A medieval sandbox with skills learned through practice. Rust server, Godot client, shared rules and a server-authoritative design.</p>
+            <p class="post-item__excerpt" lang="pt-BR">Sandbox medieval com habilidades que evoluem com a prática. Servidor em Rust, cliente Godot, regras compartilhadas e servidor autoritativo.</p>
           </a>
         </li>
 
@@ -166,18 +160,10 @@
                 <li>design</li><li>meta</li>
               </ul>
             </div>
-            <h3 class="post-item__title" lang="en">A tap that pulls: a Homebrew tap nothing pushes to</h3>
-            <h3 class="post-item__title" lang="pt-BR">Um tap que puxa: um tap do Homebrew para onde ninguém faz push</h3>
-            <p class="post-item__excerpt" lang="en">Five projects used to commit their formulas into my
-              tap, which meant five copies of a token that could rewrite the thing installing software
-              on other people's machines. Now the tap reads each project's latest release on a cron and
-              regenerates its own formulas. One table per tool, and no secret to leak because there is
-              no secret.</p>
-            <p class="post-item__excerpt" lang="pt-BR">Cinco projetos commitavam as próprias formulas
-              no meu tap, o que significava cinco cópias de um token capaz de reescrever a coisa que
-              instala software na máquina de outras pessoas. Agora o tap lê o último release de cada
-              projeto num cron e regenera as próprias formulas. Uma tabela por ferramenta, e nenhum
-              secret pra vazar porque não existe secret.</p>
+            <h3 class="post-item__title" lang="en">Automating my Homebrew tap without shared write tokens</h3>
+            <h3 class="post-item__title" lang="pt-BR">Automatizando meu tap do Homebrew sem tokens compartilhados</h3>
+            <p class="post-item__excerpt" lang="en">Instead of pushing formulas from every project, my tap checks GitHub releases every hour and generates its formulas from TOML. No shared write token needed.</p>
+            <p class="post-item__excerpt" lang="pt-BR">Em vez de cada projeto fazer push das fórmulas, o meu tap consulta os releases no GitHub a cada hora e gera as fórmulas a partir de TOML. Sem token de escrita compartilhado.</p>
           </a>
         </li>
 
@@ -189,18 +175,10 @@
                 <li>rust</li><li>security</li><li>cli</li><li>design</li>
               </ul>
             </div>
-            <h3 class="post-item__title" lang="en">The same store, the same keys: a pass-compatible password manager in Rust</h3>
-            <h3 class="post-item__title" lang="pt-BR">A mesma store, as mesmas chaves: um gerenciador de senhas compatível com o pass, em Rust</h3>
-            <p class="post-item__excerpt" lang="en">hidePass does not own the format: it reads and
-              writes the <code>~/.password-store</code> you already have, with the same gpg keys and the
-              same git history, and CI cross-checks that against the real pass on every push. Built-in
-              one-time codes and passphrases, and copied secrets that clipboard managers refuse to
-              record.</p>
-            <p class="post-item__excerpt" lang="pt-BR">O hidePass não é dono do formato: ele lê e
-              escreve o <code>~/.password-store</code> que você já tem, com as mesmas chaves gpg e o
-              mesmo histórico git, e o CI faz cross-check disso contra o pass de verdade a cada push.
-              Códigos de uso único e passphrases embutidos, e segredos copiados que os gerenciadores de
-              clipboard se recusam a registrar.</p>
+            <h3 class="post-item__title" lang="en">Building hidePass: a pass-compatible password manager in Rust</h3>
+            <h3 class="post-item__title" lang="pt-BR">Criando o hidePass: gerenciador de senhas em Rust compatível com pass</h3>
+            <p class="post-item__excerpt" lang="en">Same password store, GPG keys and Git history, plus built-in OTP and passphrases. How I test compatibility and handle clipboard history.</p>
+            <p class="post-item__excerpt" lang="pt-BR">A mesma store, chaves GPG e histórico Git, com OTP e passphrases integrados. Como testo a compatibilidade e trato o histórico do clipboard.</p>
           </a>
         </li>
 
@@ -212,18 +190,10 @@
                 <li>rust</li><li>linux</li><li>design</li>
               </ul>
             </div>
-            <h3 class="post-item__title" lang="en">Nothing above it to restart it: writing an init for Linux in Rust</h3>
-            <h3 class="post-item__title" lang="pt-BR">Não existe nada acima dele pra reiniciar: escrevendo um init para Linux em Rust</h3>
-            <p class="post-item__excerpt" lang="en">PID 1 is the one process on the machine with no
-              supervisor above it: if it exits, the kernel panics. oxinit is a service manager and
-              PID 1 for Linux in Rust: no panic, unsafe quarantined in a single file, one epoll loop on
-              one thread, TOML units where "needs it running" and "starts after it" are different
-              sentences, and a non-goals list doing most of the work.</p>
-            <p class="post-item__excerpt" lang="pt-BR">O PID 1 é o único processo da máquina sem
-              supervisor acima dele: se ele sai, o kernel entra em panic. O oxinit é um gerenciador de
-              serviços e PID 1 para Linux em Rust: sem panic, unsafe isolado num arquivo só, um loop de
-              epoll numa thread, units TOML onde "precisa dele rodando" e "inicia depois dele" são
-              frases diferentes, e uma lista de não-objetivos fazendo a maior parte do trabalho.</p>
+            <h3 class="post-item__title" lang="en">Writing oxinit: a Linux init and service manager in Rust</h3>
+            <h3 class="post-item__title" lang="pt-BR">Criando o oxinit: um init e gerenciador de serviços Linux em Rust</h3>
+            <p class="post-item__excerpt" lang="en">How I designed PID 1: panic containment, isolated unsafe code, one epoll loop and TOML units, with tests on x86_64 and aarch64.</p>
+            <p class="post-item__excerpt" lang="pt-BR">Como projetei o PID 1: tratamento de panic, unsafe isolado, um loop epoll e units em TOML, com testes em x86_64 e aarch64.</p>
           </a>
         </li>
 
@@ -235,17 +205,10 @@
                 <li>gamedev</li><li>design</li><li>meta</li><li>rust</li>
               </ul>
             </div>
-            <h3 class="post-item__title" lang="en">The engine was not a choice: eight years in the games industry</h3>
-            <h3 class="post-item__title" lang="pt-BR">A engine não era uma escolha: oito anos na indústria de games</h3>
-            <p class="post-item__excerpt" lang="en">Eight years, 2017 to 2025, from the infrastructure
-              side of studios: build pipelines, CI, and the technical decisions a team then lives with
-              for years. The engine was always Unity, and nobody in the room had chosen it. The four
-              ways that reached my side of the wall, and the criteria I pick tools by now.</p>
-            <p class="post-item__excerpt" lang="pt-BR">Oito anos, de 2017 a 2025, pelo lado da
-              infraestrutura dos estúdios: pipeline de build, CI e as decisões técnicas com as quais um
-              time depois convive por anos. A engine era sempre Unity, e ninguém na sala tinha
-              escolhido. As quatro maneiras pelas quais isso chegava do meu lado do muro, e os
-              critérios pelos quais eu escolho ferramenta hoje.</p>
+            <h3 class="post-item__title" lang="en">Eight years of game infrastructure: what I learned working with Unity</h3>
+            <h3 class="post-item__title" lang="pt-BR">Oito anos de infraestrutura de games: o que aprendi trabalhando com Unity</h3>
+            <p class="post-item__excerpt" lang="en">Engine version upgrades, isolated tests, CI iteration time and licensing. How eight years in game infrastructure shaped the tools I choose now.</p>
+            <p class="post-item__excerpt" lang="pt-BR">Atualizações de engine, testes isolados, tempo de iteração na CI e licenciamento. Como oito anos de infraestrutura de games influenciaram minhas escolhas técnicas.</p>
           </a>
         </li>
 
@@ -257,16 +220,10 @@
                 <li>rust</li><li>gamedev</li><li>design</li>
               </ul>
             </div>
-            <h3 class="post-item__title" lang="en">Nothing decays in secret: building Greenvale</h3>
-            <h3 class="post-item__title" lang="pt-BR">Nada apodrece em segredo: construindo o Greenvale</h3>
-            <p class="post-item__excerpt" lang="en">A farming simulation in Rust where soil depletes, metal
-              rusts and pests evolve, and every loss is traceable to a cause. What happens when you design
-              a game with the instincts of a platform engineer: overlays as dashboards, the harvest report
-              as a postmortem, and determinism as test infrastructure.</p>
-            <p class="post-item__excerpt" lang="pt-BR">Um simulador de fazenda em Rust onde o solo se esgota,
-              o metal enferruja e as pragas evoluem, e toda perda tem causa rastreável. O que acontece
-              quando você projeta um jogo com os instintos de um platform engineer: overlays como dashboards,
-              o relatório de colheita como postmortem, e determinismo como infraestrutura de teste.</p>
+            <h3 class="post-item__title" lang="en">Building Greenvale: farming simulation and observability</h3>
+            <h3 class="post-item__title" lang="pt-BR">Construindo o Greenvale: simulação de fazenda e observabilidade</h3>
+            <p class="post-item__excerpt" lang="en">A Rust farming simulation with traceable crop failures, delayed consequences and deterministic replays. How infrastructure experience influenced the design.</p>
+            <p class="post-item__excerpt" lang="pt-BR">Simulador de fazenda em Rust com causas de falha rastreáveis, consequências de longo prazo e replays determinísticos. Como a experiência com infraestrutura influenciou o design.</p>
           </a>
         </li>
 
@@ -278,15 +235,10 @@
                 <li>meta</li><li>html</li><li>github-actions</li>
               </ul>
             </div>
-            <h3 class="post-item__title" lang="en">Deleting the build step: this site is hand-written HTML again</h3>
-            <h3 class="post-item__title" lang="pt-BR">Apagando o build: este site voltou a ser HTML escrito à mão</h3>
-            <p class="post-item__excerpt" lang="en">Two pages of content were being served by a static site
-              generator, a vendored theme pinned to a 2019 commit and an FTP deploy action pinned to
-              <code>@master</code>. Here is what came out, what went in, and why zero dependencies is a
-              feature.</p>
-            <p class="post-item__excerpt" lang="pt-BR">Duas páginas de conteúdo eram servidas por um gerador de
-              site estático, um tema vendorizado travado num commit de 2019 e um deploy FTP travado em
-              <code>@master</code>. O que saiu, o que entrou, e por que zero dependências é uma feature.</p>
+            <h3 class="post-item__title" lang="en">Why I rebuilt my website in plain HTML</h3>
+            <h3 class="post-item__title" lang="pt-BR">Por que refiz meu site em HTML puro</h3>
+            <p class="post-item__excerpt" lang="en">I replaced Hugo, an old theme and an FTP deploy with HTML, one stylesheet, a small script and GitHub Pages. What I simplified and what I still update by hand.</p>
+            <p class="post-item__excerpt" lang="pt-BR">Troquei Hugo, um tema antigo e o deploy por FTP por HTML, CSS, um pequeno script e GitHub Pages. O que simplifiquei e o que ainda atualizo na mão.</p>
           </a>
         </li>
 
@@ -322,8 +274,8 @@
 
         <p class="footer__exit"><span class="prompt__sign">$</span>exit<span class="cursor" aria-hidden="true">█</span></p>
         <p class="footer__note">
-          <span lang="en">Connection to youhide closed. Always learning, always shipping.</span>
-          <span lang="pt-BR">Conexão com youhide encerrada. Sempre aprendendo, sempre entregando.</span>
+          <span lang="en">Connection to youhide closed.</span>
+          <span lang="pt-BR">Conexão com youhide encerrada.</span>
         </p>
         <p class="footer__meta">Youri T. K. K. Mattar · Londrina, Brasil</p>
       </div>

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>I never really left Britannia: building Oddside — youHide</title>
-<meta name="description" content="Oddside is a persistent online sandbox inspired by Ultima Online, where a peaceful producer should prosper without ever fighting a player, and where every picture in the design pack says whether it is a concept or the running client.">
+<title>Building Oddside: a sandbox inspired by Ultima Online — youHide</title>
+<meta name="description" content="A medieval sandbox with skills learned through practice. Rust server, Godot client, shared rules and a server-authoritative design.">
 <meta name="author" content="Youri T. K. K. Mattar">
 <meta name="theme-color" content="#282a36">
 <link rel="canonical" href="https://youhide.com.br/blog/oddside/">
 
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-10-21">
-<meta property="og:title" content="I never really left Britannia: building Oddside">
-<meta property="og:description" content="A medieval sandbox where skills come from practice, the rules live on the server, and the design document keeps established direction and untested hypothesis in separate columns.">
+<meta property="og:title" content="Building Oddside: a sandbox inspired by Ultima Online — youHide">
+<meta property="og:description" content="A medieval sandbox with skills learned through practice. Rust server, Godot client, shared rules and a server-authoritative design.">
 <meta property="og:url" content="https://youhide.com.br/blog/oddside/">
 <meta property="og:image" content="https://youhide.com.br/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,8 +61,8 @@
       <div class="term__body">
         <div class="term__main">
           <p class="prompt"><span class="prompt__sign">$</span>cat oddside.md</p>
-          <h1 class="page__title" id="page-title" lang="en">I never really left Britannia</h1>
-          <h1 class="page__title" lang="pt-BR">Eu nunca saí de Britannia de verdade</h1>
+          <h1 class="page__title" id="page-title" lang="en">Building Oddside: a sandbox inspired by Ultima Online</h1>
+          <h1 class="page__title" lang="pt-BR">Construindo o Oddside: um sandbox inspirado em Ultima Online</h1>
           <div class="post__meta">
             <time class="post-date" datetime="2026-10-21">2026-10-21</time>
             <ul class="post-tags">
@@ -76,105 +76,52 @@
 
     <article class="section post prose">
 
-      <p lang="en">There is a line in my own timeline that I wrote without noticing what it was
-        confessing: <em>2000, Ultima Online, five years inside it</em>, and then <em>2005, UO stops
-        being a game and becomes a server, I move to the other side</em>. Twenty-one years later I am
-        still on that side of it, and I have stopped pretending that is a coincidence.</p>
-      <p lang="pt-BR">Tem uma linha na minha própria timeline que eu escrevi sem perceber o que ela
-        estava confessando: <em>2000, Ultima Online, cinco anos dentro dele</em>, e depois <em>2005, UO
-        deixa de ser jogo e vira servidor, passo para o outro lado</em>. Vinte e um anos depois eu
-        continuo desse lado, e parei de fingir que isso é coincidência.</p>
+      <p lang="en">I started playing Ultima Online in 2000. In 2005 I went from playing to running servers. More than twenty years later, I'm still interested in the kind of world UO offered.</p>
+      <p lang="pt-BR">Comecei a jogar Ultima Online em 2000. Em 2005, passei de jogador a administrar servidores. Mais de vinte anos depois, ainda me interesso pelo tipo de mundo que o UO oferecia.</p>
 
-      <p lang="en">I am building <strong>Oddside</strong>. It is a persistent online sandbox: a
-        medieval world you live in, work in and make your own, with skills you get by practising them
-        rather than levels and classes, crafting, gathering, trade, housing, exploration, and PvP that
-        has consequences. The design rule I care most about is that a peaceful producer should be able
-        to prosper without ever fighting another player.</p>
-      <p lang="pt-BR">Estou construindo o <strong>Oddside</strong>. É um sandbox online persistente: um
-        mundo medieval para morar, trabalhar e tornar seu, com habilidades que se ganham praticando em
-        vez de níveis e classes, crafting, coleta, comércio, moradia, exploração, e PvP com
-        consequência. A regra de design com que eu mais me importo é que um produtor pacífico consiga
-        prosperar sem nunca brigar com outro jogador.</p>
+      <p lang="en">I'm building <strong>Oddside</strong>, a persistent online sandbox set in a medieval world. There are no classes or levels; skills improve with practice. There's crafting, gathering, trade, housing, exploration and PvP with consequences. I want people who prefer production and trade to progress without having to fight other players.</p>
+      <p lang="pt-BR">Estou desenvolvendo o <strong>Oddside</strong>, um sandbox online persistente num mundo medieval. Sem classes nem níveis: as habilidades evoluem com a prática. Tem crafting, coleta, comércio, moradia, exploração e PvP com consequências. Quero que um jogador que prefira produzir e comercializar consiga evoluir sem precisar lutar contra outros jogadores.</p>
 
-      <p lang="en">That last sentence is the whole reason the project exists. It is what Ultima Online
-        let you be, and almost nothing since has let you be it again.</p>
-      <p lang="pt-BR">Essa última frase é a razão inteira de o projeto existir. É o que o Ultima Online
-        deixava você ser, e quase nada depois dele deixou de novo.</p>
+      <p lang="en">That freedom was one of my favorite things about Ultima Online, and something I've missed in other games.</p>
+      <p lang="pt-BR">Essa liberdade sempre foi uma das coisas que mais gostei no Ultima Online e que senti falta em outros jogos.</p>
 
-      <h2 lang="en">The rules live on the server</h2>
-      <h2 lang="pt-BR">As regras moram no servidor</h2>
+      <h2 lang="en">Server authority and shared rules</h2>
+      <h2 lang="pt-BR">Servidor autoritativo e regras compartilhadas</h2>
 
-      <p lang="en">The server is Rust. The client is Godot, and the piece that connects them is also
-        Rust: an extension the client loads, carrying the session and the shared rules. Maps,
-        collision, walking, reach, stamina, items and names are written once, in a crate that knows
-        nothing about rendering, and both sides run that same code.</p>
-      <p lang="pt-BR">O servidor é Rust. O cliente é Godot, e a peça que liga os dois também é Rust:
-        uma extensão que o cliente carrega, levando a sessão e as regras compartilhadas. Mapas,
-        colisão, caminhada, alcance, stamina, itens e nomes são escritos uma vez, num crate que não
-        sabe nada sobre renderização, e os dois lados rodam esse mesmo código.</p>
+      <p lang="en">The server is written in Rust, the client uses Godot, and the two share a Rust library through a client extension. Maps, collision, movement, range, stamina, items and names live in a renderer-independent crate. That keeps me from maintaining two implementations of the same rules.</p>
+      <p lang="pt-BR">O servidor é escrito em Rust, o cliente usa Godot e os dois compartilham uma biblioteca Rust através de uma extensão do cliente. Mapas, colisão, movimentação, alcance, stamina, itens e nomes ficam num crate independente do renderizador. Assim não preciso manter duas implementações das mesmas regras.</p>
 
-      <p lang="en">Movement is validated by the server, equipment is the server's opinion, and the
-        global cooldown and the one-action queue belong to the server too. The client is allowed to
-        predict and to draw. It is not allowed to decide.</p>
-      <p lang="pt-BR">A movimentação é validada pelo servidor, o equipamento é opinião do servidor, e o
-        cooldown global e a fila de uma ação só também são do servidor. O cliente pode prever e pode
-        desenhar. Decidir, não pode.</p>
+      <p lang="en">The server validates movement, owns equipment state and controls the global cooldown and action queue. The client can predict and render the result, but it doesn't decide game state.</p>
+      <p lang="pt-BR">O servidor valida a movimentação, mantém o estado do equipamento, controla o cooldown global e a fila de ações. O cliente pode prever e renderizar o resultado, mas não decide o estado do jogo.</p>
 
-      <p lang="en">That boundary was not planned. It turns
-        out that once you have
-        operated something where the client was trusted, you stop wanting to find out again.</p>
-      <p lang="pt-BR">Essa fronteira não foi planejada.
-        Acontece que depois de
-        operar uma coisa em que se confiava no cliente, você perde a vontade de descobrir de novo.</p>
+      <p lang="en">After running servers that trusted the client too much, I prefer to keep that responsibility on the server.</p>
+      <p lang="pt-BR">Depois de operar servidores que confiavam demais no cliente, preferi centralizar essa responsabilidade no servidor.</p>
 
-      <p lang="en">For the part that cannot be reasoned about, there are headless bots: a command that
-        walks thirty fake players into town, because a market square is a different problem with
-        thirty people in it than with one.</p>
-      <p lang="pt-BR">Para a parte que não dá para resolver no raciocínio existem bots headless: um
-        comando que põe trinta jogadores falsos andando pela cidade, porque uma praça de mercado é um
-        problema diferente com trinta pessoas dentro dela do que com uma.</p>
+      <p lang="en">I also have headless bots to test the world under load. One command puts thirty simulated players in town. That's more useful for testing the market square than walking around with only my own character.</p>
+      <p lang="pt-BR">Também tenho bots headless pra testar o mundo em carga. Um comando coloca trinta jogadores simulados andando pela cidade. É mais útil testar a praça de mercado cheia do que só com meu personagem.</p>
 
-      <h2 lang="en">Concept, or actual</h2>
-      <h2 lang="pt-BR">Conceito, ou real</h2>
+      <h2 lang="en">Concept art and real screenshots</h2>
+      <h2 lang="pt-BR">Arte conceitual e capturas reais</h2>
 
-      <p lang="en">Here is the habit I am most glad I started, and it costs nothing. Every image in the
-        project's documentation is labelled as one of two things: a <em>concept</em>, which is art
-        showing where it is going, or an <em>actual client</em> capture, which is a photograph of the
-        thing running and connected. Never a caption that lets you guess.</p>
-      <p lang="pt-BR">O hábito que eu mais gosto de ter criado é este, e ele não custa nada.
-        Toda imagem na documentação do projeto é rotulada como uma de duas coisas: um
-        <em>conceito</em>, que é arte mostrando para onde a coisa vai, ou uma captura do
-        <em>cliente real</em>, que é a fotografia daquilo rodando e conectado. Nunca uma legenda que
-        deixe você adivinhar.</p>
+      <p lang="en">In the documentation I separate <em>concept art</em> from <em>game screenshots</em>. The former shows the intended visual direction; the latter shows the client running and connected to the server. It's clear what's implemented and what isn't.</p>
+      <p lang="pt-BR">Na documentação, separo <em>arte conceitual</em> de <em>capturas do jogo</em>. A primeira mostra a direção visual; a segunda mostra o cliente rodando e conectado ao servidor. Assim fica claro o que já existe e o que ainda não foi implementado.</p>
 
       <blockquote lang="en">Concept images illustrate direction. They do not establish shipped
         features.</blockquote>
       <blockquote lang="pt-BR">Imagens de conceito ilustram direção. Elas não estabelecem
         funcionalidades entregues.</blockquote>
 
-      <p lang="en">Alongside them there is a decisions document whose only job is to keep established
-        direction and untested hypothesis in separate columns. A design document that does not do this
-        becomes a sales pitch to its own author within about three months: you read your own plan,
-        your brain files it under "done", and you start building on top of something that was never
-        built.</p>
-      <p lang="pt-BR">Ao lado delas existe um documento de decisões cujo único trabalho é manter
-        direção estabelecida e hipótese não testada em colunas separadas. Um documento de design que
-        não faz isso vira um folheto de vendas para o próprio autor em uns três meses: você lê o seu
-        plano, seu cérebro arquiva aquilo como "pronto", e você começa a construir em cima de uma coisa
-        que nunca foi construída.</p>
+      <p lang="en">I keep a decisions document that separates settled direction from hypotheses to validate. It helps me avoid treating a documented idea as an implemented feature and building something else on top of it.</p>
+      <p lang="pt-BR">Mantenho um documento de decisões separado em direção definida e hipóteses a validar. Isso evita tratar uma ideia documentada como se ela já estivesse implementada e construir outra coisa em cima dela.</p>
 
-      <p lang="en">This is the same instinct as the one that makes me want a postmortem to name a
-        cause. It is cheap to write down what you know versus what you hope, and expensive to find out
-        later which was which.</p>
-      <p lang="pt-BR">É o mesmo instinto que me faz querer que um postmortem aponte uma causa. É barato
-        anotar o que você sabe contra o que você espera, e caro descobrir depois qual era qual.</p>
+      <p lang="en">It's the same approach I use in postmortems: record what I know and what I still need to investigate.</p>
+      <p lang="pt-BR">Uso a mesma lógica dos postmortems: registrar o que sei e o que ainda preciso investigar.</p>
 
-      <h2 lang="en">What you can actually walk through today</h2>
-      <h2 lang="pt-BR">O que dá para percorrer hoje de verdade</h2>
+      <h2 lang="en">What already works</h2>
+      <h2 lang="pt-BR">O que já funciona</h2>
 
-      <p lang="en">Since I just spent a section praising honesty, here is the status without any.</p>
-      <p lang="pt-BR">Já que eu acabei de gastar uma seção elogiando honestidade, aqui está o status
-        sem nenhuma.</p>
+      <p lang="en">At the time of this post, this was the state of the project:</p>
+      <p lang="pt-BR">Até a data deste post, a situação era esta:</p>
 
       <ul lang="en">
         <li><strong>One town.</strong> Brindlecross, the market town, with its residents, wildlife and
@@ -191,49 +138,30 @@
           proposals waiting to be implemented and tested.</li>
       </ul>
       <ul lang="pt-BR">
-        <li><strong>Uma cidade.</strong> Brindlecross, a cidade-mercado, com os moradores, os bichos e
+        <li><strong>Uma cidade jogável.</strong> Brindlecross, a cidade-mercado, com os moradores, os bichos e
           a trilha de chegada. É o único mapa em que dá para pisar.</li>
         <li><strong>A cidade que dá nome ao jogo ainda não existe.</strong> Vila Antena, a dimensão
           contemporânea do outro lado dos portais, foi removida como mapa jogável; personagens que
-          estavam salvos lá agora entram em Brindlecross carregando tudo o que tinham. É um desenho
-          para depois.</li>
-        <li><strong>O kit é um provisório fantasiado.</strong> Dezesseis tipos de item, quatro
+          estavam salvos lá agora entram em Brindlecross carregando tudo o que tinham. Fica como conceito para uma versão futura.</li>
+        <li><strong>Conteúdo provisório.</strong> Dezesseis tipos de item, quatro
           habilidades e as duas primeiras ações especiais são as do protótipo, renomeadas em linguagem
           medieval até os itens, ofícios e armas medievais de verdade substituírem elas.</li>
-        <li><strong>Balanceamento ainda não é balanceamento.</strong> O piloto de combate está no
+        <li><strong>Combate e progressão ainda em teste.</strong> O piloto de combate está no
           cliente e dá para jogar; os números por trás dele, a economia maior e boa parte da interface
           de ações são propostas esperando implementação e teste.</li>
       </ul>
 
-      <p lang="en">The world map window is the part I keep opening for no reason. It draws Brindlecross
-        from the game's own data onto parchment, in your language, with your arrow on it and the ground
-        you have not walked yet faded out, and a padlock on every place that is still only a plan. The
-        map is honest too.</p>
-      <p lang="pt-BR">A janela do mapa-múndi é a parte que eu fico abrindo sem motivo. Ela desenha
-        Brindlecross a partir dos dados do próprio jogo sobre pergaminho, no seu idioma, com a sua seta
-        em cima e o chão que você ainda não andou apagado, e um cadeado em todo lugar que ainda é só
-        plano. O mapa também é honesto.</p>
+      <p lang="en">The world map draws Brindlecross on parchment using the game's own data. It shows your character's position, hides unexplored terrain and marks planned locations with a lock, in your language.</p>
+      <p lang="pt-BR">O mapa-múndi usa os próprios dados do jogo pra desenhar Brindlecross sobre o pergaminho. Mostra a posição do personagem, esconde a área ainda não explorada e marca com cadeado os locais planejados, no idioma do jogador.</p>
 
-      <h2 lang="en">Why this one, after all the others</h2>
-      <h2 lang="pt-BR">Por que esse, depois de todos os outros</h2>
+      <h2 lang="en">Why I wanted to build Oddside</h2>
+      <h2 lang="pt-BR">Por que quis fazer o Oddside</h2>
 
-      <p lang="en">I have written a UO-compatible server engine before. I have spent most of that time making
-        other people's systems stay up. Oddside is the first time I am building the world instead of
-        the thing underneath the world, and it is strange to be the one deciding what a stamina bar
-        means rather than why the node holding it ran out of memory.</p>
-      <p lang="pt-BR">Eu já escrevi uma engine de servidor compatível com UO. Passei a maior parte desse tempo
-        fazendo os sistemas dos outros ficarem de pé. O Oddside é a primeira vez que eu construo o
-        mundo em vez da coisa embaixo do mundo, e é estranho ser quem decide o que uma barra de stamina
-        significa em vez de por que o nó que a segurava ficou sem memória.</p>
+      <p lang="en">I've built a UO-compatible server engine and spent much of my career working on infrastructure. Oddside also puts me in charge of gameplay decisions, which is quite different from keeping the server available.</p>
+      <p lang="pt-BR">Já escrevi uma engine de servidor compatível com UO e passei boa parte da carreira trabalhando com infraestrutura. No Oddside também estou tomando as decisões de gameplay, algo bem diferente de manter o servidor disponível.</p>
 
-      <p lang="en">It is in active development and it is not open for you to play yet. What there is
-        lives at <a href="https://playoddside.com/">playoddside.com</a>; the source is
-        private. When Brindlecross has a second town to trade with, that will be worth its own
-        post.</p>
-      <p lang="pt-BR">Ele está em desenvolvimento ativo e ainda não está aberto para você jogar. O que
-        existe mora em <a href="https://playoddside.com/">playoddside.com</a>; o código é
-        privado. Quando Brindlecross tiver uma segunda cidade com quem comerciar, isso vai merecer um
-        post próprio.</p>
+      <p lang="en">When I wrote this post, testing wasn't open yet. Follow the current availability at <a href="https://playoddside.com/">playoddside.com</a>; the code is private. I still want to expand Brindlecross with another city for inter-city trade.</p>
+      <p lang="pt-BR">Na data em que escrevi este post, o teste ainda não estava aberto. Acompanhe a disponibilidade em <a href="https://playoddside.com/">playoddside.com</a>; o código é privado. Ainda quero expandir Brindlecross com outra cidade pra ter comércio entre elas.</p>
 
     </article>
 
@@ -263,8 +191,8 @@
 
         <p class="footer__exit"><span class="prompt__sign">$</span>exit<span class="cursor" aria-hidden="true">█</span></p>
         <p class="footer__note">
-          <span lang="en">Connection to youhide closed. Always learning, always shipping.</span>
-          <span lang="pt-BR">Conexão com youhide encerrada. Sempre aprendendo, sempre entregando.</span>
+          <span lang="en">Connection to youhide closed.</span>
+          <span lang="pt-BR">Conexão com youhide encerrada.</span>
         </p>
         <p class="footer__meta">Youri T. K. K. Mattar · Londrina, Brasil</p>
       </div>

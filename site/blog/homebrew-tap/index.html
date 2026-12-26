@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A tap that pulls: a Homebrew tap nothing pushes to — youHide</title>
-<meta name="description" content="A Homebrew tap that nothing pushes to: it reads each project's latest GitHub release on a cron and regenerates its own formulas, so no project needs a write token for the thing that ships it.">
+<title>Automating my Homebrew tap without shared write tokens — youHide</title>
+<meta name="description" content="Instead of pushing formulas from every project, my tap checks GitHub releases every hour and generates its formulas from TOML. No shared write token needed.">
 <meta name="author" content="Youri T. K. K. Mattar">
 <meta name="theme-color" content="#282a36">
 <link rel="canonical" href="https://youhide.com.br/blog/homebrew-tap/">
 
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-10-02">
-<meta property="og:title" content="A tap that pulls: a Homebrew tap nothing pushes to">
-<meta property="og:description" content="Five projects used to push formulas into my tap, which meant five copies of a write token. Now the tap pulls on a cron, and there is no secret to leak because there is no secret.">
+<meta property="og:title" content="Automating my Homebrew tap without shared write tokens — youHide">
+<meta property="og:description" content="Instead of pushing formulas from every project, my tap checks GitHub releases every hour and generates its formulas from TOML. No shared write token needed.">
 <meta property="og:url" content="https://youhide.com.br/blog/homebrew-tap/">
 <meta property="og:image" content="https://youhide.com.br/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,8 +61,8 @@
       <div class="term__body">
         <div class="term__main">
           <p class="prompt"><span class="prompt__sign">$</span>cat homebrew-tap.md</p>
-          <h1 class="page__title" id="page-title" lang="en">A tap that pulls</h1>
-          <h1 class="page__title" lang="pt-BR">Um tap que puxa</h1>
+          <h1 class="page__title" id="page-title" lang="en">Automating my Homebrew tap without shared write tokens</h1>
+          <h1 class="page__title" lang="pt-BR">Automatizando meu tap do Homebrew sem tokens compartilhados</h1>
           <div class="post__meta">
             <time class="post-date" datetime="2026-10-02">2026-10-02</time>
             <ul class="post-tags">
@@ -76,12 +76,8 @@
 
     <article class="section post prose">
 
-      <p lang="en">My Homebrew tap is five formulas and one command. It has existed since February
-        2025, it contains no interesting code, and until yesterday it worked the way taps usually
-        work. The thing worth writing about is not the tap. It is which direction the data moves.</p>
-      <p lang="pt-BR">Meu tap do Homebrew são cinco formulas e um comando. Ele existe desde fevereiro
-        de 2025, não tem nenhum código interessante dentro, e até ontem funcionava do jeito que taps
-        normalmente funcionam. O que vale escrever não é o tap. É em que direção os dados se movem.</p>
+      <p lang="en">My Homebrew tap has been around since February 2025. Five formulas and one install command. Each project used to update its own formula; I changed that workflow to reduce the number of credentials with write access to the tap.</p>
+      <p lang="pt-BR">Meu tap do Homebrew existe desde fevereiro de 2025. São cinco fórmulas e um comando de instalação. Até então, cada projeto atualizava sua própria fórmula. Mudei esse fluxo pra reduzir o número de credenciais com acesso ao tap.</p>
 
 <pre>brew install youhide/tap/hidepass
 brew install youhide/tap/chainchaos
@@ -89,40 +85,24 @@ brew install youhide/tap/hidedot
 brew install youhide/tap/hidetop
 brew install youhide/tap/oxinit     # Linux only</pre>
 
-      <h2 lang="en">What pushing costs</h2>
-      <h2 lang="pt-BR">O preço de empurrar</h2>
+      <h2 lang="en">Why I stopped pushing formulas from each project</h2>
+      <h2 lang="pt-BR">Por que parei de fazer push das fórmulas</h2>
 
       <p lang="en">The normal arrangement is that each project pushes. A project cuts a release, and
         the same workflow that built the binaries then commits an updated formula into the tap. To
         write a commit into <em>another</em> repository, that workflow needs a token with write access
         to it, and the token Actions hands you is scoped to the repository it runs in, so this means a
         personal access token, stored as a secret, in every project that ships through the tap.</p>
-      <p lang="pt-BR">O arranjo normal é que cada projeto empurra. O projeto solta um release, e o
-        mesmo workflow que compilou os binários faz um commit com a formula atualizada dentro do tap.
-        Para escrever um commit em <em>outro</em> repositório, esse workflow precisa de um token com
-        acesso de escrita a ele, e o token que o Actions te entrega é escopado ao repositório onde
-        roda, então isso significa um personal access token, guardado como secret, em todo projeto que
-        distribui pelo tap.</p>
+      <p lang="pt-BR">Antes, cada projeto publicava o release e o workflow que compilava os binários também fazia um commit atualizando a fórmula no tap. Como o token padrão do GitHub Actions só tem acesso ao próprio repositório, eu precisava guardar um personal access token em cada projeto pra escrever no <em>outro</em> repositório.</p>
 
-      <p lang="en">Five projects, five copies of one credential, and what that credential can do is
-        rewrite the thing that installs software on other people's machines. None of this is unusual. It
-        is how most taps are wired. It just stopped sitting well with me that a leaked secret in a
-        side project had "replace the binary everyone brew-installs" inside its blast radius.</p>
-      <p lang="pt-BR">Cinco projetos, cinco cópias de uma credencial, e o que essa credencial pode
-        fazer é reescrever a coisa que instala software na máquina de outras pessoas. Nada disso é
-        incomum: é como a maioria dos taps é montada. Só parou de me descer bem que um secret vazado
-        num projeto paralelo tivesse "trocar o binário que todo mundo instala pelo brew" dentro do seu
-        raio de dano.</p>
+      <p lang="en">Five projects had five copies of the same credential. If it leaked in any of them, someone could modify the formulas people use to install my tools. I didn't want to keep that risk.</p>
+      <p lang="pt-BR">Eram cinco projetos com cinco cópias da mesma credencial. Se vazasse em qualquer um deles, alguém poderia alterar as fórmulas usadas por quem instala minhas ferramentas pelo Homebrew. Não fazia sentido manter esse risco.</p>
 
-      <h2 lang="en">So the tap pulls instead</h2>
-      <h2 lang="pt-BR">Então o tap puxa</h2>
+      <h2 lang="en">The tap fetches releases instead</h2>
+      <h2 lang="pt-BR">O tap passa a consultar os releases</h2>
 
-      <p lang="en">Now nothing pushes. The tap goes and looks: a workflow wakes up every hour, asks
-        GitHub for the latest release of each project, and regenerates the formulas from what it
-        finds.</p>
-      <p lang="pt-BR">Agora nada empurra. O tap vai olhar: um workflow acorda a cada hora, pergunta ao
-        GitHub qual é o último release de cada projeto, e regenera as formulas a partir do que
-        encontrar.</p>
+      <p lang="en">A workflow in the tap now runs hourly, checks the latest GitHub release of each project, and regenerates the formulas. The projects no longer need to write into the tap.</p>
+      <p lang="pt-BR">Agora um workflow dentro do tap roda a cada hora, consulta o último release de cada projeto no GitHub e regenera as fórmulas. Os projetos não precisam mais escrever no tap.</p>
 
 <pre>on:
   schedule:
@@ -138,16 +118,8 @@ brew install youhide/tap/oxinit     # Linux only</pre>
 permissions:
   contents: write</pre>
 
-      <p lang="en">That <code>permissions</code> block is the whole argument. It grants write access to
-        <em>its own</em> repository, using the token Actions already provides. There is no secret to
-        leak, because there is no secret. The projects, meanwhile, lost a step each: the commit in
-        hidePass that did it is called <em>"Let the Homebrew tap pick up releases on its own"</em>,
-        which is also an accurate description of the entire design.</p>
-      <p lang="pt-BR">Esse bloco <code>permissions</code> é o argumento inteiro. Ele dá acesso de
-        escrita ao <em>próprio</em> repositório, usando o token que o Actions já fornece. Não existe
-        secret pra vazar, porque não existe secret. Os projetos, por sua vez, perderam um passo cada:
-        o commit no hidePass que fez isso se chama <em>"Let the Homebrew tap pick up releases on its
-        own"</em>, que também é uma descrição exata do design inteiro.</p>
+      <p lang="en">The <code>permissions</code> block grants write access to the workflow's <em>own</em> repository, using the default Actions token. I removed the shared secret and a step from each workflow. The hidePass commit is called <em>"Let the Homebrew tap pick up releases on its own"</em>.</p>
+      <p lang="pt-BR">O bloco <code>permissions</code> libera escrita apenas no <em>próprio</em> repositório, com o token padrão do Actions. Eliminei o secret compartilhado e um passo de cada workflow. O commit do hidePass que fez essa alteração se chama <em>"Let the Homebrew tap pick up releases on its own"</em>.</p>
 
       <blockquote lang="en">A release shows up within the hour. Nothing that builds it needs
         permission to touch the thing that ships it.</blockquote>
@@ -159,8 +131,7 @@ permissions:
 
       <p lang="en">The entire interface is a TOML file. Adding a tool to the tap is adding a table to
         it, and the projects themselves are not edited at all:</p>
-      <p lang="pt-BR">A interface inteira é um arquivo TOML. Adicionar uma ferramenta ao tap é
-        adicionar uma tabela nele, e os projetos em si não são editados em nada:</p>
+      <p lang="pt-BR">A configuração fica num TOML. Pra adicionar outra ferramenta, basta acrescentar uma tabela nele; não preciso alterar os projetos:</p>
 
 <pre>[oxinit]
 repo        = "youhide/oxinit"
@@ -178,21 +149,15 @@ linux_intel = "oxinit-{tag}-x86_64-linux-musl.tar.gz"</pre>
         crate gets described honestly. The first entry in <code>binaries</code> is the one
         <code>brew test</code> runs. Projects that use GoReleaser's default archive names skip the
         asset table entirely and give a prefix instead, since the names are then derivable.</p>
-      <p lang="pt-BR">Uma lista em <code>license</code> significa "qualquer uma das", que é como um
-        crate com licença dupla MIT-ou-Apache é descrito honestamente. A primeira entrada de
-        <code>binaries</code> é a que o <code>brew test</code> executa. Projetos que usam os nomes de
-        arquivo padrão do GoReleaser dispensam a tabela de assets e dão um prefixo, já que os nomes
-        passam a ser deriváveis.</p>
+      <p lang="pt-BR">Uma lista em <code>license</code> indica licenças alternativas, como MIT ou Apache. A primeira entrada de <code>binaries</code> é a que o <code>brew test</code> executa. Quando um projeto segue os nomes padrão do GoReleaser, basta informar um prefixo em vez de listar todos os assets.</p>
 
-      <h2 lang="en">The gate is the absence of a key</h2>
-      <h2 lang="pt-BR">O gate é a ausência de uma chave</h2>
+      <h2 lang="en">Platforms follow the available binaries</h2>
+      <h2 lang="pt-BR">Plataformas definidas pelos binários disponíveis</h2>
 
       <p lang="en">oxinit is Linux-only, and nothing in that table says so. It is Linux-only because
         there is no <code>darwin_arm</code> and no <code>darwin_intel</code> key: the platforms a
         formula offers are exactly the platforms it was told where to find.</p>
-      <p lang="pt-BR">O oxinit é Linux-only, e nada naquela tabela diz isso. Ele é Linux-only porque
-        não existe chave <code>darwin_arm</code> nem <code>darwin_intel</code>: as plataformas que uma
-        formula oferece são exatamente as plataformas para as quais alguém disse onde procurar.</p>
+      <p lang="pt-BR">O oxinit só roda no Linux. A fórmula não tem flag específica pra isso: como não há chaves <code>darwin_arm</code> nem <code>darwin_intel</code>, o gerador não oferece nenhuma versão de macOS.</p>
 
       <p lang="en">I like that more than a <code>linux_only = true</code> flag, because you cannot
         forget to set it. The only way to offer macOS is to say where the macOS archive is, so the
@@ -200,12 +165,7 @@ linux_intel = "oxinit-{tag}-x86_64-linux-musl.tar.gz"</pre>
         <code>prereleases = true</code>, which oxinit needs for a dull and specific reason: its only
         release so far is marked as a prerelease, and GitHub's "latest release" does not include
         those.</p>
-      <p lang="pt-BR">Eu prefiro isso a uma flag <code>linux_only = true</code>, porque não tem como
-        esquecer de marcar. O único jeito de oferecer macOS é dizer onde está o arquivo de macOS, então
-        a declaração e a capacidade não conseguem se descolar. A mesma tabela também carrega
-        <code>prereleases = true</code>, de que o oxinit precisa por um motivo chato e específico: o
-        único release dele até agora está marcado como prerelease, e o "latest release" do GitHub não
-        inclui esses.</p>
+      <p lang="pt-BR">Prefiro isso a uma flag <code>linux_only = true</code>. Para oferecer uma versão de macOS, preciso indicar onde está o binário daquela plataforma; não corro o risco de esquecer uma flag. A configuração também usa <code>prereleases = true</code> porque, naquela data, o único release do oxinit estava marcado como prerelease e a API de último release do GitHub não retorna esses releases.</p>
 
       <h2 lang="en"><code>Formula/</code> is build output</h2>
       <h2 lang="pt-BR"><code>Formula/</code> é saída de build</h2>
@@ -213,10 +173,7 @@ linux_intel = "oxinit-{tag}-x86_64-linux-musl.tar.gz"</pre>
       <p lang="en">Both the formulas and the README's list of them are generated by the same 229-line
         Python script, which is why the repository says not to edit <code>Formula/</code> by hand. A
         formula is not source here; it is a rendering of a release that already exists.</p>
-      <p lang="pt-BR">Tanto as formulas quanto a lista delas no README são geradas pelo mesmo script
-        Python de 229 linhas, e é por isso que o repositório diz para não editar
-        <code>Formula/</code> na mão. Uma formula não é fonte aqui; ela é a renderização de um release
-        que já existe.</p>
+      <p lang="pt-BR">Um script Python de 229 linhas gera tanto as fórmulas quanto a lista do README. Por isso o repositório orienta a não editar <code>Formula/</code> na mão: são arquivos gerados a partir de releases existentes.</p>
 
       <p lang="en">Checksums come from the release's own <code>checksums.txt</code> or
         <code>&lt;asset&gt;.sha256</code> when the project publishes them, and the script downloads the
@@ -232,10 +189,8 @@ linux_intel = "oxinit-{tag}-x86_64-linux-musl.tar.gz"</pre>
       <h2 lang="en">What it does when something breaks</h2>
       <h2 lang="pt-BR">O que ele faz quando algo quebra</h2>
 
-      <p lang="en">An hourly job that rewrites a distribution channel has to be boring on its bad
-        days, so three of its decisions are about failure rather than success:</p>
-      <p lang="pt-BR">Um job que roda de hora em hora reescrevendo um canal de distribuição tem que
-        ser chato nos dias ruins, então três das suas decisões são sobre falha, não sobre sucesso:</p>
+      <p lang="en">An automated workflow that updates a software distribution channel needs predictable failure handling. I made three choices:</p>
+      <p lang="pt-BR">Como o workflow atualiza automaticamente um canal de distribuição, o tratamento de falhas é importante. Fiz três escolhas:</p>
 
       <ul lang="en">
         <li>The commit step runs <code>if: !cancelled()</code>, on purpose: one project with a broken
@@ -247,26 +202,17 @@ linux_intel = "oxinit-{tag}-x86_64-linux-musl.tar.gz"</pre>
       </ul>
       <ul lang="pt-BR">
         <li>O passo de commit roda com <code>if: !cancelled()</code>, de propósito: um projeto com
-          release quebrado falha a própria formula e não segura as outras quatro que estão bem.</li>
+          release quebrado falha a própria fórmula e não bloqueia as outras quatro que estão bem.</li>
         <li>Ele checa <code>git diff --cached --quiet</code> antes de commitar, então uma hora em que
           nada foi lançado não produz commit nenhum, em vez de um commit vazio.</li>
-        <li>Um grupo de <code>concurrency</code> faz com que a execução de hora em hora e uma execução
-          manual impaciente não possam estar reescrevendo o <code>Formula/</code> ao mesmo tempo.</li>
+        <li>Um grupo de <code>concurrency</code> faz com que a execução de hora em hora e uma execução manual não possam estar reescrevendo o <code>Formula/</code> ao mesmo tempo.</li>
       </ul>
 
-      <p lang="en">What I gave up is immediacy: a release is installable within the hour instead of
-        within the minute. For a tap that distributes my own command-line tools, an hour is not a cost
-        I can bring myself to care about, and <code>workflow_dispatch</code> is there for the days I
-        do.</p>
-      <p lang="pt-BR">Abri mão de imediatismo: um release fica instalável dentro de uma hora em vez de
-        dentro de um minuto. Para um tap que distribui as minhas próprias ferramentas de
-        linha de comando, uma hora não é um custo com que eu consiga me importar, e o
-        <code>workflow_dispatch</code> está ali para os dias em que eu me importe.</p>
+      <p lang="en">The trade-off is waiting up to an hour for a release to become installable, instead of a minute. That's fine for my command-line tools. I can still run the workflow manually with <code>workflow_dispatch</code> when I need to.</p>
+      <p lang="pt-BR">O trade-off é esperar até uma hora pra um release ficar instalável, em vez de um minuto. Pra minhas ferramentas de linha de comando, está ótimo. Se precisar publicar a fórmula imediatamente, posso rodar pelo <code>workflow_dispatch</code>.</p>
 
-      <p lang="en">The repository is at <a href="https://github.com/youhide/homebrew-tap">github.com/youhide/homebrew-tap</a>.
-        There is almost nothing in it, which after this change is the correct amount.</p>
-      <p lang="pt-BR">O repositório está em <a href="https://github.com/youhide/homebrew-tap">github.com/youhide/homebrew-tap</a>.
-        Não tem quase nada lá dentro, o que depois dessa mudança é a quantidade certa.</p>
+      <p lang="en">The repository is at <a href="https://github.com/youhide/homebrew-tap">github.com/youhide/homebrew-tap</a>.</p>
+      <p lang="pt-BR">O repositório está em <a href="https://github.com/youhide/homebrew-tap">github.com/youhide/homebrew-tap</a>.</p>
 
     </article>
 
@@ -296,8 +242,8 @@ linux_intel = "oxinit-{tag}-x86_64-linux-musl.tar.gz"</pre>
 
         <p class="footer__exit"><span class="prompt__sign">$</span>exit<span class="cursor" aria-hidden="true">█</span></p>
         <p class="footer__note">
-          <span lang="en">Connection to youhide closed. Always learning, always shipping.</span>
-          <span lang="pt-BR">Conexão com youhide encerrada. Sempre aprendendo, sempre entregando.</span>
+          <span lang="en">Connection to youhide closed.</span>
+          <span lang="pt-BR">Conexão com youhide encerrada.</span>
         </p>
         <p class="footer__meta">Youri T. K. K. Mattar · Londrina, Brasil</p>
       </div>

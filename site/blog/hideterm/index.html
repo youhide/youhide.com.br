@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A terminal that knows nothing about windows — youHide</title>
-<meta name="description" content="hideTerm is a GPU-accelerated terminal in Rust for macOS, Windows and Linux. Why I started one, the boundary the whole design rests on, and what is not done yet.">
+<title>Building hideTerm: separating the terminal core from the UI — youHide</title>
+<meta name="description" content="I wanted a terminal like iTerm2 on all three desktop systems. How I separated the Rust core, rendering and platform code, and how I test latency in CI.">
 <meta name="author" content="Youri T. K. K. Mattar">
 <meta name="theme-color" content="#282a36">
 <link rel="canonical" href="https://youhide.com.br/blog/hideterm/">
 
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-21">
-<meta property="og:title" content="A terminal that knows nothing about windows — youHide">
-<meta property="og:description" content="Why I started writing hideTerm, the boundary the whole design rests on, and an honest list of what is not done.">
+<meta property="og:title" content="Building hideTerm: separating the terminal core from the UI — youHide">
+<meta property="og:description" content="I wanted a terminal like iTerm2 on all three desktop systems. How I separated the Rust core, rendering and platform code, and how I test latency in CI.">
 <meta property="og:url" content="https://youhide.com.br/blog/hideterm/">
 <meta property="og:image" content="https://youhide.com.br/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,8 +61,8 @@
       <div class="term__body">
         <div class="term__main">
           <p class="prompt"><span class="prompt__sign">$</span>cat hideterm.md</p>
-          <h1 class="page__title" id="page-title" lang="en">A terminal that knows nothing about windows</h1>
-          <h1 class="page__title" lang="pt-BR">Um terminal que não sabe o que é janela</h1>
+          <h1 class="page__title" id="page-title" lang="en">Building hideTerm: separating the terminal core from the UI</h1>
+          <h1 class="page__title" lang="pt-BR">Criando o hideTerm: core separado da interface</h1>
           <div class="post__meta">
             <time class="post-date" datetime="2026-12-21">2026-12-21</time>
             <ul class="post-tags">
@@ -76,74 +76,38 @@
 
     <article class="section post prose">
 
-      <p lang="en">I spent years inside iTerm2 and never once thought of it as a preference. It was
-        just what a terminal was. Then I spent a working day on a machine that was not a Mac, and
-        found out that what I had was not a habit, it was a dependency.</p>
-      <p lang="pt-BR">Passei anos dentro do iTerm2 e nunca pensei nele como preferência. Era só o
-        que um terminal era. Aí passei um dia de trabalho numa máquina que não era Mac e descobri
-        que aquilo não era costume, era dependência.</p>
+      <p lang="en">I've used iTerm2 on macOS for years. When I needed to work on another OS, I missed features that had become part of my regular workflow.</p>
+      <p lang="pt-BR">Usei o iTerm2 por anos no macOS. Quando precisei trabalhar em outro sistema, senti falta de coisas que já faziam parte do meu fluxo de trabalho.</p>
 
-      <p lang="en">The thing I missed was not a feature I could go and install. It was tabs and
-        splits that behave, a hotkey window, search that keeps up, and the sense that the program
-        was drawn rather than printed. So I started writing one.</p>
-      <p lang="pt-BR">O que fez falta não foi uma funcionalidade que desse pra instalar. Foi aba e
-        split que se comportam, janela por atalho global, busca que acompanha, e a sensação de que
-        o programa é desenhado em vez de impresso. Então comecei a escrever um.</p>
+      <p lang="en">Tabs, splits, a global hotkey window, search and a responsive UI were the main things. I couldn't find the combination I wanted on the other systems, so I started writing my own terminal in Rust.</p>
+      <p lang="pt-BR">Principalmente as abas, splits, a janela que aparece por atalho global, a busca e a fluidez da interface. Como não encontrei tudo isso do jeito que queria nos outros sistemas, comecei a escrever meu próprio terminal em Rust.</p>
 
       <figure>
         <img src="../../img/blog/hideterm/window.png" alt="A hideTerm window with two tabs, the first split three ways into vim, git log and top" width="1134" height="668" loading="lazy" decoding="async">
-        <figcaption lang="en">hideTerm with the default Dracula theme: two tabs, the first split
-          three ways. This capture is from Linux, which is rather the point.</figcaption>
-        <figcaption lang="pt-BR">hideTerm com o tema Dracula padrão, duas abas, a primeira
-          dividida em três. Essa captura é do Linux, o que é mais ou menos o argumento todo.</figcaption>
+        <figcaption lang="en">hideTerm running on Linux with the default Dracula theme. Two tabs, the first split three ways.</figcaption>
+        <figcaption lang="pt-BR">hideTerm no Linux, com o tema Dracula padrão. Duas abas; a primeira tem três splits.</figcaption>
       </figure>
 
       <h2 lang="en">A terminal that knows nothing about windows</h2>
       <h2 lang="pt-BR">Um terminal que não sabe o que é janela</h2>
 
-      <p lang="en">The one decision I would defend hardest is a boundary. The core takes bytes in
-        and maintains a grid of cells. It does not know what a window is, what a GPU is, or that
-        processes exist. Everything platform-shaped lives around it.</p>
-      <p lang="pt-BR">A decisão que eu defenderia com mais força é uma fronteira. O núcleo recebe
-        bytes e mantém uma grade de células. Ele não sabe o que é janela, não sabe o que é GPU e
-        não sabe que processo existe. Tudo que tem formato de plataforma mora em volta.</p>
+      <p lang="en">I separated the core from the UI from the start. The core takes bytes and maintains a grid of cells. It has no dependency on windows, GPUs or processes; platform-specific code lives in separate layers.</p>
+      <p lang="pt-BR">Separei o core da interface desde o início. O core recebe bytes e mantém uma grade de células. Ele não depende de janela, GPU nem processos; o código específico de cada plataforma fica em outras camadas.</p>
 
-      <p lang="en">That buys three things, and the third is the one I did not see coming. Tests
-        become "send these bytes, check this screen", with no window to open and no process to
-        start, which means they are fast and they are the same on every platform. The drawing
-        layer becomes replaceable, which matters because it is built on GPUI and GPUI is still
-        before 1.0. And the same core can later serve a headless mode or a session server without
-        being told.</p>
-      <p lang="pt-BR">Isso compra três coisas, e a terceira eu não tinha previsto. Teste vira
-        "manda esses bytes, confere essa tela", sem janela pra abrir e sem processo pra subir, o
-        que deixa o teste rápido e igual em toda plataforma. A camada de desenho vira substituível,
-        o que importa porque ela é feita em cima do GPUI e o GPUI ainda está antes do 1.0. E o
-        mesmo núcleo consegue depois servir um modo sem interface ou um servidor de sessão sem
-        ninguém avisar ele.</p>
+      <p lang="en">That makes testing straightforward: send bytes, check the screen state, and do it without launching a window or a process. I can also replace the rendering layer if needed, which matters while GPUI is still pre-1.0. The same core could eventually power a headless mode or session server.</p>
+      <p lang="pt-BR">Essa separação facilita os testes: envio bytes, confiro o estado da tela e não preciso abrir janela nem subir processo. Também consigo trocar a camada gráfica se necessário, importante porque o GPUI ainda está abaixo do 1.0. E o mesmo core pode servir um modo headless ou um servidor de sessão no futuro.</p>
 
-      <p lang="en">The betting-on-a-pre-1.0-library problem does not go away by being brave about
-        it. It goes away by making sure only one crate would have to be rewritten.</p>
-      <p lang="pt-BR">O problema de apostar numa biblioteca antes do 1.0 não some por coragem.
-        Some por garantir que só um crate teria que ser reescrito.</p>
+      <p lang="en">If I ever need to replace GPUI, I want to rewrite one crate, not the entire terminal.</p>
+      <p lang="pt-BR">Se eu precisar trocar o GPUI, quero reescrever um crate, não o terminal inteiro.</p>
 
-      <h2 lang="en">Saying fast, and then having to prove it</h2>
-      <h2 lang="pt-BR">Dizer que é rápido, e ter que provar</h2>
+      <h2 lang="en">Measuring performance</h2>
+      <h2 lang="pt-BR">Como medir o desempenho</h2>
 
-      <p lang="en">Every terminal project calls itself fast. The word costs nothing to type, so I
-        made it cost something. Keystroke latency is measured in CI on every push, a real key
-        through the PTY and back onto the screen, and the number is reported with the build.
-        Parser throughput runs the same way.</p>
-      <p lang="pt-BR">Todo projeto de terminal se diz rápido. A palavra não custa nada pra
-        digitar, então eu fiz ela custar. A latência de tecla é medida na CI a cada push, uma
-        tecla de verdade atravessando o PTY e voltando pra tela, e o número sai junto com o build.
-        A vazão do parser roda do mesmo jeito.</p>
+      <p lang="en">Every terminal claims to be fast, so I measure it. CI records keystroke latency on every push by sending a real key through the PTY and waiting for it to appear on screen. Parser throughput is measured too.</p>
+      <p lang="pt-BR">Não adianta dizer que um terminal é rápido sem medir. Na CI, a cada push, uma tecla passa de verdade pelo PTY e volta pra tela; registro a latência junto com o build. Também meço a vazão do parser.</p>
 
-      <p lang="en">A performance claim that is not measured on every push is a performance claim
-        about the past. The useful part is not the number, it is that a change which ruins it has
-        to argue with a graph instead of with me.</p>
-      <p lang="pt-BR">Afirmação de desempenho que não é medida a cada push é afirmação sobre o
-        passado. A parte útil não é o número, é que a mudança que estraga ele tem que discutir com
-        um gráfico em vez de discutir comigo.</p>
+      <p lang="en">That gives me comparable results between builds and a way to spot regressions beyond how responsive the terminal feels.</p>
+      <p lang="pt-BR">Assim consigo comparar mudanças entre builds e identificar uma regressão sem depender só da sensação de que ficou mais lento.</p>
 
       <figure>
         <img src="../../img/blog/hideterm/blocks.png" alt="Command blocks: a failed command showing exit status 2, its duration, and buttons to copy the output, copy the command or rerun it" width="830" height="250" loading="lazy" decoding="async">
@@ -153,48 +117,29 @@
           quanto tempo levou. Dá pra copiar só a saída, ou rodar de novo.</figcaption>
       </figure>
 
-      <h2 lang="en">You are looking at the theme right now</h2>
-      <h2 lang="pt-BR">Você está olhando pro tema agora</h2>
+      <h2 lang="en">The Dracula theme</h2>
+      <h2 lang="pt-BR">Tema Dracula</h2>
 
-      <p lang="en">hideTerm opens in Dracula, and so does this site. The background behind this
-        paragraph is the same <code>#282a36</code>, the headings use the same purple and the links
-        use the same cyan. That was not planning, it was the same taste showing up twice, and I
-        only noticed when I put a screenshot of one inside the other.</p>
-      <p lang="pt-BR">O hideTerm abre no Dracula, e este site também. O fundo atrás deste parágrafo
-        é o mesmo <code>#282a36</code>, os títulos usam o mesmo roxo e os links usam o mesmo ciano.
-        Não foi planejamento, foi o mesmo gosto aparecendo duas vezes, e eu só percebi quando
-        coloquei a captura de um dentro do outro.</p>
+      <p lang="en">hideTerm defaults to Dracula, just like this site. The background is <code>#282a36</code>, the headings are purple and links are cyan. I only noticed the similarity when I added the terminal screenshot to the blog.</p>
+      <p lang="pt-BR">O tema padrão do hideTerm é o Dracula, o mesmo deste site. O fundo é <code>#282a36</code>, os títulos são roxos e os links, ciano. Só reparei na semelhança quando coloquei a captura do terminal no blog.</p>
 
       <figure>
         <img src="../../img/blog/hideterm/themes.png" alt="The hideTerm theme gallery, showing Dracula, Catppuccin, Nord, Tokyo Night and others" width="864" height="488" loading="lazy" decoding="async">
-        <figcaption lang="en">The built-in gallery. Your own <code>.itermcolors</code> files import
-          as they are, which is the least I owed iTerm2.</figcaption>
-        <figcaption lang="pt-BR">A galeria que vem junto. Seus arquivos <code>.itermcolors</code>
-          entram como estão, que é o mínimo que eu devia ao iTerm2.</figcaption>
+        <figcaption lang="en">The built-in theme gallery also imports your existing <code>.itermcolors</code> files.</figcaption>
+        <figcaption lang="pt-BR">Galeria de temas. Dá pra importar os arquivos <code>.itermcolors</code> que você já usa.</figcaption>
       </figure>
 
       <h2 lang="en">What is not done</h2>
       <h2 lang="pt-BR">O que não está pronto</h2>
 
-      <p lang="en">It is in early development and I would rather say so here than have you find
-        out. The builds are not signed or notarized yet, so macOS and Windows will both warn you
-        about them, and that is the roughest edge a new person hits first. Plugins are not
-        written. Screen reader support is not written. Remote tabs over SSH are not written. The
-        120 Hz pacing is implemented but has not been checked on a ProMotion display.</p>
-      <p lang="pt-BR">Está em desenvolvimento inicial e eu prefiro dizer aqui a deixar você
-        descobrir. Os builds ainda não são assinados nem notarizados, então o macOS e o Windows vão
-        avisar sobre eles, e essa é a primeira aresta que pega quem chega agora. Plugin não está
-        escrito. Suporte a leitor de tela não está escrito. Aba remota por SSH não está escrita. O
-        ritmo de 120 Hz está implementado mas não foi conferido num monitor ProMotion.</p>
+      <p lang="en">The project is still early. Builds aren't signed or notarized yet, so macOS and Windows can show installation warnings. Plugins, screen reader support and remote SSH tabs are still missing. The 120 Hz pacing is implemented but hasn't been tested on a ProMotion display.</p>
+      <p lang="pt-BR">O projeto ainda está no começo. Os builds não estão assinados nem notarizados, então macOS e Windows podem mostrar avisos na instalação. Faltam plugins, suporte a leitores de tela e abas remotas via SSH. O suporte a 120 Hz está implementado, mas ainda não testei num monitor ProMotion.</p>
 
       <p lang="en">What does work is the part you would use all day: your shell, colors,
         full-screen programs like <code>vim</code>, mouse selection, copy and paste, input methods,
         lines that reflow when you resize, tabs and splits, search, <code>tmux -CC</code>, and
         shells that survive quitting the app.</p>
-      <p lang="pt-BR">O que funciona é a parte que você usaria o dia inteiro. Seu shell, cores,
-        programas de tela cheia como o <code>vim</code>, seleção com o mouse, copiar e colar,
-        métodos de entrada, linhas que refluem quando você redimensiona, abas e splits, busca,
-        <code>tmux -CC</code>, e shells que sobrevivem a fechar o aplicativo.</p>
+      <p lang="pt-BR">Já funciona o que costumo usar no dia a dia: shell, cores, programas como <code>vim</code> em tela cheia, seleção, copiar e colar, métodos de entrada, reflow ao redimensionar, abas, splits, busca, <code>tmux -CC</code> e sessões de shell que continuam depois que o aplicativo fecha.</p>
 
       <p lang="en">It is free, MIT or Apache-2.0, and it runs on macOS, Windows and Linux.</p>
       <p lang="pt-BR">É gratuito, MIT ou Apache-2.0, e roda em macOS, Windows e Linux.</p>
@@ -238,8 +183,8 @@
 
         <p class="footer__exit"><span class="prompt__sign">$</span>exit<span class="cursor" aria-hidden="true">█</span></p>
         <p class="footer__note">
-          <span lang="en">Connection to youhide closed. Always learning, always shipping.</span>
-          <span lang="pt-BR">Conexão com youhide encerrada. Sempre aprendendo, sempre entregando.</span>
+          <span lang="en">Connection to youhide closed.</span>
+          <span lang="pt-BR">Conexão com youhide encerrada.</span>
         </p>
         <p class="footer__meta">Youri T. K. K. Mattar · Londrina, Brasil</p>
       </div>

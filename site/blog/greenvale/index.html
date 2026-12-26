@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nothing decays in secret: building Greenvale — youHide</title>
-<meta name="description" content="Greenvale is a farming simulation in Rust where soil depletes, metal rusts and pests evolve, and every loss is traceable to a cause. Building a game with the instincts of a platform engineer.">
+<title>Building Greenvale: farming simulation and observability — youHide</title>
+<meta name="description" content="A Rust farming simulation with traceable crop failures, delayed consequences and deterministic replays. How infrastructure experience influenced the design.">
 <meta name="author" content="Youri T. K. K. Mattar">
 <meta name="theme-color" content="#282a36">
 <link rel="canonical" href="https://youhide.com.br/blog/greenvale/">
 
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-08-18">
-<meta property="og:title" content="Nothing decays in secret: building Greenvale">
-<meta property="og:description" content="A farming simulation in Rust where every loss is traceable to a cause. Observability, deferred maintenance and determinism, applied to soil.">
+<meta property="og:title" content="Building Greenvale: farming simulation and observability — youHide">
+<meta property="og:description" content="A Rust farming simulation with traceable crop failures, delayed consequences and deterministic replays. How infrastructure experience influenced the design.">
 <meta property="og:url" content="https://youhide.com.br/blog/greenvale/">
 <meta property="og:image" content="https://youhide.com.br/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,8 +61,8 @@
       <div class="term__body">
         <div class="term__main">
           <p class="prompt"><span class="prompt__sign">$</span>cat greenvale.md</p>
-          <h1 class="page__title" id="page-title" lang="en">Nothing decays in secret</h1>
-          <h1 class="page__title" lang="pt-BR">Nada apodrece em segredo</h1>
+          <h1 class="page__title" id="page-title" lang="en">Building Greenvale: farming simulation and observability</h1>
+          <h1 class="page__title" lang="pt-BR">Construindo o Greenvale: simulação de fazenda e observabilidade</h1>
           <div class="post__meta">
             <time class="post-date" datetime="2026-08-18">2026-08-18</time>
             <ul class="post-tags">
@@ -79,74 +79,37 @@
       <blockquote lang="en">A farm is a system that wants to return to chaos. Your job is to delay that.</blockquote>
       <blockquote lang="pt-BR">Uma fazenda é um sistema que quer voltar ao caos. Seu trabalho é adiar isso.</blockquote>
 
-      <p lang="en">I am building a game. It is called <strong>Greenvale</strong>, it is written in Rust, and
-        it is a real-time farming simulation, a reinterpretation of <em>SimFarm</em> (Maxis, 1993) with
-        the systemic depth of RimWorld and Dwarf Fortress. Soil depletes, metal rusts, pests evolve,
-        markets betray you, and people wear out. You do not build a perfect farm. You negotiate with
-        decay.</p>
-      <p lang="pt-BR">Estou construindo um jogo. Ele se chama <strong>Greenvale</strong>, é escrito em
-        Rust, e é um simulador de fazenda em tempo real, uma releitura de <em>SimFarm</em> (Maxis, 1993)
-        com a profundidade sistêmica de RimWorld e Dwarf Fortress. O solo se esgota, o metal enferruja,
-        as pragas evoluem, o mercado te trai e as pessoas se desgastam. Você não constrói uma fazenda
-        perfeita. Você negocia com a decadência.</p>
+      <p lang="en">I'm developing <strong>Greenvale</strong>, a real-time farming simulation written in Rust. I want to revisit <em>SimFarm</em> (Maxis, 1993) with deeper systems inspired by RimWorld and Dwarf Fortress. Soil loses nutrients, equipment wears out, pests evolve and markets change. The challenge is keeping the farm running over the years.</p>
+      <p lang="pt-BR">Estou desenvolvendo o <strong>Greenvale</strong>, um simulador de fazenda em tempo real escrito em Rust. A ideia é revisitar <em>SimFarm</em> (Maxis, 1993) com sistemas mais profundos, inspirados em RimWorld e Dwarf Fortress. O solo perde nutrientes, os equipamentos desgastam, as pragas evoluem e o mercado muda. O desafio é manter a fazenda funcionando ao longo dos anos.</p>
 
-      <p lang="en">What I did not expect is how much of it turned out to be my day job wearing a hat.</p>
-      <p lang="pt-BR">O que eu não esperava é o quanto disso acabou sendo o meu trabalho de todo dia,
-        só que fantasiado.</p>
+      <p lang="en">A lot of the design decisions ended up coming from things I've learned working on infrastructure.</p>
+      <p lang="pt-BR">No fim, várias decisões de design acabaram saindo do que aprendi trabalhando com infraestrutura.</p>
 
-      <h2 lang="en">The rule that shaped everything</h2>
-      <h2 lang="pt-BR">A regra que moldou tudo</h2>
+      <h2 lang="en">Understanding why things go wrong</h2>
+      <h2 lang="pt-BR">Entender por que as coisas dão errado</h2>
 
-      <p lang="en">The first design pillar is <strong>legible entropy</strong>: everything decays,
-        nothing decays in secret. If the yield drops 18%, the player has to be able to trace it to
-        nitrogen below threshold at flowering, to compaction from a tractor that entered a wet field, or
-        to a pest population that grew because they planted the same crop three years running. Difficulty
-        comes from managing decline, never from hiding information.</p>
-      <p lang="pt-BR">O primeiro pilar de design é <strong>entropia legível</strong>: tudo se degrada,
-        nada se degrada em segredo. Se a colheita cai 18%, o jogador precisa conseguir rastrear o
-        porquê, seja nitrogênio abaixo do limite na floração, compactação de um trator que entrou em campo
-        molhado ou uma população de pragas que cresceu porque ele plantou a mesma cultura três anos
-        seguidos. A dificuldade vem de administrar o declínio, nunca de esconder informação.</p>
+      <p lang="en">The first design pillar is <strong>legible entropy</strong>: systems degrade, but players need to understand why. If the harvest drops 18%, they can investigate whether it was nitrogen below threshold during flowering, tractor compaction on wet soil or pest growth after planting the same crop for three years. The difficulty is managing those problems, not hiding information.</p>
+      <p lang="pt-BR">O primeiro pilar é a <strong>entropia legível</strong>: os sistemas se degradam, mas o jogador precisa entender o motivo. Se a colheita cai 18%, ele consegue investigar se foi falta de nitrogênio na floração, compactação por trator em solo molhado ou aumento de pragas após três anos plantando a mesma cultura. A dificuldade está em administrar esses problemas, não em esconder informação.</p>
 
-      <p lang="en">That pillar has a hard consequence written next to it in the design doc:</p>
-      <p lang="pt-BR">Esse pilar tem uma consequência dura escrita ao lado dele no documento de design:</p>
+      <p lang="en">In the design document, that became a rule:</p>
+      <p lang="pt-BR">No documento de design, isso virou uma regra:</p>
 
       <blockquote lang="en">Every simulation system has a map overlay and a line in the post-harvest
         report. If a system can't be visualized, it doesn't ship.</blockquote>
       <blockquote lang="pt-BR">Todo sistema de simulação tem um overlay no mapa e uma linha no
         relatório pós-colheita. Se um sistema não pode ser visualizado, ele não entra.</blockquote>
 
-      <p lang="en">I spend my days making infrastructure explain itself. An outage you cannot attribute
-        is worse than one you can, because the second one ends. So when I sat down to design difficulty,
-        the instinct was already there: a game that hides why the harvest failed is not hard, it is
-        unobservable. The overlays are dashboards. The post-harvest report is a postmortem. The player
-        is on call.</p>
-      <p lang="pt-BR">Eu passo meus dias fazendo infraestrutura se explicar. Uma indisponibilidade que
-        você não consegue atribuir é pior do que uma que você consegue, porque a segunda termina. Então
-        quando sentei pra desenhar a dificuldade, o instinto já estava lá: um jogo que esconde por que a
-        colheita falhou não é difícil, ele é inobservável. Os overlays são dashboards. O relatório
-        pós-colheita é um postmortem. O jogador está de plantão.</p>
+      <p lang="en">In production, I've always needed tools that show why something failed. I applied the same approach to the farm: the overlays help diagnose the systems, and the harvest report works like a postmortem.</p>
+      <p lang="pt-BR">Em produção, sempre precisei de ferramentas que mostrassem a causa de um problema. Apliquei a mesma ideia à fazenda: os overlays ajudam a diagnosticar o estado dos sistemas, e o relatório de colheita funciona como um postmortem.</p>
 
-      <h2 lang="en">Deferred maintenance, as a mechanic</h2>
-      <h2 lang="pt-BR">Manutenção adiada, como mecânica</h2>
+      <h2 lang="en">Decisions with delayed consequences</h2>
+      <h2 lang="pt-BR">O efeito das decisões aparece depois</h2>
 
-      <p lang="en">The second pillar is <strong>delayed consequence</strong>: today's decision pays out
-        two or three seasons from now. Tilling releases nitrogen now and burns organic matter for the
-        next decade. Pesticide saves this crop and kills the natural predators that would have saved the
-        next one. Deferring maintenance saves money until the day it doesn't.</p>
-      <p lang="pt-BR">O segundo pilar é <strong>consequência adiada</strong>: a decisão de hoje só
-        dá resultado daqui a duas ou três safras. Arar libera nitrogênio agora e queima matéria orgânica pela próxima
-        década. O agrotóxico salva esta safra e mata os predadores naturais que teriam salvado a próxima.
-        Adiar manutenção economiza dinheiro até o dia em que não economiza.</p>
+      <p lang="en">The second pillar is <strong>delayed consequence</strong>: some decisions only show their impact two or three harvests later. Tilling can release nitrogen today and reduce organic matter for years. A pesticide can save this harvest and kill the natural predators that would protect the next one. Deferred maintenance has a cost later on.</p>
+      <p lang="pt-BR">O segundo pilar é a <strong>consequência adiada</strong>: algumas decisões só mostram o impacto duas ou três safras depois. Arar pode liberar nitrogênio agora e reduzir matéria orgânica por anos. O agrotóxico pode salvar a safra e matar os predadores naturais que protegeriam a próxima. Adiar manutenção também cobra seu preço mais tarde.</p>
 
-      <p lang="en">Nobody who has run production infrastructure needs that explained. The rule I wrote
-        for myself is that no significant system may resolve within the same season. If it resolves
-        that fast, it is noise, not a decision. Which is another way of saying that the interesting part
-        of any system is the part with a lag.</p>
-      <p lang="pt-BR">Ninguém que já operou infraestrutura em produção precisa que isso seja explicado.
-        A regra que escrevi pra mim mesmo é que nenhum sistema relevante pode se resolver dentro da mesma
-        estação. Se resolve tão rápido, é ruído, não é decisão. O que é outro jeito de dizer que a parte
-        interessante de qualquer sistema é a parte que tem atraso.</p>
+      <p lang="en">That's familiar to anyone operating infrastructure. My rule is that important systems shouldn't resolve entirely within one season: I want players to consider the longer-term consequences.</p>
+      <p lang="pt-BR">Isso é bem familiar pra quem opera infraestrutura. Defini que os sistemas relevantes não se resolvem dentro de uma estação: quero que o jogador tenha que pensar no efeito da decisão mais adiante.</p>
 
       <h2 lang="en">Determinism is test infrastructure</h2>
       <h2 lang="pt-BR">Determinismo é infraestrutura de teste</h2>
@@ -154,9 +117,7 @@
       <p lang="en">The simulation is <strong>deterministic given (seed, command log)</strong>. That is an
         architecture decision with its own ADR, and it exists to solve three problems that a
         nondeterministic build cannot:</p>
-      <p lang="pt-BR">A simulação é <strong>determinística dados (seed, log de comandos)</strong>. Essa é
-        uma decisão de arquitetura com ADR próprio, e ela existe pra resolver três problemas que um build
-        não determinístico não resolve:</p>
+      <p lang="pt-BR">A simulação é <strong>determinística para uma mesma seed e log de comandos</strong>. Documentei essa decisão num ADR, porque ela resolve três problemas:</p>
 
       <ul lang="en">
         <li><strong>Balancing.</strong> Hundreds of seeds compared across builds. If a change to the pest
@@ -180,34 +141,20 @@
         enforced by an invariant test, not by good intentions. The RNG state lives in the save file, so
         save → quit → load produces the same future as never quitting. And every mutation goes through a
         command, which means the command log <em>is</em> the replay.</p>
-      <p lang="pt-BR">Chegar lá custa disciplina. Streams de RNG por domínio, pra que adicionar um sorteio
-        no modelo de pragas não desloque o clima. Nenhuma iteração de <code>HashMap</code> pode influenciar
-        o estado, e quem garante é um teste de invariante, não a boa intenção. O estado do RNG mora no save,
-        então salvar → sair → carregar produz o mesmo futuro que nunca ter saído. E toda mutação passa por
-        um comando, o que significa que o log de comandos <em>é</em> o replay.</p>
+      <p lang="pt-BR">Pra garantir isso, uso streams de RNG por domínio. Adicionar um sorteio no modelo de pragas não altera a sequência do clima. Um teste de invariante impede que a ordem de iteração de <code>HashMap</code> influencie o estado. O estado do RNG fica no save, e toda mutação passa por um comando. O próprio log de comandos <em>é</em> o replay.</p>
 
       <p lang="en">The explicit non-goal is bit-identical replay across platforms. Floating point across
         operating systems and compiler versions is not identical without soft-float or fixed-point
         everywhere, and Greenvale is single-player with no leaderboards and no lockstep networking. The
         cost buys nothing. Same build, same platform, same result. That is enough for balance runs, CI
         and reproducing a player's bug.</p>
-      <p lang="pt-BR">O não-objetivo explícito é replay bit a bit idêntico entre plataformas. Ponto
-        flutuante entre sistemas operacionais e versões de compilador não é idêntico sem soft-float ou
-        ponto fixo em tudo, e Greenvale é single-player, sem placar e sem rede em lockstep. O custo não
-        compra nada. Mesmo build, mesma plataforma, mesmo resultado. Isso basta pra rodadas de
-        balanceamento, CI e reproduzir o bug de um jogador.</p>
+      <p lang="pt-BR">Não pretendo garantir replay idêntico bit a bit entre plataformas. O comportamento de ponto flutuante pode variar dependendo do sistema ou compilador, e resolver isso exigiria soft-float ou ponto fixo em toda a simulação. Greenvale é single-player, sem placar nem rede em lockstep. Mesmo build, mesma plataforma e mesmo resultado já atendem ao balanceamento, CI e reprodução de bugs.</p>
 
-      <h2 lang="en">The renderer is a detail</h2>
-      <h2 lang="pt-BR">O renderizador é um detalhe</h2>
+      <h2 lang="en">Simulation independent of rendering</h2>
+      <h2 lang="pt-BR">Simulação independente do renderizador</h2>
 
-      <p lang="en">The simulation never depends on the renderer. It is its own crate, it depends only on
-        an ECS library, and it runs headless. That boundary is not architectural vanity. It is what makes
-        a balance sweep possible: a hundred seeds, thirty simulated years, one strategy, straight to a CSV,
-        with no GPU and no window anywhere in the process.</p>
-      <p lang="pt-BR">A simulação nunca depende do renderizador. Ela é um crate próprio, depende só de uma
-        biblioteca de ECS, e roda headless. Essa fronteira não é vaidade de arquitetura. É o que torna
-        possível uma varredura de balanceamento: cem seeds, trinta anos simulados, uma estratégia, direto
-        pra um CSV, sem GPU e sem janela em lugar nenhum do processo.</p>
+      <p lang="en">The simulation is its own crate, depends only on an ECS library and runs headless. I can run a balance sweep across a hundred seeds, thirty simulated years and one strategy, then compare a CSV without opening a window or using a GPU.</p>
+      <p lang="pt-BR">A simulação fica num crate separado, depende só de uma biblioteca ECS e roda headless. Consigo testar cem seeds com trinta anos simulados e uma estratégia, gerar um CSV e comparar resultados sem GPU nem janela.</p>
 
       <h2 lang="en">Where it is now</h2>
       <h2 lang="pt-BR">Onde está agora</h2>
@@ -217,18 +164,10 @@
         compaction), grow, harvest, sell, and read a report that says <em>why</em> the yield was what it
         was. Tests pass, lints are clean, headless sweeps are deterministic, and a committed replay corpus
         guards against semantic drift.</p>
-      <p lang="pt-BR">A primeira fatia vertical está completa e parada no ponto de decisão. A
-        fazenda roda de ponta a ponta: ordenar o trabalho, esperar o solo aguentar um trator (ou forçar e
-        pagar em compactação), crescer, colher, vender, e ler um relatório que diz <em>por que</em> a
-        colheita foi o que foi. Os testes passam, os lints estão limpos, as varreduras headless são
-        determinísticas, e um corpus de replay commitado protege contra desvio semântico.</p>
+      <p lang="pt-BR">Na data deste post, a primeira vertical slice estava pronta: ordenar o trabalho, esperar o solo suportar o trator (ou aceitar a compactação), plantar, colher, vender e conferir o relatório com os motivos do resultado. Testes e lints passavam, as simulações eram determinísticas e os replays versionados ajudavam a detectar mudanças de comportamento.</p>
 
-      <p lang="en">What remains is not a task. It is a judgement, and it belongs to a human sitting in
-        front of the game: play eight game years on one farm and decide whether the decline is interesting
-        or merely tiring. I do not know the answer yet. That is the honest status.</p>
-      <p lang="pt-BR">O que falta não é uma tarefa. É um julgamento, e ele pertence a um humano sentado na
-        frente do jogo: jogar oito anos de jogo em uma fazenda e decidir se o declínio é interessante ou só
-        cansativo. Eu ainda não sei a resposta. O status, sem enfeite, é esse.</p>
+      <p lang="en">The next step is a real playtest: spend eight in-game years on a farm and decide whether managing degradation is interesting or just repetitive maintenance. I don't know the answer yet.</p>
+      <p lang="pt-BR">O próximo passo é jogar de verdade: passar oito anos dentro de uma fazenda e descobrir se administrar a degradação é divertido ou vira só manutenção repetitiva. Ainda não tenho essa resposta.</p>
 
       <p lang="en">The repository is private for now. When there is something worth showing, it shows up
         here first, and probably on <a href="https://twitch.tv/youhide">Twitch</a> while it is still
@@ -265,8 +204,8 @@
 
         <p class="footer__exit"><span class="prompt__sign">$</span>exit<span class="cursor" aria-hidden="true">█</span></p>
         <p class="footer__note">
-          <span lang="en">Connection to youhide closed. Always learning, always shipping.</span>
-          <span lang="pt-BR">Conexão com youhide encerrada. Sempre aprendendo, sempre entregando.</span>
+          <span lang="en">Connection to youhide closed.</span>
+          <span lang="pt-BR">Conexão com youhide encerrada.</span>
         </p>
         <p class="footer__meta">Youri T. K. K. Mattar · Londrina, Brasil</p>
       </div>

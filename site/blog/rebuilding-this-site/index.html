@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deleting the build step: this site is hand-written HTML again — youHide</title>
-<meta name="description" content="Two pages of content were served by Hugo, a theme pinned to a 2019 commit and an FTP deploy action pinned to @master. Why I replaced all of it with hand-written HTML.">
+<title>Why I rebuilt my website in plain HTML — youHide</title>
+<meta name="description" content="I replaced Hugo, an old theme and an FTP deploy with HTML, one stylesheet, a small script and GitHub Pages. What I simplified and what I still update by hand.">
 <meta name="author" content="Youri T. K. K. Mattar">
 <meta name="theme-color" content="#282a36">
 <link rel="canonical" href="https://youhide.com.br/blog/rebuilding-this-site/">
 
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-08-17">
-<meta property="og:title" content="Deleting the build step: this site is hand-written HTML again">
-<meta property="og:description" content="A static site generator, a vendored theme and an FTP deploy, for two pages. Here is what came out and what went in.">
+<meta property="og:title" content="Why I rebuilt my website in plain HTML — youHide">
+<meta property="og:description" content="I replaced Hugo, an old theme and an FTP deploy with HTML, one stylesheet, a small script and GitHub Pages. What I simplified and what I still update by hand.">
 <meta property="og:url" content="https://youhide.com.br/blog/rebuilding-this-site/">
 <meta property="og:image" content="https://youhide.com.br/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,8 +61,8 @@
       <div class="term__body">
         <div class="term__main">
           <p class="prompt"><span class="prompt__sign">$</span>cat rebuilding-this-site.md</p>
-          <h1 class="page__title" id="page-title" lang="en">Deleting the build step</h1>
-          <h1 class="page__title" lang="pt-BR">Apagando o build</h1>
+          <h1 class="page__title" id="page-title" lang="en">Why I rebuilt my website in plain HTML</h1>
+          <h1 class="page__title" lang="pt-BR">Por que refiz meu site em HTML puro</h1>
           <div class="post__meta">
             <time class="post-date" datetime="2026-08-17">2026-08-17</time>
             <ul class="post-tags">
@@ -80,23 +80,16 @@
         theme vendored as a git submodule pinned to a commit from 2019, an SCSS build cache checked
         into the repository, and a deploy that pushed the result over FTP using a third-party action
         pinned to a mutable <code>@master</code> ref.</p>
-      <p lang="pt-BR">Este site tinha duas páginas de conteúdo. Para servir isso eram necessários um
-        gerador de site estático, um tema vendorizado como submódulo git travado num commit de 2019,
-        um cache de build SCSS commitado no repositório e um deploy que empurrava o resultado por FTP
-        usando uma action de terceiro travada numa ref mutável <code>@master</code>.</p>
+      <p lang="pt-BR">Este site tinha duas páginas de conteúdo. Pra publicar, eu dependia de um gerador estático, um tema versionado como submódulo Git preso num commit de 2019, cache de build SCSS no repositório e deploy via FTP com uma action de terceiro apontando pra ref mutável <code>@master</code>.</p>
 
-      <p lang="en">None of that was a problem, exactly. It worked. It had worked for years. But I kept
-        opening the repo, remembering how it was wired, and closing it again, which is a slow way of
-        saying I had stopped writing anything.</p>
-      <p lang="pt-BR">Nada disso era exatamente um problema. Funcionava. Funcionou por anos. Mas eu
-        abria o repositório, lembrava como aquilo era ligado, e fechava de novo, o que é um jeito comprido
-        de dizer que eu tinha parado de escrever.</p>
+      <p lang="en">It worked for years, but every time I opened the repository to change the site I had to remember how the whole setup fit together. Eventually I stopped writing.</p>
+      <p lang="pt-BR">Funcionou por anos, mas toda vez que eu abria o repositório pra mexer no site, tinha que lembrar como aquele processo funcionava. Acabei parando de escrever.</p>
 
-      <h2 lang="en">What the overhead actually was</h2>
-      <h2 lang="pt-BR">Qual era o overhead de verdade</h2>
+      <h2 lang="en">What was making the site harder to maintain</h2>
+      <h2 lang="pt-BR">O que estava complicando o site</h2>
 
-      <p lang="en">Three things, and only one of them is about convenience:</p>
-      <p lang="pt-BR">Três coisas, e só uma delas é sobre conveniência:</p>
+      <p lang="en">I identified three problems:</p>
+      <p lang="pt-BR">Identifiquei três problemas:</p>
 
       <ul lang="en">
         <li><strong>A supply chain I did not control.</strong> A deploy action on <code>@master</code>
@@ -107,24 +100,20 @@
           here" I had to run the generator, not read a file.</li>
       </ul>
       <ul lang="pt-BR">
-        <li><strong>Uma cadeia de suprimentos que eu não controlava.</strong> Uma action de deploy em
-          <code>@master</code> segura minhas credenciais de FTP e pode mudar sozinha entre um push e
+        <li><strong>Dependência de deploy de terceiro.</strong> Uma action de deploy em
+          <code>@master</code> tem acesso às credenciais de FTP e pode mudar entre um push e
           o seguinte.</li>
         <li><strong>Um tema congelado em 2019.</strong> Qualquer mudança visual significava ler o SCSS
           dos outros pra achar a variável que me deixaria sobrescrever aquilo.</li>
-        <li><strong>Um build entre mim e o resultado.</strong> Pra responder "por que essa margem está
+        <li><strong>Um build pra conferir qualquer ajuste visual.</strong> Pra responder "por que essa margem está
           aqui" eu tinha que rodar o gerador, não ler um arquivo.</li>
       </ul>
 
       <h2 lang="en">What replaced it</h2>
       <h2 lang="pt-BR">O que entrou no lugar</h2>
 
-      <p lang="en">Four HTML files, one stylesheet, one script, and a GitHub Pages artifact deploy that
-        publishes the <code>site/</code> subdirectory so repository sources never reach the published
-        tree:</p>
-      <p lang="pt-BR">Quatro arquivos HTML, uma folha de estilo, um script e um deploy de artefato do
-        GitHub Pages que publica o subdiretório <code>site/</code>, de forma que os fontes do
-        repositório nunca chegam à árvore publicada:</p>
+      <p lang="en">When I rebuilt the site, it was four HTML files, one stylesheet, one script and a GitHub Pages workflow that publishes only <code>site/</code>. The other repository sources don't need to reach the published site:</p>
+      <p lang="pt-BR">Na época em que refiz o site, eram quatro arquivos HTML, uma folha de estilo, um script e um workflow do GitHub Pages que publica só o diretório <code>site/</code>. O restante dos fontes não precisa ir pro site:</p>
 
       <pre><code>site/          everything that gets published
   index.html
@@ -139,17 +128,14 @@ assets/        source files, NOT published</code></pre>
       <p lang="en">Preview is <code>python3 -m http.server 8000 --directory site</code>. The URL
         structure is identical to production because there is no transformation between them: what is
         in the folder is what is on the domain.</p>
-      <p lang="pt-BR">O preview é <code>python3 -m http.server 8000 --directory site</code>. A estrutura
-        de URL é idêntica à de produção porque não existe transformação entre as duas: o que está na
-        pasta é o que está no domínio.</p>
+      <p lang="pt-BR">Pra testar localmente, basta <code>python3 -m http.server 8000 --directory site</code>. Gosto disso porque não tem diferença de estrutura entre o HTML local e o publicado.</p>
 
       <h2 lang="en">Bilingual without a pipeline</h2>
       <h2 lang="pt-BR">Bilíngue sem pipeline</h2>
 
       <p lang="en">Both languages ship in the same markup. Every translatable string exists twice,
         tagged with <code>lang</code>, and CSS hides the inactive one:</p>
-      <p lang="pt-BR">Os dois idiomas vão no mesmo markup. Cada string traduzível existe duas vezes,
-        marcada com <code>lang</code>, e o CSS esconde a inativa:</p>
+      <p lang="pt-BR">Os dois idiomas ficam no mesmo HTML. Cada texto existe em duas versões, identificadas pelo atributo <code>lang</code>, e o CSS esconde a que não está selecionada:</p>
 
       <pre><code>html[data-lang="en"]    [lang="pt-BR"],
 html[data-lang="pt-BR"] [lang="en"] { display: none !important; }</code></pre>
@@ -159,38 +145,22 @@ html[data-lang="pt-BR"] [lang="en"] { display: none !important; }</code></pre>
         set before the body paints, with no flash of the wrong one. With JavaScript disabled the page keeps
         the language hardcoded in the file and still renders correctly. The cost is real: every
         paragraph is written twice, and this post is no exception.</p>
-      <p lang="pt-BR">Um script curto troca o <code>data-lang</code> no <code>&lt;html&gt;</code> e
-        guarda a escolha. Ele é carregado de forma síncrona no <code>&lt;head&gt;</code>, então o idioma
-        certo é definido antes do body pintar, sem flash do idioma errado. Com JavaScript desligado a
-        página mantém o idioma fixo no arquivo e renderiza normalmente. O custo é real: cada parágrafo
-        é escrito duas vezes, e este post não é exceção.</p>
+      <p lang="pt-BR">Um script troca o <code>data-lang</code> no <code>&lt;html&gt;</code> e salva a preferência. Como roda no <code>&lt;head&gt;</code> antes da renderização, evita aquele flash no idioma errado. Se o JavaScript estiver desligado, o idioma definido no arquivo continua visível. A desvantagem é precisar manter as duas versões dos textos.</p>
 
       <h2 lang="en">Zero external requests</h2>
       <h2 lang="pt-BR">Zero requisições externas</h2>
 
-      <p lang="en">System monospace stack, inline SVG icons, no CDN, no analytics, no font service. The
-        page loads from one origin and asks nobody else for permission to finish rendering. This is the
-        part I would keep even if I went back to a generator.</p>
-      <p lang="pt-BR">Fonte monoespaçada do sistema, ícones SVG inline, sem CDN, sem analytics, sem
-        serviço de fontes. A página carrega de uma origem só e não pede permissão pra mais ninguém pra
-        terminar de renderizar. Essa é a parte que eu manteria mesmo se voltasse pra um gerador.</p>
+      <p lang="en">System fonts, inline SVG, no CDN, no analytics and no font service. The page loads everything from its own domain. I'd keep that even if I went back to a generator.</p>
+      <p lang="pt-BR">Fontes do sistema, SVG inline, sem CDN, sem analytics e sem serviço de fontes. A página carrega tudo do próprio domínio. É uma parte que manteria mesmo se voltasse a usar um gerador.</p>
 
       <h2 lang="en">What I gave up</h2>
       <h2 lang="pt-BR">Do que eu abri mão</h2>
 
-      <p lang="en">Honestly: this does not scale, and I know exactly where the wall is. Every new post
-        is a new folder with a full HTML document in it, and the index, the sitemap and the RSS feed
-        are updated by hand. At twenty or thirty posts that becomes the kind of repetitive work I write
-        tools to avoid, and when it does, I will write the tool, and it will be mine.</p>
-      <p lang="pt-BR">Sinceramente: isso não escala, e eu sei exatamente onde fica o limite. Cada post
-        novo é uma pasta nova com um documento HTML inteiro dentro, e o índice, o sitemap e o feed RSS
-        são atualizados na mão. Em vinte ou trinta posts isso vira o tipo de trabalho repetitivo que eu
-        escrevo ferramentas pra evitar, e quando virar, eu escrevo a ferramenta, e ela vai ser minha.</p>
+      <p lang="en">This works while the site is small. Every post needs a complete HTML file, and I update the index, sitemap and RSS feed by hand. At twenty or thirty posts it will probably be worth automating that part.</p>
+      <p lang="pt-BR">Esse modelo serve enquanto o site é pequeno. Cada post precisa de um HTML completo e o índice, o sitemap e o RSS são atualizados na mão. Quando tiver vinte ou trinta posts, provavelmente vai valer a pena automatizar essa parte.</p>
 
-      <p lang="en">Until then, the whole site is something I can read top to bottom in one sitting. For
-        a personal site that is worth more than any feature I removed.</p>
-      <p lang="pt-BR">Até lá, o site inteiro é uma coisa que eu consigo ler de ponta a ponta de uma
-        sentada. Para um site pessoal isso vale mais do que qualquer feature que eu tirei.</p>
+      <p lang="en">For now I prefer the simplicity. I can open the repository and understand the whole site without running a build.</p>
+      <p lang="pt-BR">Por enquanto prefiro a simplicidade. Consigo abrir o repositório e entender o site inteiro sem ter que rodar um build.</p>
 
     </article>
 
@@ -220,8 +190,8 @@ html[data-lang="pt-BR"] [lang="en"] { display: none !important; }</code></pre>
 
         <p class="footer__exit"><span class="prompt__sign">$</span>exit<span class="cursor" aria-hidden="true">█</span></p>
         <p class="footer__note">
-          <span lang="en">Connection to youhide closed. Always learning, always shipping.</span>
-          <span lang="pt-BR">Conexão com youhide encerrada. Sempre aprendendo, sempre entregando.</span>
+          <span lang="en">Connection to youhide closed.</span>
+          <span lang="pt-BR">Conexão com youhide encerrada.</span>
         </p>
         <p class="footer__meta">Youri T. K. K. Mattar · Londrina, Brasil</p>
       </div>
